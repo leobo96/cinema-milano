@@ -1,3 +1,9 @@
-export type { CinemaResult } from "./internal/cinema.types";
-export { hasStarted, isOver, upcomingFirst } from "./internal/schedule";
-export { PROGRAMME_TTL_MS, scrapeProgramme } from "./internal/scrape";
+export type {
+	ListingSnapshot,
+	ProgrammeSnapshot,
+} from "./internal/core/domain/programme.model";
+export {
+	hasStarted,
+	isOver,
+	upcomingFirst,
+} from "./internal/core/domain/showtime";

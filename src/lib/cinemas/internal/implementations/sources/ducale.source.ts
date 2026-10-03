@@ -1,4 +1,7 @@
-import type { Cinema, Film } from "#/lib/cinemas/internal/cinema.types";
+import type {
+	CinemaSource,
+	FilmRow,
+} from "#/lib/cinemas/internal/core/repos/cinema-source.port";
 import {
 	decodeEntities,
 	fetchHtml,
@@ -14,7 +17,7 @@ const BASE = "http://cinenauta.it";
  * block of `<div>Sabato <strong>03/10/2026</strong> alle ore <strong>15:00</strong> - …</div>`
  * lines (one per day). The cover is the og:image of the film page.
  */
-export const ducale: Cinema = {
+export const ducale: CinemaSource = {
 	id: "ducale",
 	name: "Cinema Ducale",
 	url: `${BASE}/ducale/`,
@@ -55,7 +58,7 @@ export const ducale: Cinema = {
 			});
 		}
 
-		return mapLimit(found, 6, async (f): Promise<Film> => {
+		return mapLimit(found, 6, async (f): Promise<FilmRow> => {
 			let cover: string | null = null;
 			try {
 				cover = meta(await fetchHtml(f.link as string), "og:image");

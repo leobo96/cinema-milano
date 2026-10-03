@@ -1,4 +1,7 @@
-import type { Cinema, Film } from "#/lib/cinemas/internal/cinema.types";
+import type {
+	CinemaSource,
+	FilmRow,
+} from "#/lib/cinemas/internal/core/repos/cinema-source.port";
 import {
 	decodeEntities,
 	fetchHtml,
@@ -15,7 +18,7 @@ const TABS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
  * `<h3>` title, a poster and `.time` spans ("VO 16:00" for original language).
  * The header's end date anchors the 7-day window so weekdays map to real dates.
  */
-export const mexico: Cinema = {
+export const mexico: CinemaSource = {
 	id: "mexico",
 	name: "Cinema Mexico",
 	url: PAGE,
@@ -42,7 +45,7 @@ export const mexico: Cinema = {
 		);
 		const section = close < 0 ? after : after.slice(0, close);
 
-		const films: Film[] = [];
+		const films: FilmRow[] = [];
 		for (const block of section
 			.split('<div class="row movie-tabs">')
 			.slice(1)) {

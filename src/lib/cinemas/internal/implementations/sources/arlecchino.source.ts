@@ -1,4 +1,7 @@
-import type { Cinema, Film } from "#/lib/cinemas/internal/cinema.types";
+import type {
+	CinemaSource,
+	FilmRow,
+} from "#/lib/cinemas/internal/core/repos/cinema-source.port";
 import {
 	decodeEntities,
 	fetchHtml,
@@ -16,14 +19,14 @@ const LOOP = "e-page-a027ef2";
  * and screenings of the same title are merged. The cover comes from the
  * card's background image in its inline `loop-dynamic` style.
  */
-export const arlecchino: Cinema = {
+export const arlecchino: CinemaSource = {
 	id: "arlecchino",
 	name: "Cineteca Milano Arlecchino",
 	url: `${PAGE}#film`,
 	async scrape(date) {
 		const [y, m, d] = date.split("-").map(Number);
 		const target = Date.UTC(y, m - 1, d);
-		const byTitle = new Map<string, Film>();
+		const byTitle = new Map<string, FilmRow>();
 		const seen = new Set<string>();
 		let max = 1;
 

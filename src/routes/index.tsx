@@ -9,9 +9,9 @@ import { useEffect, useState } from "react";
 import { Badge } from "#/components/ui/badge";
 import { Card, CardContent, CardHeader } from "#/components/ui/card";
 import {
-	type CinemaResult,
 	hasStarted,
 	isOver,
+	type ListingSnapshot,
 	upcomingFirst,
 } from "#/lib/cinemas";
 import { isIsoDate, prettyDate, timeInRome } from "#/lib/time";
@@ -19,7 +19,7 @@ import { cn } from "#/lib/utils";
 import { getShowtimes } from "#/server/showtimes";
 
 type Search = { date?: string };
-type ShownFilm = CinemaResult["films"][number];
+type ShownFilm = ListingSnapshot["films"][number];
 
 const CLOCK_TICK_MS = 30_000;
 
@@ -146,7 +146,7 @@ function CinemaSection({
 	now,
 	isToday,
 }: {
-	cinema: CinemaResult;
+	cinema: ListingSnapshot;
 	now: string | null;
 	isToday: boolean;
 }) {

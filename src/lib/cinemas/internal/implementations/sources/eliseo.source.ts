@@ -1,5 +1,11 @@
-import type { Cinema, Film } from "#/lib/cinemas/internal/cinema.types";
-import { decodeEntities, fetchHtml } from "#/lib/cinemas/internal/implementations/html";
+import type {
+	CinemaSource,
+	FilmRow,
+} from "#/lib/cinemas/internal/core/repos/cinema-source.port";
+import {
+	decodeEntities,
+	fetchHtml,
+} from "#/lib/cinemas/internal/implementations/html";
 
 const ACCENTS: Record<string, string> = {
 	a: "àá",
@@ -28,7 +34,7 @@ const PAGE = "https://www.ilregnodelcinema.com/eliseo/index.php";
  * `<div class="dayName">Sabato 03/10</div><span class="orario_">15:00</span>…`.
  * Days are matched on dd/mm (the site shows no year).
  */
-export const eliseo: Cinema = {
+export const eliseo: CinemaSource = {
 	id: "eliseo",
 	name: "Cinema Eliseo",
 	url: PAGE,
@@ -40,7 +46,7 @@ export const eliseo: Cinema = {
 		const [, m, d] = date.split("-");
 		const label = `${d}/${m}`;
 
-		const films: Film[] = [];
+		const films: FilmRow[] = [];
 		for (const block of page.split('<div class="filmContainer').slice(1)) {
 			const title = block.match(/<div class="titolo">([\s\S]*?)<\/div>/)?.[1];
 			if (title === undefined) continue;

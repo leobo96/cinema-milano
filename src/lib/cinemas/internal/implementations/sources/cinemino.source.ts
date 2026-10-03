@@ -1,5 +1,11 @@
-import type { Cinema, Film } from "#/lib/cinemas/internal/cinema.types";
-import { decodeEntities, fetchHtml } from "#/lib/cinemas/internal/implementations/html";
+import type {
+	CinemaSource,
+	FilmRow,
+} from "#/lib/cinemas/internal/core/repos/cinema-source.port";
+import {
+	decodeEntities,
+	fetchHtml,
+} from "#/lib/cinemas/internal/implementations/html";
 
 const PAGE = "https://www.noisecinemino.it/cinema/";
 
@@ -9,7 +15,7 @@ const PAGE = "https://www.noisecinemino.it/cinema/";
  * blocks; each film has a poster, a title link and `.movietime_hour` spans.
  * A date outside that window has no section and yields no films.
  */
-export const cinemino: Cinema = {
+export const cinemino: CinemaSource = {
 	id: "cinemino",
 	name: "Noise Cinemino",
 	url: PAGE,
@@ -26,7 +32,7 @@ export const cinemino: Cinema = {
 		const from = (days[i].index ?? 0) + days[i][0].length;
 		const section = page.slice(from, days[i + 1]?.index ?? page.length);
 
-		const films: Film[] = [];
+		const films: FilmRow[] = [];
 		for (const block of section
 			.split('<div class="wp_theatre_prod">')
 			.slice(1)) {

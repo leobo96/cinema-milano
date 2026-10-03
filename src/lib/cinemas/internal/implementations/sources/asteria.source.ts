@@ -1,5 +1,11 @@
-import type { Cinema, Film } from "#/lib/cinemas/internal/cinema.types";
-import { decodeEntities, fetchHtml } from "#/lib/cinemas/internal/implementations/html";
+import type {
+	CinemaSource,
+	FilmRow,
+} from "#/lib/cinemas/internal/core/repos/cinema-source.port";
+import {
+	decodeEntities,
+	fetchHtml,
+} from "#/lib/cinemas/internal/implementations/html";
 
 const PAGE = "https://www.centroasteria.it/cinema/cinema-cineforum/";
 
@@ -10,7 +16,7 @@ const PAGE = "https://www.centroasteria.it/cinema/cinema-cineforum/";
  * (`2026-10-6T15:00+2:00`, day not zero-padded). Screenings of the same film
  * on the requested day are merged into one entry.
  */
-export const asteria: Cinema = {
+export const asteria: CinemaSource = {
 	id: "asteria",
 	name: "Centro Asteria",
 	url: PAGE,
@@ -21,7 +27,7 @@ export const asteria: Cinema = {
 		}
 		const [y, m, d] = date.split("-").map(Number);
 
-		const byTitle = new Map<string, Film>();
+		const byTitle = new Map<string, FilmRow>();
 		for (const [, json] of page.matchAll(
 			/<script type="application\/ld\+json">(\{"@context": "http:\/\/schema\.org","@type": "Event"[\s\S]*?)<\/script>/g,
 		)) {

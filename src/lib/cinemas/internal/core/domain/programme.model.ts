@@ -1,0 +1,45 @@
+export type FilmSnapshot = {
+	/** Cleaned title, with version markers moved into `tags`. */
+	title: string;
+	tags: string[];
+	cover: string | null;
+	times: string[];
+};
+
+export type ListingSnapshot = {
+	id: string;
+	name: string;
+	url: string;
+	films: FilmSnapshot[];
+	/** Italian, visitor-facing: a known source limit. */
+	notice: string | null;
+	/** Technical failure detail; logged, not shown verbatim. */
+	error: string | null;
+};
+
+export type ProgrammeSnapshot = {
+	/** YYYY-MM-DD, Europe/Rome. */
+	date: string;
+	/** Epoch ms. */
+	scrapedAt: number;
+	listings: ListingSnapshot[];
+};
+
+/** A film as published, before title cleaning. */
+export type FilmFacts = {
+	title: string;
+	cover: string | null;
+	times: string[];
+};
+
+export type ListingOutcome =
+	| { kind: "films"; films: FilmFacts[] }
+	| { kind: "limit"; notice: string }
+	| { kind: "error"; error: string };
+
+export type ListingFacts = {
+	id: string;
+	name: string;
+	url: string;
+	outcome: ListingOutcome;
+};

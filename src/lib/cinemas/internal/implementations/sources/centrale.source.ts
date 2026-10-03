@@ -1,4 +1,7 @@
-import type { Cinema, Film } from "#/lib/cinemas/internal/cinema.types";
+import type {
+	CinemaSource,
+	FilmRow,
+} from "#/lib/cinemas/internal/core/repos/cinema-source.port";
 import {
 	decodeEntities,
 	fetchHtml,
@@ -33,7 +36,7 @@ function parseTimes(raw: string): string[] {
  * "Da Giovedì 1 a Mercoledì 7 Ottobre 16:45 - 21:00". Date ranges and day
  * lists are parsed from that text; the post enclosure is the cover.
  */
-export const centrale: Cinema = {
+export const centrale: CinemaSource = {
 	id: "centrale",
 	name: "Multisala Centrale",
 	url: "https://www.multisalacentrale.it/blog",
@@ -44,7 +47,7 @@ export const centrale: Cinema = {
 			throw new Error("Centrale: RSS feed not recognised");
 		const [, m, d] = date.split("-").map(Number);
 		const key = m * 100 + d;
-		const films: Film[] = [];
+		const films: FilmRow[] = [];
 
 		for (const [, item] of items) {
 			const cdata = (tag: string) =>

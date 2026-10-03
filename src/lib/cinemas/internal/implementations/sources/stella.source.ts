@@ -1,4 +1,7 @@
-import type { Cinema, Film } from "#/lib/cinemas/internal/cinema.types";
+import type {
+	CinemaSource,
+	FilmRow,
+} from "#/lib/cinemas/internal/core/repos/cinema-source.port";
 import {
 	fetchHtml,
 	mapLimit,
@@ -13,7 +16,7 @@ const BASE = "https://www.cineteatrostella.it";
  * The homepage links every film; each film page lists `.st-item` blocks:
  * `<label>7 Ottobre 2026</label> … <ul><li>21:00</li></ul>`.
  */
-export const stella: Cinema = {
+export const stella: CinemaSource = {
 	id: "stella",
 	name: "Cineteatro Stella",
 	url: `${BASE}/`,
@@ -30,7 +33,7 @@ export const stella: Cinema = {
 		const films = await mapLimit(
 			links,
 			8,
-			async (url): Promise<Film | null> => {
+			async (url): Promise<FilmRow | null> => {
 				const page = await fetchHtml(url);
 				for (const [, item] of page.matchAll(
 					/<div class="st-item">([\s\S]*?)<\/ul>/g,
@@ -54,6 +57,6 @@ export const stella: Cinema = {
 				return null;
 			},
 		);
-		return films.filter((f): f is Film => f !== null);
+		return films.filter((f): f is FilmRow => f !== null);
 	},
 };

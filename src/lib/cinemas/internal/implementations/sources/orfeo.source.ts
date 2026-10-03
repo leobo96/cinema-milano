@@ -1,9 +1,12 @@
 import {
-	type Cinema,
-	type Film,
+	type CinemaSource,
+	type FilmRow,
 	SourceLimit,
-} from "#/lib/cinemas/internal/cinema.types";
-import { decodeEntities, fetchHtml } from "#/lib/cinemas/internal/implementations/html";
+} from "#/lib/cinemas/internal/core/repos/cinema-source.port";
+import {
+	decodeEntities,
+	fetchHtml,
+} from "#/lib/cinemas/internal/implementations/html";
 
 const BASE = "https://www.orfeomultisala.com";
 
@@ -20,7 +23,7 @@ function todayRome(): string {
  * MasterSlider whose `data-src` posters follow the same order as the titles.
  * The site publishes no other days, so any date but today throws SourceLimit.
  */
-export const orfeo: Cinema = {
+export const orfeo: CinemaSource = {
 	id: "orfeo",
 	name: "Orfeo Multisala",
 	url: `${BASE}/`,
@@ -33,7 +36,7 @@ export const orfeo: Cinema = {
 			throw new Error("Orfeo: 'Film In Programmazione' section not found");
 		}
 
-		const byTitle = new Map<string, Film>();
+		const byTitle = new Map<string, FilmRow>();
 		for (const column of page.split("fusion-layout-column").slice(1)) {
 			const slides = [...column.matchAll(/data-src="([^"]+)"/g)].map(
 				([, src]) => src,
