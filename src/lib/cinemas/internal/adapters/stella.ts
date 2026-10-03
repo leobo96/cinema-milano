@@ -1,5 +1,10 @@
-import { fetchHtml, MESI, mapLimit, meta } from "./html";
-import type { Cinema, Film } from "./types";
+import type { Cinema, Film } from "#/lib/cinemas/internal/cinema.types";
+import {
+	fetchHtml,
+	mapLimit,
+	meta,
+	monthNames,
+} from "#/lib/cinemas/internal/html";
 
 const BASE = "https://www.cineteatrostella.it";
 
@@ -20,7 +25,7 @@ export const stella: Cinema = {
 			),
 		];
 		const [y, m, d] = date.split("-").map(Number);
-		const label = `${d} ${MESI[m - 1]} ${y}`;
+		const label = `${d} ${monthNames[m - 1]} ${y}`;
 
 		const films = await mapLimit(
 			links,

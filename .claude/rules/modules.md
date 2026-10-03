@@ -29,8 +29,6 @@ src/lib/<module>/
 - Imports within one folder use `./x`. Across folders, use the `#/` alias, not `../`.
 - Move files with `git mv`, then check `git show --stat HEAD` that each entry is a rename, not a delete plus an add.
 
-`src/lib/cinemas/` predates this layout: its files sit at the module root and `src/server/showtimes.ts` imports `title`/`types` directly. Restructure it when it is next substantially touched. Don't copy its current shape for a new module.
-
 ## Layers
 
 - **Functional core, imperative shell.** Derivation (title normalisation, ranking, grouping) is pure functions taking the minimum input they need: the slice, not the whole result. IO (fetch, cache, clock) lives in thin shells that call them.

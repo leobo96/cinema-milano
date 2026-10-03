@@ -1,5 +1,10 @@
-import { decodeEntities, fetchHtml, mapLimit, meta } from "./html";
-import type { Cinema, Film } from "./types";
+import type { Cinema, Film } from "#/lib/cinemas/internal/cinema.types";
+import {
+	decodeEntities,
+	fetchHtml,
+	mapLimit,
+	meta,
+} from "#/lib/cinemas/internal/html";
 
 const BASE = "http://cinenauta.it";
 

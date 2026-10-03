@@ -1,5 +1,9 @@
-import { decodeEntities, fetchHtml, MESI } from "./html";
-import type { Cinema, Film } from "./types";
+import type { Cinema, Film } from "#/lib/cinemas/internal/cinema.types";
+import {
+	decodeEntities,
+	fetchHtml,
+	monthNames,
+} from "#/lib/cinemas/internal/html";
 
 const PAGE = "https://www.cinetecamilano.it/luogo/cineteca-milano-arlecchino/";
 const LOOP = "e-page-a027ef2";
@@ -44,7 +48,7 @@ export const arlecchino: Cinema = {
 					/>\s*(?:[A-Za-zì]+ )?(\d{1,2}) ([A-Za-zì]+) (\d{4}), (\d{1,2}):(\d{2})\s*</,
 				);
 				if (!when) continue;
-				const mi = MESI.indexOf(when[2].toLowerCase());
+				const mi = monthNames.indexOf(when[2].toLowerCase());
 				if (mi < 0) continue;
 				const day = Date.UTC(Number(when[3]), mi, Number(when[1]));
 				minDay = Math.min(minDay, day);

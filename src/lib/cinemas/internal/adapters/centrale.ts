@@ -1,10 +1,14 @@
-import { decodeEntities, fetchHtml, MESI } from "./html";
-import type { Cinema, Film } from "./types";
+import type { Cinema, Film } from "#/lib/cinemas/internal/cinema.types";
+import {
+	decodeEntities,
+	fetchHtml,
+	monthNames,
+} from "#/lib/cinemas/internal/html";
 
 const FEED = "https://www.multisalacentrale.it/blog-feed.xml";
 
 const TIMES = String.raw`((?:[\s\-–]*\d{1,2}[:.]\d{2})+)`;
-const MONTH = `(${MESI.join("|")})`;
+const MONTH = `(${monthNames.join("|")})`;
 const DAY = String.raw`(?:[A-Za-zì']+\s*)?(\d{1,2})`;
 // "Da Giovedì 1 a Mercoledì 7 Ottobre 16:45 - 21:00", "Da Giovedì 30 Luglio a Domenica 02 Agosto 14:30"
 const RANGE = new RegExp(
@@ -52,7 +56,7 @@ export const centrale: Cinema = {
 			const title = decodeEntities(cdata("title") ?? "").trim();
 			const desc = decodeEntities(cdata("description") ?? "");
 			if (!title || !desc) continue;
-			const mon = (s: string) => MESI.indexOf(s.toLowerCase()) + 1;
+			const mon = (s: string) => monthNames.indexOf(s.toLowerCase()) + 1;
 			const times = new Set<string>();
 
 			for (const r of desc.matchAll(RANGE)) {

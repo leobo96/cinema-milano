@@ -8,8 +8,12 @@ import {
 import { useEffect, useState } from "react";
 import { Badge } from "#/components/ui/badge";
 import { Card, CardContent, CardHeader } from "#/components/ui/card";
-import { hasStarted, isOver, upcomingFirst } from "#/lib/cinemas/schedule";
-import type { CinemaResult } from "#/lib/cinemas/types";
+import {
+	type CinemaResult,
+	hasStarted,
+	isOver,
+	upcomingFirst,
+} from "#/lib/cinemas";
 import { isIsoDate, prettyDate, timeInRome } from "#/lib/time";
 import { cn } from "#/lib/utils";
 import { getShowtimes } from "#/server/showtimes";

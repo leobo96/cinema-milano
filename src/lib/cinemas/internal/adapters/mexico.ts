@@ -1,5 +1,9 @@
-import { decodeEntities, fetchHtml, MESI } from "./html";
-import type { Cinema, Film } from "./types";
+import type { Cinema, Film } from "#/lib/cinemas/internal/cinema.types";
+import {
+	decodeEntities,
+	fetchHtml,
+	monthNames,
+} from "#/lib/cinemas/internal/html";
 
 const PAGE = "https://www.progettolumiere.it/mexico/home.php";
 const TABS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
@@ -20,7 +24,7 @@ export const mexico: Cinema = {
 		const header = page.match(
 			/Programmazione da[^<]*?(\d{1,2})\s+([a-zà]+)\s+(\d{4})/i,
 		);
-		const month = header ? MESI.indexOf(header[2].toLowerCase()) : -1;
+		const month = header ? monthNames.indexOf(header[2].toLowerCase()) : -1;
 		if (!header || month < 0 || !page.includes('id="main-nav-tabs"')) {
 			throw new Error("Mexico: programme header or day tabs not found");
 		}

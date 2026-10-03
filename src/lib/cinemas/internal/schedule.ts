@@ -1,4 +1,4 @@
-import type { Film } from "./types";
+import type { Film } from "./cinema.types";
 
 /** Shows before 05:00 close the night, so "00:30" sorts after "23:00". */
 const nightOrder = (time = ""): string =>

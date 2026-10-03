@@ -1,5 +1,9 @@
-import { decodeEntities, fetchHtml } from "./html";
-import { type Cinema, type Film, SourceLimit } from "./types";
+import {
+	type Cinema,
+	type Film,
+	SourceLimit,
+} from "#/lib/cinemas/internal/cinema.types";
+import { decodeEntities, fetchHtml } from "#/lib/cinemas/internal/html";
 
 const BASE = "https://www.orfeomultisala.com";
 

@@ -1,7 +1,7 @@
 const UA =
 	"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 Chrome/128 Safari/537.36";
 
-export const MESI = [
+export const monthNames = [
 	"gennaio",
 	"febbraio",
 	"marzo",
