@@ -1,12 +1,12 @@
-import { arlecchino } from "#/lib/cinemas/internal/adapters/arlecchino";
-import { asteria } from "#/lib/cinemas/internal/adapters/asteria";
-import { centrale } from "#/lib/cinemas/internal/adapters/centrale";
-import { cinemino } from "#/lib/cinemas/internal/adapters/cinemino";
-import { ducale } from "#/lib/cinemas/internal/adapters/ducale";
-import { eliseo } from "#/lib/cinemas/internal/adapters/eliseo";
-import { mexico } from "#/lib/cinemas/internal/adapters/mexico";
-import { orfeo } from "#/lib/cinemas/internal/adapters/orfeo";
-import { stella } from "#/lib/cinemas/internal/adapters/stella";
+import { arlecchino } from "#/lib/cinemas/internal/implementations/sources/arlecchino.source";
+import { asteria } from "#/lib/cinemas/internal/implementations/sources/asteria.source";
+import { centrale } from "#/lib/cinemas/internal/implementations/sources/centrale.source";
+import { cinemino } from "#/lib/cinemas/internal/implementations/sources/cinemino.source";
+import { ducale } from "#/lib/cinemas/internal/implementations/sources/ducale.source";
+import { eliseo } from "#/lib/cinemas/internal/implementations/sources/eliseo.source";
+import { mexico } from "#/lib/cinemas/internal/implementations/sources/mexico.source";
+import { orfeo } from "#/lib/cinemas/internal/implementations/sources/orfeo.source";
+import { stella } from "#/lib/cinemas/internal/implementations/sources/stella.source";
 import type { Cinema } from "./cinema.types";
 
 export const cinemas: Cinema[] = [

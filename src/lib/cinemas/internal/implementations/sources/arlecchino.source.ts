@@ -3,7 +3,7 @@ import {
 	decodeEntities,
 	fetchHtml,
 	monthNames,
-} from "#/lib/cinemas/internal/html";
+} from "#/lib/cinemas/internal/implementations/html";
 
 const PAGE = "https://www.cinetecamilano.it/luogo/cineteca-milano-arlecchino/";
 const LOOP = "e-page-a027ef2";

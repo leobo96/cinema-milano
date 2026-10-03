@@ -3,7 +3,7 @@ import {
 	type Film,
 	SourceLimit,
 } from "#/lib/cinemas/internal/cinema.types";
-import { decodeEntities, fetchHtml } from "#/lib/cinemas/internal/html";
+import { decodeEntities, fetchHtml } from "#/lib/cinemas/internal/implementations/html";
 
 const BASE = "https://www.orfeomultisala.com";
 

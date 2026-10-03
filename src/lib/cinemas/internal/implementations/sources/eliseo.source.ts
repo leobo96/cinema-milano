@@ -1,5 +1,5 @@
 import type { Cinema, Film } from "#/lib/cinemas/internal/cinema.types";
-import { decodeEntities, fetchHtml } from "#/lib/cinemas/internal/html";
+import { decodeEntities, fetchHtml } from "#/lib/cinemas/internal/implementations/html";
 
 const ACCENTS: Record<string, string> = {
 	a: "àá",

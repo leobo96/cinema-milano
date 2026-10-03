@@ -4,7 +4,7 @@ import {
 	fetchHtml,
 	mapLimit,
 	meta,
-} from "#/lib/cinemas/internal/html";
+} from "#/lib/cinemas/internal/implementations/html";
 
 const BASE = "http://cinenauta.it";
 

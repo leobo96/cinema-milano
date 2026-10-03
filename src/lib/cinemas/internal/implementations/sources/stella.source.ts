@@ -4,7 +4,7 @@ import {
 	mapLimit,
 	meta,
 	monthNames,
-} from "#/lib/cinemas/internal/html";
+} from "#/lib/cinemas/internal/implementations/html";
 
 const BASE = "https://www.cineteatrostella.it";
 

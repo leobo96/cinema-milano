@@ -3,7 +3,7 @@ import {
 	decodeEntities,
 	fetchHtml,
 	monthNames,
-} from "#/lib/cinemas/internal/html";
+} from "#/lib/cinemas/internal/implementations/html";
 
 const FEED = "https://www.multisalacentrale.it/blog-feed.xml";
 

@@ -3,7 +3,7 @@ import {
 	decodeEntities,
 	fetchHtml,
 	monthNames,
-} from "#/lib/cinemas/internal/html";
+} from "#/lib/cinemas/internal/implementations/html";
 
 const PAGE = "https://www.progettolumiere.it/mexico/home.php";
 const TABS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
