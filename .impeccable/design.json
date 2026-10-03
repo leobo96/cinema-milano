@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-03T17:35:42+00:00",
+  "title": "Design System: Cinema Milano oggi",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Arancio Tram",
+        "canonical": "#f28b00",
+        "tonalRamp": [
+          "#3d2300",
+          "#6b3c00",
+          "#a65300",
+          "#cc6d00",
+          "#f28b00",
+          "#ffa733",
+          "#ffc880",
+          "#fff0db"
+        ]
+      },
+      "primary-foreground": {
+        "role": "primary",
+        "displayName": "Burnt Ink",
+        "canonical": "#1f1300",
+        "tonalRamp": [
+          "#1f1300",
+          "#3a2605",
+          "#5a4020",
+          "#7d6340",
+          "#a08a68",
+          "#c4b293",
+          "#e2d6c0",
+          "#f7f1e6"
+        ]
+      },
+      "primary-ink": {
+        "role": "primary",
+        "displayName": "Tram Ink",
+        "canonical": "#a65300",
+        "tonalRamp": [
+          "#2e1700",
+          "#4d2800",
+          "#7a3d00",
+          "#a65300",
+          "#c76a0a",
+          "#e08a33",
+          "#f2b46e",
+          "#fde3c2"
+        ]
+      },
+      "primary-display": {
+        "role": "primary",
+        "displayName": "Tram Display",
+        "canonical": "#cc6d00",
+        "tonalRamp": [
+          "#3d2000",
+          "#6b3a00",
+          "#964f00",
+          "#cc6d00",
+          "#e8891a",
+          "#f5a847",
+          "#fbc986",
+          "#fee9cc"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Grouped Ground",
+        "canonical": "#f2f2f7",
+        "tonalRamp": [
+          "#1c1c1e",
+          "#3a3a3c",
+          "#636366",
+          "#8e8e93",
+          "#aeaeb2",
+          "#c7c7cc",
+          "#e5e5ea",
+          "#f2f2f7"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Inset Card",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#1c1c1e",
+          "#48484a",
+          "#8e8e93",
+          "#c7c7cc",
+          "#e3e3e8",
+          "#efeff4",
+          "#f7f7fa",
+          "#ffffff"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#111114",
+        "tonalRamp": [
+          "#111114",
+          "#2a2a2f",
+          "#434349",
+          "#5c5c63",
+          "#76767d",
+          "#9a9aa1",
+          "#c4c4c9",
+          "#ececf0"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Quiet Gray",
+        "canonical": "#6e6e73",
+        "tonalRamp": [
+          "#2b2b2e",
+          "#434347",
+          "#58585c",
+          "#6e6e73",
+          "#88888d",
+          "#a5a5aa",
+          "#c8c8cc",
+          "#e8e8eb"
+        ]
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "Wash",
+        "canonical": "#ececf1",
+        "tonalRamp": [
+          "#2c2c2e",
+          "#58585e",
+          "#8a8a92",
+          "#b4b4bb",
+          "#d2d2d8",
+          "#e3e3e8",
+          "#ececf1",
+          "#f6f6f9"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e3e3e8",
+        "tonalRamp": [
+          "#2c2c2e",
+          "#58585e",
+          "#8a8a92",
+          "#b4b4bb",
+          "#cfcfd5",
+          "#e3e3e8",
+          "#eeeef2",
+          "#f7f7fa"
+        ]
+      },
+      "destructive": {
+        "role": "semantic",
+        "displayName": "Signal Red",
+        "canonical": "#c4251c",
+        "tonalRamp": [
+          "#3b0a07",
+          "#661410",
+          "#8f1b14",
+          "#c4251c",
+          "#e04a40",
+          "#ef7d74",
+          "#f7aea8",
+          "#fde3e1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "large-title": {
+        "displayName": "Large title",
+        "purpose": "Page title; 'oggi' in Tram Display."
+      },
+      "section-title": {
+        "displayName": "Section title",
+        "purpose": "Cinema name headings."
+      },
+      "row-title": {
+        "displayName": "Row title",
+        "purpose": "Film titles and the date subtitle."
+      },
+      "body": {
+        "displayName": "Body / chip",
+        "purpose": "Chip labels and notice rows."
+      },
+      "time": {
+        "displayName": "Time",
+        "purpose": "Showtimes, tabular-nums."
+      },
+      "countdown": {
+        "displayName": "Countdown",
+        "purpose": "'tra N min' in Tram Ink."
+      },
+      "footnote": {
+        "displayName": "Footnote",
+        "purpose": "Source and update line."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "V.O. badge."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "colour-fade",
+        "value": "transition-colors (150ms default)",
+        "purpose": "Hover on chips and header links."
+      },
+      {
+        "name": "smooth-scroll",
+        "value": "scroll-behavior: smooth, only under prefers-reduced-motion: no-preference",
+        "purpose": "Chip anchor jumps."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Cinema Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Pill link in the sticky nav row; name plus muted film count.",
+      "html": "<a class=\"ds-chip\" href=\"#x\">Anteo <span class=\"ds-chip-n\">6</span></a>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:9999px;background:var(--card);color:var(--foreground);font:500 15px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;text-decoration:none;transition:background-color .15s}.ds-chip:hover{background:var(--secondary)}.ds-chip:focus-visible{outline:2px solid var(--ring);outline-offset:2px}.ds-chip-n{color:var(--muted-foreground);font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Next-Show Pill",
+      "kind": "custom",
+      "refersTo": "next-time",
+      "description": "The one lit departure: orange fill pill with the countdown in ink.",
+      "html": "<span class=\"ds-next\"><span class=\"ds-next-pill\">20:30</span><span class=\"ds-next-min\">tra 25 min</span></span>",
+      "css": ".ds-next{display:inline-flex;align-items:center;gap:6px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif}.ds-next-pill{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:9999px;background:var(--primary);color:var(--primary-foreground);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}.ds-next-min{color:var(--primary-ink);font-size:13px;font-weight:600}"
+    },
+    {
+      "name": "Later Time",
+      "kind": "custom",
+      "refersTo": "later-time",
+      "description": "Upcoming but not next: plain semibold time.",
+      "html": "<span class=\"ds-later\">22:15</span>",
+      "css": ".ds-later{display:inline-flex;align-items:center;height:32px;color:var(--foreground);font:600 15px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Started Time",
+      "kind": "custom",
+      "refersTo": "started-time",
+      "description": "A show that has begun: muted, regular weight, struck through.",
+      "html": "<span class=\"ds-started\">17:45</span>",
+      "css": ".ds-started{display:inline-flex;align-items:center;height:32px;color:var(--muted-foreground);font:400 15px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums;text-decoration:line-through;text-decoration-thickness:1px}"
+    },
+    {
+      "name": "V.O. Tag",
+      "kind": "chip",
+      "refersTo": "tag-vo",
+      "description": "Original-version marker beside a film title.",
+      "html": "<span class=\"ds-vo\">V.O.</span>",
+      "css": ".ds-vo{display:inline-flex;align-items:center;padding:0 6px;border-radius:5px;background:var(--secondary);color:var(--muted-foreground);font:600 12px/20px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif}"
+    },
+    {
+      "name": "Grouped Film Row",
+      "kind": "card",
+      "refersTo": "grouped-card",
+      "description": "Inset card with poster rows; hairline divider starts at the text column, none on the first row.",
+      "html": "<div class=\"ds-group\"><div class=\"ds-row\"><div class=\"ds-poster\"></div><div class=\"ds-body\"><div class=\"ds-title\">Anatomia di una caduta <span class=\"ds-vo\">V.O.</span></div><div class=\"ds-times\"><span class=\"ds-next-pill\">20:30</span><span class=\"ds-next-min\">tra 25 min</span><span class=\"ds-later\">22:15</span></div></div></div><div class=\"ds-row\"><div class=\"ds-poster ds-dim\"></div><div class=\"ds-body ds-line\"><div class=\"ds-title ds-muted\">Perfect Days</div><div class=\"ds-times\"><span class=\"ds-started\">17:45</span></div></div></div></div>",
+      "css": ".ds-group{background:var(--card);color:var(--foreground);border-radius:16px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif}.ds-row{display:flex;gap:14px;padding-left:16px}.ds-poster{flex:none;width:64px;height:96px;margin:12px 0;border-radius:10px;background:var(--secondary);outline:1px solid rgba(0,0,0,.05);outline-offset:-1px}.ds-dim{opacity:.5}.ds-body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:12px 16px 12px 0}.ds-line{border-top:1px solid var(--border)}.ds-title{display:flex;align-items:baseline;gap:8px;font-size:17px;line-height:22px;font-weight:600}.ds-muted{color:var(--muted-foreground)}.ds-times{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:8px}.ds-vo{padding:0 6px;border-radius:5px;background:var(--secondary);color:var(--muted-foreground);font-size:12px;line-height:20px;font-weight:600}.ds-next-pill{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:9999px;background:var(--primary);color:var(--primary-foreground);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}.ds-next-min{color:var(--primary-ink);font-size:13px;font-weight:600;margin-left:-10px}.ds-later{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}.ds-started{font-size:15px;color:var(--muted-foreground);text-decoration:line-through;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Cinema Section Header",
+      "kind": "custom",
+      "refersTo": "section-header",
+      "description": "Section title that links out to the cinema; arrow icon in muted gray, ink on hover.",
+      "html": "<h2 class=\"ds-sec\"><a href=\"#x\">Anteo <svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a></h2>",
+      "css": ".ds-sec{margin:0;padding:0 4px;background:var(--background);font:700 22px/28px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;letter-spacing:-.025em}.ds-sec a{display:inline-flex;align-items:center;gap:4px;min-height:44px;border-radius:6px;color:var(--foreground);text-decoration:none;transition:color .15s}.ds-sec svg{color:var(--muted-foreground);transition:color .15s}.ds-sec a:hover,.ds-sec a:hover svg{color:var(--primary-ink)}.ds-sec a:focus-visible{outline:2px solid var(--ring);outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Departure Board in Your Pocket",
+    "overview": "The build is a native-feeling grouped list: a pale grouped background, one white (or near-black) inset card per cinema, rows of small rounded posters with film titles and showtimes. It reads like Apple's Weather or TV app with Citymapper's sense of \"what leaves next\". The metaphor is a departure board for films: every cinema is a platform, the times are departures, and exactly one departure per platform is lit in tram orange. Everything else stays quiet so that one lit time is found at a glance.\n\nThe system is deliberately category-standard. Type is the platform's own UI font, geometry is rounded and soft, depth is tonal, and the page follows the phone's light or dark setting rather than choosing a mood. Craft shows in measured contrast, 44px tap targets, tabular numerals, and the discipline of a single accent.",
+    "keyCharacteristics": [
+      "Inset grouped lists on a grouped background; cinema-first sections.",
+      "System UI font stack only; hierarchy by size and weight, never by a second family.",
+      "One accent (Arancio tram orange), restricted to the next show per cinema and its countdown.",
+      "Flat: tonal layering, no shadows, no card borders.",
+      "Light by default, dark when the device is (`prefers-color-scheme`), with `theme-color` matched to the background."
+    ],
+    "rules": [
+      {
+        "name": "The One Lit Departure Rule",
+        "body": "Per cinema, one show is orange: the soonest not-yet-started time (pill), plus its \"tra N min\" countdown when it is within 60 minutes. Only today's page lights a departure; other dates show no orange pill. A second orange fill in the same cinema group is a bug.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink-Not-Fill Rule",
+        "body": "Orange text uses `primary-ink` (small) or `primary-display` (large only). The fill `primary` is never used as text colour, and ink is never used as a background.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Time Rule",
+        "body": "Every clock value (showtimes, live clock, update stamp, chip counts) is `tabular-nums` so columns of times align and the live clock does not jitter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Group Rule",
+        "body": "Grouped cards carry no border and no shadow; separation comes from the background step and from inset hairline dividers between rows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep one orange fill per cinema group: the soonest unstarted show.",
+      "**Do** use `primary-ink` for any orange text under 24px and `primary-display` only for the large title accent.",
+      "**Do** rely on tokens through the Tailwind theme names (`bg-card`, `text-muted-foreground`, `text-primary-ink`) so dark mode follows automatically.",
+      "**Do** keep controls at least 44px tall and sticky offsets in sync (header top 60px = chip bar height).",
+      "**Do** use tabular numerals for every time.",
+      "**Do** keep the page in the system font and let weight carry hierarchy."
+    ],
+    "donts": [
+      "**Don't** put the `primary` fill on text, borders or icons, and don't spend orange on decoration, tags or counts; its only roles are the next-show pill, Tram Ink for the countdown and links, and the title's \"oggi\".",
+      "**Don't** add borders or shadows to grouped cards; override the Card primitive's defaults every time it is used.",
+      "**Don't** dim anything except posters and titles of fully started films, and don't hide started times (they are struck through, not removed).",
+      "**Don't** introduce a second typeface or a gold-on-black cinema theme; dark mode is the system's, not a mood.",
+      "**Don't** fake depth with blur outside the mobile sticky chip bar."
+    ]
+  }
+}

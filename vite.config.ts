@@ -9,7 +9,10 @@ import { nitro } from 'nitro/vite'
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
-  plugins: [devtools(), nitro(), tailwindcss(), tanstackStart(), viteReact()],
+  plugins: [
+    // Piping makes client and server re-log each other in a loop (multi-GB logs).
+    devtools({ consolePiping: { enabled: false } }),
+    nitro(), tailwindcss(), tanstackStart(), viteReact()],
 })
 
 export default config

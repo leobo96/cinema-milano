@@ -20,7 +20,7 @@ One glance, all these cinemas. The value is the curated selection of mostly inde
 
 ## Operating Context
 
-- Visitors usually check on the day itself, often on a phone, before deciding where to go.
+- Visitors usually check on the day itself, mostly on a phone while on the move (street, tram), often in daylight or under streetlights, deciding quickly.
 - The data is scraped server-side from each cinema's public website at request time and cached for 10 minutes per date. Nothing is entered by hand.
 - Cinemas currently covered: Cineteatro Stella, Centro Asteria, Noise Cinemino, Orfeo Multisala, Cinema Mexico, Cinema Ducale, Cinema Eliseo, Cineteca Milano Arlecchino, Multisala Centrale. Fondazione Prada was dropped because its site blocks automated access.
 - An optional `?date=YYYY-MM-DD` parameter shows another day. Some sources only publish today (Orfeo) or the current week or month.
@@ -41,7 +41,9 @@ One glance, all these cinemas. The value is the curated selection of mostly inde
 ## Brand Commitments
 
 - Name: "Cinema Milano oggi". The interface language is Italian.
-- Typeface: Inter. The user explicitly confirmed keeping it.
+- Typeface: open. Inter was confirmed earlier; the user reopened it for the redesign (2026-10-03).
+- Visual direction (chosen 2026-10-03): the category-standard listing app, executed at full craft. Craft bar: Apple (TV / Weather), Citymapper, MUBI. No ironic or themed treatment.
+- Accent: "Arancio tram", the orange of Milan's historic trams.
 
 ## Evidence on Hand
 

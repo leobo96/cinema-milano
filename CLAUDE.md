@@ -37,4 +37,4 @@ Data flow: `src/routes/index.tsx` loader → `getShowtimes` server fn (`src/serv
 
 ## Design
 
-`.impeccable/` holds design-tool state. Inter is an intentional, user-confirmed typeface — don't flag or replace it.
+`.impeccable/` holds design-tool state. The visual direction (category-standard listing at Apple / Citymapper / MUBI craft, system UI type, "Arancio tram" accent) is recorded in `PRODUCT.md`; the design system itself is in `DESIGN.md`.

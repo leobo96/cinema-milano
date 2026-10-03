@@ -1,36 +1,65 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (@media (prefers-color-scheme: dark));
 
-/* Dark-only cinema theme (ui-ux-pro-max: "Dark Mode (OLED)", spotlight gold). */
+/*
+ * Grouped-list listing in the Apple / Citymapper register. Arancio tram, the
+ * orange of Milan's trams, is reserved for the next bookable show.
+ */
 :root {
-  --background: #0f0f23;
-  --foreground: #f8fafc;
-  --card: #1b1b30;
-  --card-foreground: #f8fafc;
-  --popover: #1b1b30;
-  --popover-foreground: #f8fafc;
-  --primary: #eab308;
-  --primary-foreground: #0f172a;
-  --secondary: #27273b;
-  --secondary-foreground: #f8fafc;
-  --muted: #27273b;
-  --muted-foreground: #94a3b8;
-  --accent: #27273b;
-  --accent-foreground: #f8fafc;
-  --destructive: #f87171;
-  --destructive-foreground: #f87171;
-  --border: #2e2e4a;
-  --input: #2e2e4a;
-  --ring: #f8fafc;
-  --radius: 0.875rem;
-  color-scheme: dark;
+  --background: #f2f2f7;
+  --foreground: #111114;
+  --card: #ffffff;
+  --card-foreground: #111114;
+  --popover: #ffffff;
+  --popover-foreground: #111114;
+  --primary: #f28b00;
+  --primary-foreground: #1f1300;
+  --primary-ink: #a65300;
+  --primary-display: #cc6d00;
+  --secondary: #ececf1;
+  --secondary-foreground: #111114;
+  --muted: #ececf1;
+  --muted-foreground: #6e6e73;
+  --accent: #ececf1;
+  --accent-foreground: #111114;
+  --destructive: #c4251c;
+  --destructive-foreground: #c4251c;
+  --border: #e3e3e8;
+  --input: #e3e3e8;
+  --ring: #a65300;
+  --radius: 1rem;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #000000;
+    --foreground: #f5f5f7;
+    --card: #1c1c1e;
+    --card-foreground: #f5f5f7;
+    --popover: #1c1c1e;
+    --popover-foreground: #f5f5f7;
+    --primary: #ff9f1a;
+    --primary-ink: #ffad42;
+    --primary-display: #ff9f1a;
+    --secondary: #2c2c2e;
+    --secondary-foreground: #f5f5f7;
+    --muted: #2c2c2e;
+    --muted-foreground: #98989f;
+    --accent: #2c2c2e;
+    --accent-foreground: #f5f5f7;
+    --destructive: #ff6b5e;
+    --destructive-foreground: #ff6b5e;
+    --border: #2c2c2e;
+    --input: #2c2c2e;
+    --ring: #ffad42;
+  }
 }
 
 @theme inline {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -39,6 +68,8 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-display: var(--primary-display);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -50,8 +81,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 6px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 }
@@ -67,5 +98,6 @@
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    -webkit-tap-highlight-color: transparent;
   }
 }
