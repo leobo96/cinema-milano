@@ -1,5 +1,5 @@
 import { decodeEntities, fetchHtml } from "./html";
-import type { Cinema, Film } from "./types";
+import { type Cinema, type Film, SourceLimit } from "./types";
 
 const BASE = "https://www.orfeomultisala.com";
 
@@ -14,7 +14,7 @@ function todayRome(): string {
  * Orfeo Multisala (WordPress, Avada). The homepage lists only the CURRENT day's
  * programme, one column per sala: `<p>Orari “Titolo”: 16:15 – 18:55</p>` plus a
  * MasterSlider whose `data-src` posters follow the same order as the titles.
- * The site publishes no other days, so any date but today throws.
+ * The site publishes no other days, so any date but today throws SourceLimit.
  */
 export const orfeo: Cinema = {
 	id: "orfeo",
@@ -22,9 +22,7 @@ export const orfeo: Cinema = {
 	url: `${BASE}/`,
 	async scrape(date) {
 		if (date !== todayRome()) {
-			throw new Error(
-				"Orfeo publishes only today's programme (no per-day schedule available)",
-			);
+			throw new SourceLimit("Orfeo pubblica solo la programmazione di oggi.");
 		}
 		const page = await fetchHtml(`${BASE}/`);
 		if (!page.includes("Film In Programmazione")) {

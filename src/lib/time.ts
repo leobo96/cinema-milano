@@ -1,0 +1,37 @@
+const romeTimeZone = "Europe/Rome";
+
+/** Today's date in Milan, as YYYY-MM-DD. */
+export function todayInRome(): string {
+	return new Intl.DateTimeFormat("en-CA", { timeZone: romeTimeZone }).format(
+		new Date(),
+	);
+}
+
+/** A moment as HH:MM in Milan. */
+export function timeInRome(at: Date = new Date()): string {
+	return new Intl.DateTimeFormat("it-IT", {
+		timeZone: romeTimeZone,
+		hour: "2-digit",
+		minute: "2-digit",
+		hourCycle: "h23",
+	}).format(at);
+}
+
+/** "sabato 3 ottobre" for a YYYY-MM-DD date. */
+export function prettyDate(iso: string): string {
+	return new Intl.DateTimeFormat("it-IT", {
+		weekday: "long",
+		day: "numeric",
+		month: "long",
+		timeZone: "UTC",
+	}).format(new Date(`${iso}T00:00:00Z`));
+}
+
+/** True for a real calendar day written as YYYY-MM-DD. */
+export function isIsoDate(value: string): boolean {
+	if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+	const parsed = new Date(`${value}T00:00:00Z`);
+	return (
+		!Number.isNaN(parsed.getTime()) && parsed.toISOString().startsWith(value)
+	);
+}

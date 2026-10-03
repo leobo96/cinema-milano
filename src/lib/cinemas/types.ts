@@ -12,10 +12,20 @@ export type Cinema = {
 	scrape: (date: string) => Promise<Film[]>;
 };
 
+/**
+ * A known limit of the source, not a failure (e.g. it only publishes today).
+ * The message is shown to visitors as-is, so write it in Italian.
+ */
+export class SourceLimit extends Error {}
+
 export type CinemaResult = {
 	id: string;
 	name: string;
 	url: string;
-	films: Film[];
+	/** Cleaned title, with version markers moved into `tags`. */
+	films: (Film & { tags: string[] })[];
+	/** Italian, visitor-facing: a known source limit (see SourceLimit). */
+	notice: string | null;
+	/** Technical failure detail; logged, not shown verbatim. */
 	error: string | null;
 };
