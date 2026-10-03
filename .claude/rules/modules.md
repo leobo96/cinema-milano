@@ -13,7 +13,8 @@ A module is a folder under `src/lib/` that owns one domain. Module folders are p
 
 ```
 src/lib/<module>/
-├── index.ts                         ← the export list; the ONLY entry point from outside
+├── index.ts                         ← client-safe exports: snapshot types, pure domain helpers
+├── server.ts                        ← server-only exports: the module factory and interface
 └── internal/
     ├── <module>.module.ts           ← the <Module>Module interface (the public surface)
     ├── <module>.module.impl.ts      ← create<Module>Module factory: wires repos, sources, handlers
@@ -25,8 +26,8 @@ src/lib/<module>/
     └── implementations/             ← IO: *.inMemoryRepo.ts, sources/<id>.source.ts, fetch helpers
 ```
 
-- Only create the subfolders the module needs. Nothing at the module root besides `index.ts` and `internal/`.
-- **Dependencies point inward.** `core/domain/` imports nothing outside itself. `core/` never imports `implementations/`. Only `*.module.impl.ts` names concrete implementations.
+- Only create the subfolders the module needs. Nothing at the module root besides the entry files (`index.ts`, `server.ts`) and `internal/`.
+- **Dependencies point inward.** `core/domain/` imports nothing outside itself except `core/constants/`. `core/` never imports `implementations/`. Only `*.module.impl.ts` names concrete implementations.
 - Tests (when added) sit in `__tests__/` next to the code they cover.
 
 ## Public surface
@@ -68,6 +69,6 @@ src/lib/<module>/
 - **Build the module once, at module scope in the server file**, so an in-memory repo survives across requests. Building it per request silently disables the cache.
 - **Server fns are thin glue.** `src/server/*` validates input, reads the clock, calls the module and returns. Smell: a server fn importing a domain helper, iterating over sources, or holding a cache.
 - **Server-owned values never come from the client.** TTLs, limits and concurrency live in `core/constants/`. A request carries only what the user chose (`date`).
-- **Return raw values; format at the presentation boundary.** Times stay `HH:MM`, dates stay `YYYY-MM-DD`, instants are epoch ms. Locale formatting happens in the route or component.
+- **The module returns raw values; the server fn or page formats them.** Times stay `HH:MM`, dates stay `YYYY-MM-DD`, instants are epoch ms (`scrapedAt`).
 - A `switch` over a union ends in an exhaustiveness guard (`default: { const unreachable: never = value; throw new Error(…) }`).
 - Move files with `git mv`, then check `git show --stat HEAD` that each entry is a rename.

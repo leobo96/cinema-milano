@@ -13,7 +13,7 @@
 
 - **No `as` casts without asking**: `x as T`, `as unknown as T`, `<T>x`. Narrow with a type guard, a discriminated union, or fix the upstream type. If approved, add a one-line comment naming the runtime invariant that makes it safe.
 - Label or lookup maps keyed by a union use `satisfies Record<Union, V>`, so a new union member fails the build.
-- Type a nested element by indexing its parent (`CinemaResult["films"][number]`) instead of declaring a parallel type that can drift.
+- Type a nested element by indexing its parent (`ListingSnapshot["films"][number]`) instead of declaring a parallel type that can drift.
 
 ## Constants
 
