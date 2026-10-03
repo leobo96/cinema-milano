@@ -1,0 +1,49 @@
+import { decodeEntities, fetchHtml } from "./html";
+import type { Cinema, Film } from "./types";
+
+const PAGE = "https://www.noisecinemino.it/cinema/";
+
+/**
+ * Noise Cinemino (WordPress, WP Theatre).
+ * One page holds the next 7 days as `<div id="day-YYYY-MM-DD" class="day-section">`
+ * blocks; each film has a poster, a title link and `.movietime_hour` spans.
+ * A date outside that window has no section and yields no films.
+ */
+export const cinemino: Cinema = {
+	id: "cinemino",
+	name: "Noise Cinemino",
+	url: PAGE,
+	async scrape(date) {
+		const page = await fetchHtml(PAGE);
+		const days = [
+			...page.matchAll(
+				/<div id="day-(\d{4}-\d{2}-\d{2})" class="day-section[^"]*">/g,
+			),
+		];
+		if (days.length === 0) throw new Error("Cinemino: day sections not found");
+		const i = days.findIndex((m) => m[1] === date);
+		if (i < 0) return [];
+		const from = (days[i].index ?? 0) + days[i][0].length;
+		const section = page.slice(from, days[i + 1]?.index ?? page.length);
+
+		const films: Film[] = [];
+		for (const block of section
+			.split('<div class="wp_theatre_prod">')
+			.slice(1)) {
+			const title = block.match(
+				/class="wp_theatre_prod_title"><a [^>]*>([\s\S]*?)<\/a>/,
+			)?.[1];
+			if (!title) continue;
+			const times = [
+				...block.matchAll(/class="movietime_hour">\s*(\d{1,2}):(\d{2})\s*</g),
+			].map(([, h, min]) => `${h.padStart(2, "0")}:${min}`);
+			if (times.length === 0) continue;
+			films.push({
+				title: decodeEntities(title.replace(/<[^>]+>/g, "")).trim(),
+				cover: block.match(/<img [^>]*?src="([^"]+)"/)?.[1] ?? null,
+				times: [...new Set(times)].sort(),
+			});
+		}
+		return films;
+	},
+};
