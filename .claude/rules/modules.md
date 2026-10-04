@@ -20,10 +20,12 @@ src/lib/<module>/
     ├── <module>.module.impl.ts      ← create<Module>Module factory: wires repos, sources, handlers
     ├── core/
     │   ├── domain/                  ← aggregate, entities, value objects, *.model.ts snapshot types
+    │   ├── commands/<name>/         ← <name>.ch.ts command handler (writes; returns void)
     │   ├── queries/<name>/          ← <name>.qh.ts query handler
+    │   ├── loaders/                 ← IO shells shared by commands and queries (e.g. scrape → aggregate)
     │   ├── repos/                   ← *.repo.ts / *.port.ts interfaces, *.serializer.ts
     │   └── constants/               ← server-owned config (TTLs, limits); data only, no functions
-    └── implementations/             ← IO: *.inMemoryRepo.ts, sources/<id>.source.ts, fetch helpers
+    └── implementations/             ← IO: *.redisRepo.ts / *.inMemoryRepo.ts, sources/<id>.source.ts, fetch helpers
 ```
 
 - Only create the subfolders the module needs. Nothing at the module root besides the entry files (`index.ts`, `server.ts`) and `internal/`.
@@ -61,12 +63,17 @@ src/lib/<module>/
 - **A query handler is a class**: `export class GetXQueryHandler { constructor(private readonly deps: GetXQueryHandlerDeps) {} async handle(input) {} }`, with `GetXQueryHandlerDeps` declared above the class. Deps are interfaces (repo, port), never concrete classes.
 - The handler is the imperative shell: it loads from the repo, calls sources, asks the aggregate to build itself, saves it and returns its snapshot. Derivation lives on the aggregate/entities, never inline in the handler.
 - Pure helpers with no dependencies stay functions beside the class.
-- This module is read-only: no commands, events or command bus. Add them only when something writes.
+- **A command handler is the same class shape with `execute(input): Promise<void>`.** Commands never return data; a caller that needs data afterwards runs a query.
+- A step both a command and a query need (scrape every source → build the aggregate) is a loader class in `core/loaders/`, injected as `Pick<XLoader, "load">`. Never have a query call a command or vice versa.
+- No events or command bus until something needs them.
 
 ## Module factory and server fns
 
 - `create<Module>Module()` builds repos and handlers internally. Nothing user-specific or per-request binds at construction.
-- **Build the module once, at module scope in the server file**, so an in-memory repo survives across requests. Building it per request silently disables the cache.
+- **Build the module once per server process**, in `src/server/<module>.ts`, and import that instance from every server fn and API route. Per-request construction rebuilds clients on every call.
+- **Persistence goes through the repo interface.** The concrete store (Upstash Redis) is chosen in `create<Module>Module` only. The repo reads its own env vars and throws a message naming them when they're missing; no fallback store.
+- **Stored rows are rebuilt with entity constructors, never factories.** `fromRow` uses `new Film({...})`, not `Film.create`, which would re-run domain derivation (title cleaning) on already-derived data.
+- **Scheduled writes are POST API routes** under `src/routes/api/`, guarded by `Authorization: Bearer $CRON_SECRET` (`timingSafeEqual`, length-checked). They take no parameters: the range is server-owned.
 - **Server fns are thin glue.** `src/server/*` validates input, reads the clock, calls the module and returns. Smell: a server fn importing a domain helper, iterating over sources, or holding a cache.
 - **Server-owned values never come from the client.** TTLs, limits and concurrency live in `core/constants/`. A request carries only what the user chose (`date`).
 - **The module returns raw values; the server fn or page formats them.** Times stay `HH:MM`, dates stay `YYYY-MM-DD`, instants are epoch ms (`scrapedAt`).
