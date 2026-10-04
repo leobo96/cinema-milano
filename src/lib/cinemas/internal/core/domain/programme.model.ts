@@ -43,3 +43,22 @@ export type ListingFacts = {
 	url: string;
 	outcome: ListingOutcome;
 };
+
+/** The persisted shape. Mirrors the snapshot today, but only the serializer may assume so. */
+export type ProgrammeRow = {
+	date: string;
+	scrapedAt: number;
+	listings: {
+		id: string;
+		name: string;
+		url: string;
+		films: {
+			title: string;
+			tags: string[];
+			cover: string | null;
+			times: string[];
+		}[];
+		notice: string | null;
+		error: string | null;
+	}[];
+};

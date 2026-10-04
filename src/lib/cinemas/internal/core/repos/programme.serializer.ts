@@ -1,7 +1,11 @@
+import { Film } from "#/lib/cinemas/internal/core/domain/film.entity";
+import { Listing } from "#/lib/cinemas/internal/core/domain/listing.entity";
+import { Programme } from "#/lib/cinemas/internal/core/domain/programme.aggregate";
 import type {
 	FilmFacts,
 	ListingFacts,
 	ListingOutcome,
+	ProgrammeRow,
 } from "#/lib/cinemas/internal/core/domain/programme.model";
 import {
 	type CinemaSource,
@@ -39,3 +43,50 @@ export const listingFactsFromScrape = (
 	url: source.url,
 	outcome: outcomeFromScrape(result),
 });
+
+export const programmeToRow = (programme: Programme): ProgrammeRow => {
+	const { date, scrapedAt, listings } = programme.snapshot;
+	return {
+		date,
+		scrapedAt,
+		listings: listings.map((listing) => ({
+			id: listing.id,
+			name: listing.name,
+			url: listing.url,
+			films: listing.films.map((film) => ({
+				title: film.title,
+				tags: film.tags,
+				cover: film.cover,
+				times: film.times,
+			})),
+			notice: listing.notice,
+			error: listing.error,
+		})),
+	};
+};
+
+/** Rebuilds stored entities as they were; titles are already clean, so no Film.create. */
+export const programmeFromRow = (row: ProgrammeRow): Programme =>
+	new Programme({
+		date: row.date,
+		scrapedAt: row.scrapedAt,
+		listings: row.listings.map(
+			(listing) =>
+				new Listing({
+					id: listing.id,
+					name: listing.name,
+					url: listing.url,
+					films: listing.films.map(
+						(film) =>
+							new Film({
+								title: film.title,
+								tags: film.tags,
+								cover: film.cover,
+								times: film.times,
+							}),
+					),
+					notice: listing.notice,
+					error: listing.error,
+				}),
+		),
+	});

@@ -1,9 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
-import { createCinemasModule } from "#/lib/cinemas/server";
 import { isIsoDate, timeInRome, todayInRome } from "#/lib/time";
-
-// Module scope, so the in-memory programme repo survives across requests.
-const cinemas = createCinemasModule();
+import { cinemas } from "#/server/cinemas";
 
 export const getShowtimes = createServerFn({ method: "GET" })
 	.validator((input: { date?: string }) => {

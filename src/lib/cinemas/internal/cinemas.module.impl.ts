@@ -1,13 +1,34 @@
+import { RefreshProgrammeCommand } from "#/lib/cinemas/internal/core/commands/refresh-programme/refresh-programme.ch";
+import { REFRESH_DAYS_AHEAD } from "#/lib/cinemas/internal/core/constants/programme.constants";
+import { ProgrammeLoader } from "#/lib/cinemas/internal/core/loaders/programme.loader";
 import { GetProgrammeQueryHandler } from "#/lib/cinemas/internal/core/queries/get-programme/get-programme.qh";
-import { ProgrammeInMemoryRepo } from "#/lib/cinemas/internal/implementations/programme.inMemoryRepo";
+import { ProgrammeRedisRepo } from "#/lib/cinemas/internal/implementations/programme.redisRepo";
 import { cinemaSources } from "#/lib/cinemas/internal/implementations/sources/cinema-sources";
+import { addDays, todayInRome } from "#/lib/time";
 import type { CinemasModule } from "./cinemas.module";
 
 export function createCinemasModule(): CinemasModule {
-	const getProgramme = new GetProgrammeQueryHandler({
-		repo: new ProgrammeInMemoryRepo(),
+	const repo = new ProgrammeRedisRepo();
+	const loader = new ProgrammeLoader({
 		sources: cinemaSources,
 		clock: Date.now,
 	});
-	return { getProgramme: (date) => getProgramme.handle(date) };
+	const getProgramme = new GetProgrammeQueryHandler({
+		repo,
+		loader,
+		clock: Date.now,
+	});
+	const refreshProgramme = new RefreshProgrammeCommand({ repo, loader });
+
+	return {
+		getProgramme: (date) => getProgramme.handle(date),
+		refreshUpcomingProgrammes: () => {
+			const today = todayInRome();
+			const dates = Array.from(
+				{ length: REFRESH_DAYS_AHEAD + 1 },
+				(_, offset) => addDays(today, offset),
+			);
+			return refreshProgramme.execute({ dates });
+		},
+	};
 }

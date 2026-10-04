@@ -35,3 +35,10 @@ export function isIsoDate(value: string): boolean {
 		!Number.isNaN(parsed.getTime()) && parsed.toISOString().startsWith(value)
 	);
 }
+
+/** `iso` shifted by `days`, as YYYY-MM-DD. UTC arithmetic, so DST can't skip a day. */
+export function addDays(iso: string, days: number): string {
+	const date = new Date(`${iso}T00:00:00Z`);
+	date.setUTCDate(date.getUTCDate() + days);
+	return date.toISOString().slice(0, 10);
+}
