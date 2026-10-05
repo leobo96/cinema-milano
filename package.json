@@ -16,6 +16,9 @@
     "try-cinema": "tsx scripts/try-cinema.ts"
   },
   "dependencies": {
+    "@opentelemetry/exporter-logs-otlp-http": "^0.222.0",
+    "@opentelemetry/resources": "^2.11.0",
+    "@opentelemetry/sdk-logs": "^0.222.0",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/react-devtools": "0.10.13",
     "@tanstack/react-router": "1.170.41",
@@ -28,6 +31,8 @@
     "cn": "^0.4.0",
     "lucide-react": "^0.577.0",
     "nitro": "3.0.260610-beta",
+    "posthog-js": "^1.435.8",
+    "posthog-node": "^5.55.0",
     "radix-ui": "^1.6.7",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
@@ -47,11 +52,5 @@
     "tsx": "^4.23.15",
     "typescript": "^6.0.2",
     "vite": "^8.0.0"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild",
-      "lightningcss"
-    ]
   }
 }
