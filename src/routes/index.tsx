@@ -5,6 +5,7 @@ import {
 	Film as FilmIcon,
 	Info,
 } from "lucide-react";
+import { usePostHog } from "posthog-js/react";
 import { useEffect, useState } from "react";
 import { Badge } from "#/components/ui/badge";
 import { Card } from "#/components/ui/card";
@@ -157,8 +158,23 @@ function CinemaSection({
 	now: string | null;
 	isToday: boolean;
 }) {
+	const posthog = usePostHog();
 	const headingId = `${cinema.id}-title`;
 	const soonest = nextScreening(cinema.films, now);
+	const captureCinemaWebsiteOpen = (
+		entryPoint: "cinema_heading" | "unavailable_programme",
+	) => {
+		if (
+			!import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN ||
+			!import.meta.env.VITE_PUBLIC_POSTHOG_HOST
+		)
+			return;
+
+		posthog.capture("cinema_website_opened", {
+			cinema_id: cinema.id,
+			entry_point: entryPoint,
+		});
+	};
 
 	return (
 		<section
@@ -172,6 +188,7 @@ function CinemaSection({
 			>
 				<a
 					href={cinema.url}
+					onClick={() => captureCinemaWebsiteOpen("cinema_heading")}
 					target="_blank"
 					rel="noreferrer"
 					className="group hover:text-primary-ink inline-flex min-h-11 items-center gap-1 rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
@@ -195,6 +212,9 @@ function CinemaSection({
 							Programma non disponibile al momento.{" "}
 							<a
 								href={cinema.url}
+								onClick={() =>
+									captureCinemaWebsiteOpen("unavailable_programme")
+								}
 								target="_blank"
 								rel="noreferrer"
 								className="text-primary-ink font-medium underline underline-offset-4"

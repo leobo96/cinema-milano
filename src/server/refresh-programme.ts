@@ -1,5 +1,10 @@
 import { timingSafeEqual } from "node:crypto";
 import { cinemas } from "#/server/cinemas";
+import {
+	flushLogs,
+	logProgrammeRefreshCompleted,
+	logProgrammeRefreshFailed,
+} from "#/server/posthog-logs";
 
 const isAuthorized = (request: Request): boolean => {
 	const secret = process.env.CRON_SECRET;
@@ -13,6 +18,15 @@ const isAuthorized = (request: Request): boolean => {
 export async function refreshProgrammes(request: Request): Promise<Response> {
 	if (!isAuthorized(request)) return new Response(null, { status: 401 });
 	const startedAt = Date.now();
-	await cinemas.refreshUpcomingProgrammes();
-	return Response.json({ ok: true, ms: Date.now() - startedAt });
+	try {
+		await cinemas.refreshUpcomingProgrammes();
+		const durationMs = Date.now() - startedAt;
+		logProgrammeRefreshCompleted(durationMs);
+		return Response.json({ ok: true, ms: durationMs });
+	} catch (error) {
+		logProgrammeRefreshFailed(Date.now() - startedAt);
+		throw error;
+	} finally {
+		await flushLogs();
+	}
 }

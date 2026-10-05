@@ -2,6 +2,7 @@ import { TanStackDevtools } from "@tanstack/react-devtools";
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { Analytics } from "@vercel/analytics/react";
+import { PostHogErrorBoundary, PostHogProvider } from "posthog-js/react";
 
 import appCss from "../styles.css?url";
 
@@ -31,13 +32,57 @@ export const Route = createRootRoute({
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+	const posthogProjectToken = import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN;
+	const posthogHost = import.meta.env.VITE_PUBLIC_POSTHOG_HOST;
+
+	if (!posthogProjectToken || !posthogHost) {
+		if (import.meta.env.DEV) {
+			const missingVariable = posthogProjectToken
+				? "VITE_PUBLIC_POSTHOG_HOST"
+				: "VITE_PUBLIC_POSTHOG_PROJECT_TOKEN";
+			throw new Error(
+				`${missingVariable} variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once ${missingVariable} is configured`,
+			);
+		}
+
+		return <RootDocumentContents>{children}</RootDocumentContents>;
+	}
+
+	return (
+		<PostHogProvider
+			apiKey={posthogProjectToken}
+			options={{
+				api_host: posthogHost,
+				capture_exceptions: true,
+				debug: import.meta.env.DEV,
+				defaults: "2025-05-24",
+			}}
+		>
+			<RootDocumentContents captureErrors>{children}</RootDocumentContents>
+		</PostHogProvider>
+	);
+}
+
+function RootDocumentContents({
+	children,
+	captureErrors = false,
+}: {
+	children: React.ReactNode;
+	captureErrors?: boolean;
+}) {
 	return (
 		<html lang="it" suppressHydrationWarning>
 			<head>
 				<HeadContent />
 			</head>
 			<body>
-				{children}
+				{captureErrors ? (
+					<PostHogErrorBoundary fallback={<ApplicationErrorFallback />}>
+						{children}
+					</PostHogErrorBoundary>
+				) : (
+					children
+				)}
 				<TanStackDevtools
 					config={{ position: "bottom-right" }}
 					plugins={[
@@ -51,5 +96,18 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				<Scripts />
 			</body>
 		</html>
+	);
+}
+
+function ApplicationErrorFallback() {
+	return (
+		<main className="mx-auto max-w-2xl px-5 pt-12">
+			<h1 className="text-[34px] leading-[41px] font-bold tracking-tight">
+				Si è verificato un errore
+			</h1>
+			<p className="text-muted-foreground mt-3 text-[17px]">
+				Ricarica la pagina per riprovare.
+			</p>
+		</main>
 	);
 }
