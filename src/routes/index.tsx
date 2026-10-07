@@ -110,7 +110,7 @@ function Home() {
 				aria-label="Vai al cinema"
 				className="bg-background/85 sticky top-0 z-10 backdrop-blur-xl backdrop-saturate-150 sm:static sm:bg-transparent sm:backdrop-blur-none"
 			>
-				<ul className="mx-auto flex max-w-2xl gap-2 overflow-x-auto px-5 py-2 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible">
+				<ul className="relative mx-auto flex max-w-2xl gap-2 overflow-x-auto px-5 py-2 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible">
 					{cinemas.map((cinema) => (
 						<li key={cinema.id} className="flex-none">
 							<a
@@ -223,7 +223,7 @@ function CinemaSection({
 				) : cinema.notice ? (
 					<p className="text-muted-foreground flex items-start gap-3 px-4 py-3.5 text-[15px]">
 						<Info aria-hidden className="mt-0.5 size-5 flex-none" />
-						{cinema.notice}
+						<span className="min-w-0 break-words">{cinema.notice}</span>
 					</p>
 				) : cinema.films.length === 0 ? (
 					<p className="text-muted-foreground px-4 py-3.5 text-[15px]">
@@ -280,10 +280,10 @@ function FilmItem({
 			</div>
 
 			<div className="border-border flex min-w-0 flex-1 flex-col justify-center border-t py-3 pr-4 group-first/row:border-t-0">
-				<div className="flex items-baseline gap-2">
+				<div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
 					<h3
 						className={cn(
-							"text-[17px] leading-[22px] font-semibold text-pretty",
+							"min-w-0 text-[17px] leading-[22px] font-semibold text-pretty break-words",
 							over && "text-muted-foreground",
 						)}
 					>
