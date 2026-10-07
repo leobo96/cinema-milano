@@ -1,16 +1,22 @@
 import { Share, SquarePlus, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Card } from "#/components/ui/card";
+import { capture } from "#/lib/analytics";
 
 type InstallPromptEvent = Event & {
 	prompt: () => Promise<unknown>;
+	userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
 type Platform = { kind: "prompt"; event: InstallPromptEvent } | { kind: "ios" };
 
 const dismissedKey = "install-prompt-dismissed";
 
 function isInstallPromptEvent(event: Event): event is InstallPromptEvent {
-	return "prompt" in event && typeof event.prompt === "function";
+	return (
+		"prompt" in event &&
+		typeof event.prompt === "function" &&
+		"userChoice" in event
+	);
 }
 
 function isStandalone(): boolean {
@@ -46,9 +52,15 @@ function rememberDismissal() {
 /** Invites phone visitors to add the page to their home screen. */
 export function InstallPrompt() {
 	const [platform, setPlatform] = useState<Platform | null>(null);
+	const ref = useRef<HTMLElement>(null);
+	const method = platform?.kind;
 
 	useEffect(() => {
-		if (isStandalone() || wasDismissed()) return;
+		if (isStandalone()) {
+			capture("home_screen_app_opened", {});
+			return;
+		}
+		if (wasDismissed()) return;
 		if (isIos()) {
 			setPlatform({ kind: "ios" });
 			return;
@@ -58,7 +70,10 @@ export function InstallPrompt() {
 			event.preventDefault();
 			setPlatform({ kind: "prompt", event });
 		};
-		const onInstalled = () => setPlatform(null);
+		const onInstalled = () => {
+			capture("home_screen_app_installed", {});
+			setPlatform(null);
+		};
 		window.addEventListener("beforeinstallprompt", onPrompt);
 		window.addEventListener("appinstalled", onInstalled);
 		return () => {
@@ -67,15 +82,31 @@ export function InstallPrompt() {
 		};
 	}, []);
 
+	useEffect(() => {
+		const element = ref.current;
+		if (method == null || element == null) return;
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				if (!entry?.isIntersecting) return;
+				capture("home_screen_prompt_viewed", { method });
+				observer.disconnect();
+			},
+			{ threshold: 0.5 },
+		);
+		observer.observe(element);
+		return () => observer.disconnect();
+	}, [method]);
+
 	if (platform == null) return null;
 
 	const dismiss = () => {
+		capture("home_screen_prompt_dismissed", { method: platform.kind });
 		rememberDismissal();
 		setPlatform(null);
 	};
 
 	return (
-		<aside aria-labelledby="install-prompt-title">
+		<aside ref={ref} aria-labelledby="install-prompt-title">
 			<Card className="flex-row items-center gap-3.5 rounded-2xl border-0 py-0 pl-4 shadow-none">
 				<img
 					src="/apple-touch-icon.png"
@@ -118,6 +149,8 @@ export function InstallPrompt() {
 								type="button"
 								onClick={async () => {
 									await platform.event.prompt();
+									const { outcome } = await platform.event.userChoice;
+									capture("home_screen_install_answered", { outcome });
 									setPlatform(null);
 								}}
 								className="bg-foreground text-background mt-2.5 inline-flex min-h-11 items-center rounded-full px-5 text-[15px] font-semibold transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2"

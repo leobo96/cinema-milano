@@ -5,11 +5,11 @@ import {
 	Film as FilmIcon,
 	Info,
 } from "lucide-react";
-import { usePostHog } from "posthog-js/react";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { InstallPrompt } from "#/components/install-prompt";
 import { Badge } from "#/components/ui/badge";
 import { Card } from "#/components/ui/card";
+import { type AnalyticsEvents, capture } from "#/lib/analytics";
 import {
 	bySoonestShow,
 	countdown,
@@ -27,6 +27,7 @@ type Search = { date?: string };
 type ShownFilm = ListingSnapshot["films"][number];
 
 const CLOCK_TICK_MS = 30_000;
+const INSTALL_PROMPT_AFTER_CINEMAS = 3;
 const largeTitle = "text-[34px] leading-[41px] font-bold tracking-tight";
 
 export const Route = createFileRoute("/")({
@@ -131,19 +132,16 @@ function Home() {
 			</nav>
 
 			<main className="mx-auto max-w-2xl space-y-7 px-4 pt-4 pb-6">
-				{cinemas.map((cinema) => (
-					<CinemaSection
-						key={cinema.id}
-						cinema={cinema}
-						now={now}
-						isToday={data.isToday}
-					/>
+				{cinemas.map((cinema, index) => (
+					<Fragment key={cinema.id}>
+						<CinemaSection cinema={cinema} now={now} isToday={data.isToday} />
+						{index ===
+							Math.min(INSTALL_PROMPT_AFTER_CINEMAS, cinemas.length) - 1 && (
+							<InstallPrompt />
+						)}
+					</Fragment>
 				))}
 			</main>
-
-			<div className="mx-auto max-w-2xl px-4 pb-6">
-				<InstallPrompt />
-			</div>
 
 			<footer className="text-muted-foreground mx-auto max-w-2xl px-5 pb-[max(env(safe-area-inset-bottom),2.5rem)] text-[13px] leading-[18px]">
 				Orari presi dai siti dei cinema, aggiornati alle{" "}
@@ -163,19 +161,12 @@ function CinemaSection({
 	now: string | null;
 	isToday: boolean;
 }) {
-	const posthog = usePostHog();
 	const headingId = `${cinema.id}-title`;
 	const soonest = nextScreening(cinema.films, now);
 	const captureCinemaWebsiteOpen = (
-		entryPoint: "cinema_heading" | "unavailable_programme",
+		entryPoint: AnalyticsEvents["cinema_website_opened"]["entry_point"],
 	) => {
-		if (
-			!import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN ||
-			!import.meta.env.VITE_PUBLIC_POSTHOG_HOST
-		)
-			return;
-
-		posthog.capture("cinema_website_opened", {
+		capture("cinema_website_opened", {
 			cinema_id: cinema.id,
 			entry_point: entryPoint,
 		});

@@ -1,0 +1,29 @@
+import posthog from "posthog-js";
+
+type HomeScreenMethod = "prompt" | "ios";
+type NoProperties = Record<string, never>;
+
+export type AnalyticsEvents = {
+	cinema_website_opened: {
+		cinema_id: string;
+		entry_point: "cinema_heading" | "unavailable_programme";
+	};
+	home_screen_prompt_viewed: { method: HomeScreenMethod };
+	home_screen_prompt_dismissed: { method: HomeScreenMethod };
+	home_screen_install_answered: { outcome: "accepted" | "dismissed" };
+	home_screen_app_installed: NoProperties;
+	home_screen_app_opened: NoProperties;
+};
+
+const isEnabled = Boolean(
+	import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN &&
+		import.meta.env.VITE_PUBLIC_POSTHOG_HOST,
+);
+
+export function capture<Event extends keyof AnalyticsEvents>(
+	event: Event,
+	properties: AnalyticsEvents[Event],
+) {
+	if (!isEnabled) return;
+	posthog.capture(event, properties);
+}
