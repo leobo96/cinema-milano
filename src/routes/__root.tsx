@@ -25,8 +25,17 @@ export const Route = createRootRoute({
 				content: "#000000",
 				media: "(prefers-color-scheme: dark)",
 			},
+			{ name: "apple-mobile-web-app-capable", content: "yes" },
+			{ name: "mobile-web-app-capable", content: "yes" },
+			{ name: "apple-mobile-web-app-title", content: "Cinema oggi" },
+			{ name: "apple-mobile-web-app-status-bar-style", content: "default" },
 		],
-		links: [{ rel: "stylesheet", href: appCss }],
+		links: [
+			{ rel: "stylesheet", href: appCss },
+			{ rel: "manifest", href: "/manifest.webmanifest" },
+			{ rel: "icon", href: "/icon.svg", type: "image/svg+xml" },
+			{ rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+		],
 	}),
 	shellComponent: RootDocument,
 });

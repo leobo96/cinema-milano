@@ -225,6 +225,12 @@ Wash fill, Quiet Gray 12px semibold text, 5px radius, 6px horizontal padding, ti
 ### Notice, error and empty rows
 Inside the same grouped card: 15px text, 16px/14px padding. Notice and empty are Quiet Gray (notice with an info icon); error uses the destructive icon, ink-coloured text and an underlined Tram Ink link to the cinema's site. The error route is a bare large title and one 17px line with the same link style.
 
+### Add-to-Home card
+A grouped card after the last cinema, shown only on a phone that can add the page and isn't already running it standalone: the 56px app icon (13px radius, poster outline), a 17px semibold "Aggiungi alla Home" title and a 15px Quiet Gray line, with a 44px close button that remembers the dismissal in `localStorage`. Where the browser offers an install prompt (Chrome, Android), an Ink-filled pill "Installa" opens it; it is Ink, not orange, so the One Lit Departure Rule still holds. On iOS, which has no prompt, the line spells out Condividi → Aggiungi alla schermata Home with the system's share and add glyphs.
+
+### App icon
+A Burnt Ink cinema ticket, tilted, with an orange play mark and stub on an Arancio Tram ground (`public/icon.svg`, rounded, is the favicon; the 180, 192 and 512 PNGs are the same artwork full-bleed). The artwork sits inside the maskable safe zone, so the 512 PNG serves as both `any` and `maskable`.
+
 ## Do's and Don'ts
 
 ### Do:

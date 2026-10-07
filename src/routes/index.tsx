@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { usePostHog } from "posthog-js/react";
 import { useEffect, useState } from "react";
+import { InstallPrompt } from "#/components/install-prompt";
 import { Badge } from "#/components/ui/badge";
 import { Card } from "#/components/ui/card";
 import {
@@ -139,6 +140,10 @@ function Home() {
 					/>
 				))}
 			</main>
+
+			<div className="mx-auto max-w-2xl px-4 pb-6">
+				<InstallPrompt />
+			</div>
 
 			<footer className="text-muted-foreground mx-auto max-w-2xl px-5 pb-[max(env(safe-area-inset-bottom),2.5rem)] text-[13px] leading-[18px]">
 				Orari presi dai siti dei cinema, aggiornati alle{" "}
