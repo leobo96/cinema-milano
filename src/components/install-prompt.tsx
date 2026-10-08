@@ -129,7 +129,7 @@ export function InstallPrompt() {
 					type="button"
 					onClick={dismiss}
 					aria-label="Non ora"
-					className="text-muted-foreground hover:text-foreground flex size-11 flex-none items-center justify-center self-start rounded-full transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2"
+					className="text-muted-foreground hover:text-foreground flex size-11 flex-none items-center justify-center self-start rounded-full transition-colors focus-visible:-outline-offset-2"
 				>
 					<X aria-hidden className="size-5" />
 				</button>

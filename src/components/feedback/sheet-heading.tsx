@@ -2,7 +2,7 @@ import { ChevronLeft, X } from "lucide-react";
 import { SheetClose, SheetTitle } from "#/components/ui/sheet";
 
 const iconButton =
-	"text-muted-foreground bg-secondary flex size-8 flex-none items-center justify-center rounded-full transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2";
+	"text-muted-foreground bg-secondary flex size-8 flex-none items-center justify-center rounded-full transition-colors hover:text-foreground";
 
 export function SheetHeading({
 	title,

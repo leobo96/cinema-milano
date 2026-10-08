@@ -54,7 +54,7 @@ export function CinemaSection({
 					onClick={() => captureCinemaWebsiteOpen("cinema_heading")}
 					target="_blank"
 					rel="noreferrer"
-					className="group hover:text-primary-ink inline-flex min-h-11 items-center gap-1 rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+					className="group hover:text-primary-ink inline-flex min-h-11 items-center gap-1 rounded-md transition-colors"
 				>
 					{cinema.name}
 					<ArrowUpRight

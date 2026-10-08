@@ -8,7 +8,7 @@ import { capture, type FeedbackCategory } from "#/lib/analytics";
 import { openSupportTicket, SupportTicketError } from "#/lib/support";
 
 const field =
-	"bg-secondary text-foreground placeholder:text-muted-foreground w-full rounded-[10px] px-3.5 py-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2";
+	"bg-secondary text-foreground placeholder:text-muted-foreground w-full rounded-[10px] px-3.5 py-3 text-base";
 const fieldLabel = "text-muted-foreground mx-1 mb-1.5 block text-[13px]";
 
 export function MessageForm({
