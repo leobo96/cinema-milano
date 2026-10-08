@@ -1,3 +1,4 @@
+import { useMutation } from "@tanstack/react-query";
 import { Check, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { Card } from "#/components/ui/card";
@@ -9,7 +10,7 @@ import {
 	SheetTitle,
 } from "#/components/ui/sheet";
 import { capture, type FeedbackCategory } from "#/lib/analytics";
-import { openSupportTicket } from "#/lib/support";
+import { openSupportTicket, SupportTicketError } from "#/lib/support";
 
 type Topic = {
 	title: string;
@@ -204,25 +205,27 @@ function MessageForm({
 	const topic = topics[category];
 	const [message, setMessage] = useState("");
 	const [email, setEmail] = useState("");
-	const [sending, setSending] = useState(false);
-	const [failed, setFailed] = useState(false);
-
-	const submit = async (event: FormEvent<HTMLFormElement>) => {
-		event.preventDefault();
-		setSending(true);
-		setFailed(false);
-		const result = await openSupportTicket(
-			`[${topic.title}] ${message.trim()}`,
-			email.trim(),
-		);
-		setSending(false);
-		if (result.sent) {
+	const send = useMutation({
+		mutationFn: openSupportTicket,
+		onSuccess: () => {
 			capture("feedback_sent", { category });
 			onSent();
-			return;
-		}
-		capture("feedback_send_failed", { category, reason: result.reason });
-		setFailed(true);
+		},
+		onError: (error) => {
+			capture("feedback_send_failed", {
+				category,
+				reason:
+					error instanceof SupportTicketError ? error.reason : "request_failed",
+			});
+		},
+	});
+
+	const submit = (event: FormEvent<HTMLFormElement>) => {
+		event.preventDefault();
+		send.mutate({
+			message: `[${topic.title}] ${message.trim()}`,
+			email: email.trim(),
+		});
 	};
 
 	return (
@@ -266,7 +269,7 @@ function MessageForm({
 						Facoltativa. La usiamo solo per risponderti.
 					</p>
 				</div>
-				{failed && (
+				{send.isError && (
 					<p
 						role="alert"
 						className="text-destructive mx-1 text-[13px] leading-[18px]"
@@ -277,10 +280,10 @@ function MessageForm({
 				)}
 				<button
 					type="submit"
-					disabled={sending || message.trim() === ""}
+					disabled={send.isPending || message.trim() === ""}
 					className={primaryButton}
 				>
-					{sending ? "Invio…" : "Invia"}
+					{send.isPending ? "Invio…" : "Invia"}
 				</button>
 			</form>
 		</>

@@ -1,3 +1,4 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import {
 	AlertCircle,
@@ -20,9 +21,9 @@ import {
 	showStatus,
 	upcomingFirst,
 } from "#/lib/cinemas";
+import { showtimesQuery } from "#/lib/showtimes-query";
 import { isIsoDate, prettyDate, timeInRome } from "#/lib/time";
 import { cn } from "#/lib/utils";
-import { getShowtimes } from "#/server/showtimes";
 
 type Search = { date?: string };
 type ShownFilm = ListingSnapshot["films"][number];
@@ -40,7 +41,8 @@ export const Route = createFileRoute("/")({
 	loaderDeps: ({ search }) => ({
 		...(search.date != null && isIsoDate(search.date) && { date: search.date }),
 	}),
-	loader: ({ deps }) => getShowtimes({ data: { date: deps.date } }),
+	loader: ({ context, deps }) =>
+		context.queryClient.ensureQueryData(showtimesQuery(deps.date)),
 	head: ({ loaderData }) => ({
 		meta: [
 			{
@@ -82,7 +84,8 @@ function useNow(initial: string, live: boolean): string {
 }
 
 function Home() {
-	const data = Route.useLoaderData();
+	const { date } = Route.useLoaderDeps();
+	const { data } = useSuspenseQuery(showtimesQuery(date));
 	const clock = useNow(data.now, data.isToday);
 	// Nothing has started yet on a day other than today.
 	const now = data.isToday ? clock : null;
