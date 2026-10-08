@@ -2,6 +2,7 @@ import { useState } from "react";
 import { MessageForm } from "#/components/feedback/message-form";
 import { Sent } from "#/components/feedback/sent";
 import { TopicList } from "#/components/feedback/topic-list";
+import { Button } from "#/components/ui/button";
 import { Card } from "#/components/ui/card";
 import { Sheet, SheetContent } from "#/components/ui/sheet";
 import { capture, type FeedbackCategory } from "#/lib/analytics";
@@ -36,13 +37,13 @@ export function FeedbackPrompt() {
 				<p className="text-muted-foreground text-[15px] leading-snug">
 					Un cinema che vorresti, qualcosa che non va, un’idea. Leggiamo tutto.
 				</p>
-				<button
+				<Button
 					type="button"
 					onClick={() => onOpenChange(true)}
-					className="bg-foreground text-background mt-2.5 inline-flex min-h-11 items-center self-start rounded-full px-5 text-[15px] font-semibold transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2"
+					className="mt-2.5 self-start"
 				>
 					Scrivici
-				</button>
+				</Button>
 			</Card>
 
 			<Sheet open={open} onOpenChange={onOpenChange}>

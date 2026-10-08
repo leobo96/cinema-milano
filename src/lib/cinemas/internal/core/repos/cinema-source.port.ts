@@ -1,4 +1,4 @@
-/** A film as a cinema's site publishes it: title uncleaned, times HH:MM. */
+/** A film as a cinema's site publishes it: title uncleaned, times H:MM or H.MM in any order. */
 export type FilmRow = {
 	title: string;
 	cover: string | null;

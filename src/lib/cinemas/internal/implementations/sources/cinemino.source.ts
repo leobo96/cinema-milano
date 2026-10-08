@@ -41,13 +41,13 @@ export const cinemino: CinemaSource = {
 			)?.[1];
 			if (!title) continue;
 			const times = [
-				...block.matchAll(/class="movietime_hour">\s*(\d{1,2}):(\d{2})\s*</g),
-			].map(([, h, min]) => `${h.padStart(2, "0")}:${min}`);
+				...block.matchAll(/class="movietime_hour">\s*(\d{1,2}:\d{2})\s*</g),
+			].map(([, time]) => time);
 			if (times.length === 0) continue;
 			films.push({
 				title: decodeEntities(title.replace(/<[^>]+>/g, "")).trim(),
 				cover: block.match(/<img [^>]*?src="([^"]+)"/)?.[1] ?? null,
-				times: [...new Set(times)].sort(),
+				times,
 			});
 		}
 		return films;

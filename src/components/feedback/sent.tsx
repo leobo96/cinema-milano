@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import { SheetHeading } from "#/components/feedback/sheet-heading";
+import { Button } from "#/components/ui/button";
 import { SheetClose, SheetDescription } from "#/components/ui/sheet";
 
 export function Sent() {
@@ -14,8 +15,10 @@ export function Sent() {
 				<SheetDescription className="text-muted-foreground mt-1 mb-4 text-[15px]">
 					Se hai lasciato l’email ti rispondiamo lì.
 				</SheetDescription>
-				<SheetClose className="bg-secondary inline-flex min-h-11 w-full items-center justify-center rounded-full px-5 text-[15px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2">
-					Chiudi
+				<SheetClose asChild>
+					<Button variant="secondary" className="w-full">
+						Chiudi
+					</Button>
 				</SheetClose>
 			</div>
 		</>

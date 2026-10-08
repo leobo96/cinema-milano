@@ -50,8 +50,8 @@ export const stella: CinemaSource = {
 						),
 						cover: meta(page, "og:image"),
 						times: [
-							...item.matchAll(/<li>\s*(\d{1,2})[:.](\d{2})\s*<\/li>/g),
-						].map(([, h, min]) => `${h.padStart(2, "0")}:${min}`),
+							...item.matchAll(/<li>\s*(\d{1,2}[:.]\d{2})\s*<\/li>/g),
+						].map(([, time]) => time),
 					};
 				}
 				return null;

@@ -65,7 +65,7 @@ export const arlecchino: CinemaSource = {
 					item.match(/<h3[^>]*><a [^>]*>([^<]*)<\/a>/)?.[1] ?? "",
 				).trim();
 				if (!title) continue;
-				const time = `${when[4].padStart(2, "0")}:${when[5]}`;
+				const time = `${when[4]}:${when[5]}`;
 				const film = byTitle.get(title) ?? {
 					title,
 					cover: covers.get(id) ?? null,
@@ -76,9 +76,6 @@ export const arlecchino: CinemaSource = {
 			}
 			if (minDay > target) break;
 		}
-		return [...byTitle.values()].map((f) => ({
-			...f,
-			times: [...new Set(f.times)].sort(),
-		}));
+		return [...byTitle.values()];
 	},
 };

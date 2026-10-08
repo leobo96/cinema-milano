@@ -53,15 +53,15 @@ export const mexico: CinemaSource = {
 			if (!title) continue;
 			const times = [
 				...block.matchAll(
-					/<span class="time"[^>]*>[^<]*?(\d{1,2})[:.](\d{2})\s*</g,
+					/<span class="time"[^>]*>[^<]*?(\d{1,2}[:.]\d{2})\s*</g,
 				),
-			].map(([, h, min]) => `${h.padStart(2, "0")}:${min}`);
+			].map(([, time]) => time);
 			if (times.length === 0) continue;
 			const img = block.match(/<img src="([^"]+)"/)?.[1];
 			films.push({
 				title: decodeEntities(title.replace(/<[^>]+>/g, "")).trim(),
 				cover: img ? new URL(img, PAGE).href : null,
-				times: [...new Set(times)].sort(),
+				times,
 			});
 		}
 		return films;

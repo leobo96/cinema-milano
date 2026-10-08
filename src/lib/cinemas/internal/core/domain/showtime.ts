@@ -6,6 +6,19 @@ type Scheduled = Pick<FilmSnapshot, "times">;
 const nightOrder = (time = ""): string =>
 	time < "05:00" ? `2${time}` : `1${time}`;
 
+const clockTime = /^(\d{1,2})[:.](\d{2})$/;
+
+/** Pads "9.30" to "09:30", dedupes, and orders by the night. */
+export const normaliseTimes = (times: string[]): string[] =>
+	[
+		...new Set(
+			times.map((time) => {
+				const match = clockTime.exec(time.trim());
+				return match ? `${match[1].padStart(2, "0")}:${match[2]}` : time;
+			}),
+		),
+	].sort((left, right) => nightOrder(left).localeCompare(nightOrder(right)));
+
 /** `now` is HH:MM in Milan, or null on a day other than today. */
 export const hasStarted = (time: string, now: string | null): boolean =>
 	now != null && nightOrder(time) <= nightOrder(now);

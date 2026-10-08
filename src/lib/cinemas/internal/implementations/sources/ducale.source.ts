@@ -41,8 +41,8 @@ export const ducale: CinemaSource = {
 				.find((l) => l.includes(`<strong>${label}</strong>`));
 			if (!line) continue;
 			const times = [
-				...line.matchAll(/<strong>(\d{1,2})[:.](\d{2})<\/strong>/g),
-			].map(([, h, min]) => `${h.padStart(2, "0")}:${min}`);
+				...line.matchAll(/<strong>(\d{1,2}[:.]\d{2})<\/strong>/g),
+			].map(([, time]) => time);
 			if (times.length === 0) continue;
 			const rawTitle = box.match(
 				/<h3 class="vw-post-box-title">\s*<a href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/,
@@ -54,7 +54,7 @@ export const ducale: CinemaSource = {
 					.replace(/\s*●.*$/, "")
 					.replace(/\s+/g, " ")
 					.trim(),
-				times: times.sort(),
+				times,
 			});
 		}
 

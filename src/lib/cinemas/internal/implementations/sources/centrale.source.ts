@@ -25,9 +25,7 @@ const LIST = new RegExp(
 );
 
 function parseTimes(raw: string): string[] {
-	return [...raw.matchAll(/(\d{1,2})[:.](\d{2})/g)].map(
-		([, h, m]) => `${h.padStart(2, "0")}:${m}`,
-	);
+	return raw.match(/\d{1,2}[:.]\d{2}/g) ?? [];
 }
 
 /**
@@ -60,15 +58,14 @@ export const centrale: CinemaSource = {
 			const desc = decodeEntities(cdata("description") ?? "");
 			if (!title || !desc) continue;
 			const mon = (s: string) => monthNames.indexOf(s.toLowerCase()) + 1;
-			const times = new Set<string>();
+			const times: string[] = [];
 
 			for (const r of desc.matchAll(RANGE)) {
 				const endM = mon(r[4]);
 				const startM = r[2] ? mon(r[2]) : endM;
 				const from = startM * 100 + Number(r[1]);
 				const to = endM * 100 + Number(r[3]);
-				if (key >= from && key <= to)
-					for (const t of parseTimes(r[5])) times.add(t);
+				if (key >= from && key <= to) times.push(...parseTimes(r[5]));
 			}
 			for (const r of desc.matchAll(LIST)) {
 				const days = r[1].match(/\d{1,2}/g)?.map(Number) ?? [];
@@ -76,14 +73,13 @@ export const centrale: CinemaSource = {
 				const hi = days[days.length - 1];
 				const isRange = /^\s*\d+\s*-\s*\d+\s*$/.test(r[1]);
 				const hit = isRange ? d >= lo && d <= hi : days.includes(d);
-				if (hit && mon(r[2]) === m)
-					for (const t of parseTimes(r[3])) times.add(t);
+				if (hit && mon(r[2]) === m) times.push(...parseTimes(r[3]));
 			}
-			if (times.size === 0) continue;
+			if (times.length === 0) continue;
 			films.push({
 				title,
 				cover: item.match(/<enclosure url="([^"]+)"/)?.[1] ?? null,
-				times: [...times].sort(),
+				times,
 			});
 		}
 		return films;

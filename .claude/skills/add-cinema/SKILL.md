@@ -20,7 +20,7 @@ Fetch the programme page (`curl -sA 'Mozilla/5.0' <url>`) and find where the sho
 
 - Export a `CinemaSource` (port in `core/repos/cinema-source.port.ts`; `id`, `name`, `url`, `scrape(date)`). `date` is `YYYY-MM-DD` in Europe/Rome.
 - Use `fetchHtml`, `decodeEntities`, `meta`, `monthNames` from `#/lib/cinemas/internal/implementations/html`; no DOM parser dependency.
-- Return times as `HH:MM`, titles exactly as the site writes them (normalisation happens in `core/domain/film-title.ts`), `cover` as an absolute URL or `null`.
+- Return times and titles exactly as the site writes them (`9.30` is fine; padding, dedupe and night ordering happen in `core/domain/showtime.ts`, title cleaning in `core/domain/film-title.ts`), `cover` as an absolute URL or `null`.
 - Throw a plain `Error` when the expected markup is missing, so a site redesign shows up as an error card instead of a silently empty cinema.
 - Put a JSDoc above the export describing the source markup the regexes rely on.
 

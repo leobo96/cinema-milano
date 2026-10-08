@@ -91,7 +91,7 @@ function Home() {
 							<a
 								href={`#${cinema.id}`}
 								className={cn(
-									"bg-card hover:bg-accent inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-[15px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
+									"bg-card hover:bg-accent inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-[15px] font-medium transition-colors",
 									cinema.films.length === 0 && "text-muted-foreground",
 								)}
 							>

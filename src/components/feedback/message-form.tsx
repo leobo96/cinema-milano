@@ -2,15 +2,14 @@ import { useMutation } from "@tanstack/react-query";
 import { type FormEvent, useState } from "react";
 import { SheetHeading } from "#/components/feedback/sheet-heading";
 import { topics } from "#/components/feedback/topics";
+import { Button } from "#/components/ui/button";
 import { SheetDescription } from "#/components/ui/sheet";
 import { capture, type FeedbackCategory } from "#/lib/analytics";
 import { openSupportTicket, SupportTicketError } from "#/lib/support";
 
 const field =
-	"bg-secondary text-foreground placeholder:text-muted-foreground w-full rounded-[10px] px-3.5 py-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2";
+	"bg-secondary text-foreground placeholder:text-muted-foreground w-full rounded-[10px] px-3.5 py-3 text-base";
 const fieldLabel = "text-muted-foreground mx-1 mb-1.5 block text-[13px]";
-const primaryButton =
-	"bg-foreground text-background inline-flex min-h-11 w-full items-center justify-center rounded-full px-5 text-[15px] font-semibold transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-40";
 
 export function MessageForm({
 	category,
@@ -97,13 +96,13 @@ export function MessageForm({
 						pubblicità, disattivalo per questa pagina.
 					</p>
 				)}
-				<button
+				<Button
 					type="submit"
 					disabled={send.isPending || message.trim() === ""}
-					className={primaryButton}
+					className="w-full"
 				>
 					{send.isPending ? "Invio…" : "Invia"}
-				</button>
+				</Button>
 			</form>
 		</>
 	);
