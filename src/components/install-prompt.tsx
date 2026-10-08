@@ -1,5 +1,6 @@
 import { Share, SquarePlus, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { Button } from "#/components/ui/button";
 import { Card } from "#/components/ui/card";
 import { capture } from "#/lib/analytics";
 import {
@@ -109,7 +110,7 @@ export function InstallPrompt() {
 							<p className="text-muted-foreground mt-1 text-[15px] leading-snug">
 								Gli orari di oggi a un tocco, come un’app.
 							</p>
-							<button
+							<Button
 								type="button"
 								onClick={async () => {
 									await platform.event.prompt();
@@ -117,10 +118,10 @@ export function InstallPrompt() {
 									capture("home_screen_install_answered", { outcome });
 									setPlatform(null);
 								}}
-								className="bg-foreground text-background mt-2.5 inline-flex min-h-11 items-center rounded-full px-5 text-[15px] font-semibold transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2"
+								className="mt-2.5"
 							>
 								Installa
-							</button>
+							</Button>
 						</>
 					)}
 				</div>
