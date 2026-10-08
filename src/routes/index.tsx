@@ -1,5 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
+import { cn } from "cn";
 import {
 	AlertCircle,
 	ArrowUpRight,
@@ -23,7 +24,6 @@ import {
 } from "#/lib/cinemas";
 import { showtimesQuery } from "#/lib/showtimes-query";
 import { isIsoDate, prettyDate, timeInRome } from "#/lib/time";
-import { cn } from "#/lib/utils";
 
 type Search = { date?: string };
 type ShownFilm = ListingSnapshot["films"][number];
