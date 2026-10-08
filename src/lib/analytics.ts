@@ -1,4 +1,5 @@
 import posthog from "posthog-js";
+import type { SupportTicketFailure } from "#/lib/support";
 
 type HomeScreenMethod = "prompt" | "ios";
 type NoProperties = Record<string, never>;
@@ -13,7 +14,15 @@ export type AnalyticsEvents = {
 	home_screen_install_answered: { outcome: "accepted" | "dismissed" };
 	home_screen_app_installed: NoProperties;
 	home_screen_app_opened: NoProperties;
+	feedback_opened: NoProperties;
+	feedback_sent: { category: FeedbackCategory };
+	feedback_send_failed: {
+		category: FeedbackCategory;
+		reason: SupportTicketFailure;
+	};
 };
+
+export type FeedbackCategory = "missing_cinema" | "broken_page" | "idea";
 
 const isEnabled = Boolean(
 	import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN &&

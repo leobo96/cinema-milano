@@ -6,6 +6,7 @@ import {
 	Info,
 } from "lucide-react";
 import { Fragment, useEffect, useState } from "react";
+import { FeedbackPrompt } from "#/components/feedback-prompt";
 import { InstallPrompt } from "#/components/install-prompt";
 import { Badge } from "#/components/ui/badge";
 import { Card } from "#/components/ui/card";
@@ -141,6 +142,7 @@ function Home() {
 						)}
 					</Fragment>
 				))}
+				<FeedbackPrompt />
 			</main>
 
 			<footer className="text-muted-foreground mx-auto max-w-2xl px-5 pb-[max(env(safe-area-inset-bottom),2.5rem)] text-[13px] leading-[18px]">
