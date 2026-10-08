@@ -13,7 +13,8 @@
     "format": "biome format",
     "lint": "biome lint",
     "check": "biome check",
-    "try-cinema": "tsx scripts/try-cinema.ts"
+    "try-cinema": "tsx scripts/try-cinema.ts",
+    "check-messages": "tsx scripts/check-messages.ts"
   },
   "dependencies": {
     "@opentelemetry/exporter-logs-otlp-http": "^0.222.0",
@@ -42,6 +43,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.5",
+    "@inlang/paraglide-js": "^2.26.0",
     "@tailwindcss/typography": "^0.5.16",
     "@tanstack/devtools-vite": "0.8.5",
     "@tanstack/router-cli": "^1.132.0",

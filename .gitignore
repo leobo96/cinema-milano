@@ -14,3 +14,6 @@ todos.json
 .vercel
 .env*
 .impeccable/*
+
+# Paraglide output, compiled from messages/ by the Vite plugin
+src/paraglide/

@@ -1,0 +1,6 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"feedback_sent_title": "Got it, thanks",
+	"feedback_sent_reply_note": "If you left your email, we'll reply there.",
+	"feedback_sent_close": "Close"
+}
