@@ -14,7 +14,8 @@
     "lint": "biome lint",
     "check": "biome check",
     "try-cinema": "tsx scripts/try-cinema.ts",
-    "check-messages": "tsx scripts/check-messages.ts"
+    "check-messages": "tsx scripts/check-messages.ts",
+    "postinstall": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --strategy baseLocale --emit-ts-declarations"
   },
   "dependencies": {
     "@opentelemetry/exporter-logs-otlp-http": "^0.222.0",

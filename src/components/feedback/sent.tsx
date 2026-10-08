@@ -18,7 +18,7 @@ export function Sent() {
 				</SheetDescription>
 				<SheetClose asChild>
 					<Button variant="secondary" className="w-full">
-						{m.feedback_sent_close()}
+						{m.feedback_close()}
 					</Button>
 				</SheetClose>
 			</div>
