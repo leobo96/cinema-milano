@@ -2,52 +2,16 @@ import { Share, SquarePlus, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Card } from "#/components/ui/card";
 import { capture } from "#/lib/analytics";
+import {
+	type InstallPromptEvent,
+	isInstallPromptEvent,
+	isIos,
+	isStandalone,
+	rememberDismissal,
+	wasDismissed,
+} from "#/lib/home-screen";
 
-type InstallPromptEvent = Event & {
-	prompt: () => Promise<unknown>;
-	userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
-};
 type Platform = { kind: "prompt"; event: InstallPromptEvent } | { kind: "ios" };
-
-const dismissedKey = "install-prompt-dismissed";
-
-function isInstallPromptEvent(event: Event): event is InstallPromptEvent {
-	return (
-		"prompt" in event &&
-		typeof event.prompt === "function" &&
-		"userChoice" in event
-	);
-}
-
-function isStandalone(): boolean {
-	return (
-		window.matchMedia("(display-mode: standalone)").matches ||
-		("standalone" in navigator && navigator.standalone === true)
-	);
-}
-
-// iPadOS reports itself as a Mac; the touch points give it away.
-function isIos(): boolean {
-	const agent = navigator.userAgent;
-	return (
-		/iPhone|iPad|iPod/.test(agent) ||
-		(agent.includes("Macintosh") && navigator.maxTouchPoints > 1)
-	);
-}
-
-function wasDismissed(): boolean {
-	try {
-		return localStorage.getItem(dismissedKey) != null;
-	} catch {
-		return false;
-	}
-}
-
-function rememberDismissal() {
-	try {
-		localStorage.setItem(dismissedKey, new Date().toISOString());
-	} catch {}
-}
 
 /** Invites phone visitors to add the page to their home screen. */
 export function InstallPrompt() {
