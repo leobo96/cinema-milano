@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { cn } from "cn";
 import { Fragment } from "react";
 import { CinemaSection } from "#/components/cinema-section";
-import { FeedbackPrompt } from "#/components/feedback-prompt";
+import { FeedbackPrompt } from "#/components/feedback/feedback-prompt";
 import { InstallPrompt } from "#/components/install-prompt";
 import { useNow } from "#/hooks/use-now";
 import { bySoonestShow } from "#/lib/cinemas";
