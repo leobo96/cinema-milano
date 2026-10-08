@@ -39,14 +39,11 @@ export const asteria: CinemaSource = {
 			if (+start[1] !== y || +start[2] !== m || +start[3] !== d) continue;
 			const title = decodeEntities(JSON.parse(`"${name}"`)).trim();
 			const cover = json.match(/"image":"([^"]+)"/)?.[1] ?? null;
-			const time = `${start[4].padStart(2, "0")}:${start[5]}`;
+			const time = `${start[4]}:${start[5]}`;
 			const film = byTitle.get(title) ?? { title, cover, times: [] };
 			film.times.push(time);
 			byTitle.set(title, film);
 		}
-		return [...byTitle.values()].map((f) => ({
-			...f,
-			times: [...new Set(f.times)].sort(),
-		}));
+		return [...byTitle.values()];
 	},
 };

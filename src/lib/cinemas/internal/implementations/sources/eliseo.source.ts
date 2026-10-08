@@ -63,9 +63,9 @@ export const eliseo: CinemaSource = {
 			if (!row) continue;
 			const times = [
 				...row.matchAll(
-					/<span class="orario_"[^>]*>\s*(\d{1,2})[:.](\d{2})\s*<\/span>/g,
+					/<span class="orario_"[^>]*>\s*(\d{1,2}[:.]\d{2})\s*<\/span>/g,
 				),
-			].map(([, h, min]) => `${h.padStart(2, "0")}:${min}`);
+			].map(([, time]) => time);
 			if (times.length === 0) continue;
 			const src = block.match(
 				/<div class="locandina">[\s\S]*?<img src="([^"]+)"/,
@@ -79,7 +79,7 @@ export const eliseo: CinemaSource = {
 					.replace(/\s+/g, " ")
 					.trim(),
 				cover: src ? new URL(decodeEntities(src), PAGE).href : null,
-				times: times.sort(),
+				times,
 			});
 		}
 		return films;

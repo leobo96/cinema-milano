@@ -49,18 +49,16 @@ export const orfeo: CinemaSource = {
 				.filter((m): m is RegExpMatchArray => m !== null);
 
 			entries.forEach((m, i) => {
-				const times = [...m[2].matchAll(/(\d{1,2})[:.](\d{2})/g)].map(
-					([, h, min]) => `${h.padStart(2, "0")}:${min}`,
-				);
+				const times = m[2].match(/\d{1,2}[:.]\d{2}/g) ?? [];
 				if (times.length === 0) return;
 				const title = m[1].trim();
 				const poster = slides.length === entries.length ? slides[i] : null;
 				const prev = byTitle.get(title);
 				if (prev) {
-					prev.times = [...new Set([...prev.times, ...times])].sort();
+					prev.times.push(...times);
 					prev.cover ??= poster;
 				} else {
-					byTitle.set(title, { title, cover: poster, times: times.sort() });
+					byTitle.set(title, { title, cover: poster, times });
 				}
 			});
 		}
