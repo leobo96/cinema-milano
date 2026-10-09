@@ -28,5 +28,46 @@
 	"feedback_send": "Send",
 	"feedback_sending": "Sending…",
 	"feedback_sent_title": "Got it, thanks",
-	"feedback_sent_reply_note": "If you left your email, we’ll reply there."
+	"feedback_sent_reply_note": "If you left your email, we’ll reply there.",
+	"app_title": "Cinema Milano today",
+	"app_title_on_date": "Cinema Milano · {date}",
+	"app_short_name": "Cinema today",
+	"app_error_title": "Something went wrong",
+	"app_error_body": "Reload the page to try again.",
+	"page_heading": "Cinema Milano",
+	"page_heading_today": "Cinema Milano {#accent}today{/accent}",
+	"page_load_error": "Couldn’t load the programme. {#retry}Try again{/retry}.",
+	"page_nav_label": "Go to cinema",
+	"page_nav_film_count": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count}{#hidden} film{/hidden}",
+				"countPlural=other": "{count}{#hidden} films{/hidden}"
+			}
+		}
+	],
+	"page_footer_source": "Times taken from the cinemas’ websites, updated at {#time}{updatedAt}{/time}.",
+	"page_footer_started": "Crossed-out times have already started.",
+	"cinema_new_tab": "(opens in a new tab)",
+	"cinema_unavailable": "Programme unavailable right now. {#link}Check the cinema’s website{/link}.",
+	"cinema_no_shows_today": "No screenings today.",
+	"cinema_no_shows_on_date": "No screenings on this date.",
+	"film_original_version": "Original version",
+	"film_original_version_hint": "(original version)",
+	"film_times_label": "Times for {title}",
+	"film_next_show": ", next",
+	"film_started": ", already started",
+	"film_starts_in": "in {minutes} min",
+	"install_title": "Add to Home Screen",
+	"install_ios_steps": "Tap {#share/} {#strong}Share{/strong}, then {#add/} {#strong}Add to Home Screen{/strong}.",
+	"install_pitch": "Today’s times one tap away, like an app.",
+	"install_action": "Install",
+	"install_dismiss": "Not now"
 }

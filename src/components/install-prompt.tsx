@@ -1,8 +1,10 @@
+import { ParaglideMessage } from "@inlang/paraglide-js-react";
 import { Share, SquarePlus, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "#/components/ui/button";
 import { Card } from "#/components/ui/card";
 import { capture } from "#/lib/analytics";
+
 import {
 	type InstallPromptEvent,
 	isInstallPromptEvent,
@@ -11,6 +13,10 @@ import {
 	rememberDismissal,
 	wasDismissed,
 } from "#/lib/home-screen";
+import { m } from "#/paraglide/messages";
+
+const inlineIcon =
+	"text-foreground inline size-[1.1em] -translate-y-px align-middle";
 
 type Platform = { kind: "prompt"; event: InstallPromptEvent } | { kind: "ios" };
 
@@ -85,30 +91,27 @@ export function InstallPrompt() {
 						id="install-prompt-title"
 						className="text-[17px] leading-[22px] font-semibold"
 					>
-						Aggiungi alla Home
+						{m.install_title()}
 					</h2>
 					{platform.kind === "ios" ? (
 						<p className="text-muted-foreground mt-1 text-[15px] leading-snug">
-							Tocca{" "}
-							<Share
-								aria-hidden
-								className="text-foreground inline size-[1.1em] -translate-y-px align-middle"
-							/>{" "}
-							<span className="text-foreground font-medium">Condividi</span>,
-							poi{" "}
-							<SquarePlus
-								aria-hidden
-								className="text-foreground inline size-[1.1em] -translate-y-px align-middle"
-							/>{" "}
-							<span className="text-foreground font-medium">
-								Aggiungi alla schermata Home
-							</span>
-							.
+							<ParaglideMessage
+								message={m.install_ios_steps}
+								markup={{
+									share: () => <Share aria-hidden className={inlineIcon} />,
+									add: () => <SquarePlus aria-hidden className={inlineIcon} />,
+									strong: ({ children }) => (
+										<span className="text-foreground font-medium">
+											{children}
+										</span>
+									),
+								}}
+							/>
 						</p>
 					) : (
 						<>
 							<p className="text-muted-foreground mt-1 text-[15px] leading-snug">
-								Gli orari di oggi a un tocco, come un’app.
+								{m.install_pitch()}
 							</p>
 							<Button
 								type="button"
@@ -120,7 +123,7 @@ export function InstallPrompt() {
 								}}
 								className="mt-2.5"
 							>
-								Installa
+								{m.install_action()}
 							</Button>
 						</>
 					)}
@@ -128,7 +131,7 @@ export function InstallPrompt() {
 				<button
 					type="button"
 					onClick={dismiss}
-					aria-label="Non ora"
+					aria-label={m.install_dismiss()}
 					className="text-muted-foreground hover:text-foreground flex size-11 flex-none items-center justify-center self-start rounded-full transition-colors focus-visible:-outline-offset-2"
 				>
 					<X aria-hidden className="size-5" />

@@ -1,3 +1,4 @@
+import { ParaglideMessage } from "@inlang/paraglide-js-react";
 import { cn } from "cn";
 import {
 	AlertCircle,
@@ -16,6 +17,7 @@ import {
 	showStatus,
 	upcomingFirst,
 } from "#/lib/cinemas";
+import { m } from "#/paraglide/messages";
 
 type ShownFilm = ListingSnapshot["films"][number];
 
@@ -61,7 +63,7 @@ export function CinemaSection({
 						aria-hidden
 						className="text-muted-foreground group-hover:text-primary-ink size-5 transition-colors"
 					/>
-					<span className="sr-only">(si apre in una nuova scheda)</span>
+					<span className="sr-only">{m.cinema_new_tab()}</span>
 				</a>
 			</h2>
 			<Card className="gap-0 overflow-hidden rounded-2xl border-0 py-0 shadow-none">
@@ -72,19 +74,24 @@ export function CinemaSection({
 							className="text-destructive mt-0.5 size-5 flex-none"
 						/>
 						<span>
-							Programma non disponibile al momento.{" "}
-							<a
-								href={cinema.url}
-								onClick={() =>
-									captureCinemaWebsiteOpen("unavailable_programme")
-								}
-								target="_blank"
-								rel="noreferrer"
-								className="text-primary-ink font-medium underline underline-offset-4"
-							>
-								Controlla sul sito del cinema
-							</a>
-							.
+							<ParaglideMessage
+								message={m.cinema_unavailable}
+								markup={{
+									link: ({ children }) => (
+										<a
+											href={cinema.url}
+											onClick={() =>
+												captureCinemaWebsiteOpen("unavailable_programme")
+											}
+											target="_blank"
+											rel="noreferrer"
+											className="text-primary-ink font-medium underline underline-offset-4"
+										>
+											{children}
+										</a>
+									),
+								}}
+							/>
 						</span>
 					</p>
 				) : cinema.notice ? (
@@ -94,9 +101,7 @@ export function CinemaSection({
 					</p>
 				) : cinema.films.length === 0 ? (
 					<p className="text-muted-foreground px-4 py-3.5 text-[15px]">
-						{isToday
-							? "Nessuna proiezione oggi."
-							: "Nessuna proiezione in questa data."}
+						{isToday ? m.cinema_no_shows_today() : m.cinema_no_shows_on_date()}
 					</p>
 				) : (
 					<ul>
@@ -161,16 +166,16 @@ function FilmItem({
 							key={tag}
 							variant="secondary"
 							className="text-muted-foreground flex-none rounded-[5px] px-1.5 py-0 text-xs font-semibold"
-							title="Versione originale"
+							title={m.film_original_version()}
 						>
 							{tag}
-							<span className="sr-only"> (versione originale)</span>
+							<span className="sr-only"> {m.film_original_version_hint()}</span>
 						</Badge>
 					))}
 				</div>
 
 				<ul
-					aria-label={`Orari di ${film.title}`}
+					aria-label={m.film_times_label({ title: film.title })}
 					className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5"
 				>
 					{film.times.map((time) => {
@@ -181,7 +186,7 @@ function FilmItem({
 								{status === "next" ? (
 									<Badge className="h-8 rounded-full px-3 text-[15px] font-semibold tabular-nums">
 										<time>{time}</time>
-										<span className="sr-only">, il prossimo</span>
+										<span className="sr-only">{m.film_next_show()}</span>
 									</Badge>
 								) : (
 									<time
@@ -193,13 +198,13 @@ function FilmItem({
 									>
 										{time}
 										{status === "started" && (
-											<span className="sr-only">, già iniziato</span>
+											<span className="sr-only">{m.film_started()}</span>
 										)}
 									</time>
 								)}
 								{minutes != null && (
 									<span className="text-primary-ink text-[13px] font-semibold">
-										tra {minutes} min
+										{m.film_starts_in({ minutes })}
 									</span>
 								)}
 							</li>

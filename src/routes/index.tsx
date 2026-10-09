@@ -1,3 +1,4 @@
+import { ParaglideMessage } from "@inlang/paraglide-js-react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { cn } from "cn";
@@ -9,6 +10,7 @@ import { useNow } from "#/hooks/use-now";
 import { bySoonestShow } from "#/lib/cinemas";
 import { showtimesQuery } from "#/lib/showtimes-query";
 import { isIsoDate, prettyDate } from "#/lib/time";
+import { m } from "#/paraglide/messages";
 
 type Search = { date?: string };
 
@@ -31,24 +33,29 @@ export const Route = createFileRoute("/")({
 			{
 				title:
 					!loaderData || loaderData.isToday
-						? "Cinema Milano oggi"
-						: `Cinema Milano · ${prettyDate(loaderData.date)}`,
+						? m.app_title()
+						: m.app_title_on_date({ date: prettyDate(loaderData.date) }),
 			},
 		],
 	}),
 	component: Home,
 	errorComponent: () => (
 		<main className="mx-auto max-w-2xl px-5 pt-12">
-			<h1 className={largeTitle}>Cinema Milano</h1>
+			<h1 className={largeTitle}>{m.page_heading()}</h1>
 			<p className="text-muted-foreground mt-3 text-[17px]">
-				Non è stato possibile caricare la programmazione.{" "}
-				<a
-					href="/"
-					className="text-primary-ink font-medium underline underline-offset-4"
-				>
-					Riprova
-				</a>
-				.
+				<ParaglideMessage
+					message={m.page_load_error}
+					markup={{
+						retry: ({ children }) => (
+							<a
+								href="/"
+								className="text-primary-ink font-medium underline underline-offset-4"
+							>
+								{children}
+							</a>
+						),
+					}}
+				/>
 			</p>
 		</main>
 	),
@@ -67,8 +74,18 @@ function Home() {
 		<>
 			<header className="mx-auto max-w-2xl px-5 pt-[max(env(safe-area-inset-top),2.5rem)] pb-4">
 				<h1 className={cn(largeTitle, "text-balance")}>
-					Cinema Milano
-					{data.isToday && <span className="text-primary-display"> oggi</span>}
+					{data.isToday ? (
+						<ParaglideMessage
+							message={m.page_heading_today}
+							markup={{
+								accent: ({ children }) => (
+									<span className="text-primary-display">{children}</span>
+								),
+							}}
+						/>
+					) : (
+						m.page_heading()
+					)}
 				</h1>
 				<p className="text-muted-foreground mt-1 text-[17px] first-letter:uppercase">
 					<time dateTime={data.date}>{prettyDate(data.date)}</time>
@@ -82,7 +99,7 @@ function Home() {
 			</header>
 
 			<nav
-				aria-label="Vai al cinema"
+				aria-label={m.page_nav_label()}
 				className="bg-background/85 sticky top-0 z-10 backdrop-blur-xl backdrop-saturate-150 sm:static sm:bg-transparent sm:backdrop-blur-none"
 			>
 				<ul className="relative mx-auto flex max-w-2xl gap-2 overflow-x-auto px-5 py-2 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible">
@@ -97,8 +114,15 @@ function Home() {
 							>
 								{cinema.name}
 								<span className="text-muted-foreground tabular-nums">
-									{cinema.films.length}
-									<span className="sr-only"> film</span>
+									<ParaglideMessage
+										message={m.page_nav_film_count}
+										inputs={{ count: cinema.films.length }}
+										markup={{
+											hidden: ({ children }) => (
+												<span className="sr-only">{children}</span>
+											),
+										}}
+									/>
 								</span>
 							</a>
 						</li>
@@ -120,9 +144,16 @@ function Home() {
 			</main>
 
 			<footer className="text-muted-foreground mx-auto max-w-2xl px-5 pb-[max(env(safe-area-inset-bottom),2.5rem)] text-[13px] leading-[18px]">
-				Orari presi dai siti dei cinema, aggiornati alle{" "}
-				<time className="tabular-nums">{data.updatedAt}</time>.
-				{now != null && " Gli orari barrati sono già iniziati."}
+				<ParaglideMessage
+					message={m.page_footer_source}
+					inputs={{ updatedAt: data.updatedAt }}
+					markup={{
+						time: ({ children }) => (
+							<time className="tabular-nums">{children}</time>
+						),
+					}}
+				/>
+				{now != null && <> {m.page_footer_started()}</>}
 			</footer>
 		</>
 	);
