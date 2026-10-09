@@ -6,6 +6,8 @@ import { Button } from "#/components/ui/button";
 import { SheetDescription } from "#/components/ui/sheet";
 import { capture, type FeedbackCategory } from "#/lib/analytics";
 import { openSupportTicket, SupportTicketError } from "#/lib/support";
+import { m } from "#/paraglide/messages";
+import { baseLocale } from "#/paraglide/runtime";
 
 const field =
 	"bg-secondary text-foreground placeholder:text-muted-foreground w-full rounded-[10px] px-3.5 py-3 text-base";
@@ -41,27 +43,28 @@ export function MessageForm({
 	const submit = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
 		send.mutate({
-			message: `[${topic.title}] ${message.trim()}`,
+			// Support reads every ticket in the base locale, whatever the visitor sees.
+			message: `[${topic.title({}, { locale: baseLocale })}] ${message.trim()}`,
 			email: email.trim(),
 		});
 	};
 
 	return (
 		<>
-			<SheetHeading title={topic.title} onBack={onBack} />
+			<SheetHeading title={topic.title()} onBack={onBack} />
 			<SheetDescription className="sr-only">
-				Scrivi il tuo messaggio e, se vuoi una risposta, la tua email.
+				{m.feedback_form_description()}
 			</SheetDescription>
 			<form onSubmit={submit} className="flex flex-col gap-3.5">
 				<div>
 					<label htmlFor="feedback-message" className={fieldLabel}>
-						{topic.question}
+						{topic.question()}
 					</label>
 					<textarea
 						id="feedback-message"
 						value={message}
 						onChange={(event) => setMessage(event.target.value)}
-						placeholder={topic.example}
+						placeholder={topic.example()}
 						rows={4}
 						maxLength={2000}
 						required
@@ -72,19 +75,19 @@ export function MessageForm({
 				</div>
 				<div>
 					<label htmlFor="feedback-email" className={fieldLabel}>
-						Email, se vuoi una risposta
+						{m.feedback_email_label()}
 					</label>
 					<input
 						id="feedback-email"
 						type="email"
 						value={email}
 						onChange={(event) => setEmail(event.target.value)}
-						placeholder="nome@esempio.it"
+						placeholder={m.feedback_email_placeholder()}
 						autoComplete="email"
 						className={field}
 					/>
 					<p className="text-muted-foreground mx-1 mt-1.5 text-[13px] leading-[18px]">
-						Facoltativa. La usiamo solo per risponderti.
+						{m.feedback_email_note()}
 					</p>
 				</div>
 				{send.isError && (
@@ -92,8 +95,7 @@ export function MessageForm({
 						role="alert"
 						className="text-destructive mx-1 text-[13px] leading-[18px]"
 					>
-						Invio non riuscito. Riprova tra poco; se usi un blocco della
-						pubblicità, disattivalo per questa pagina.
+						{m.feedback_send_error()}
 					</p>
 				)}
 				<Button
@@ -101,7 +103,7 @@ export function MessageForm({
 					disabled={send.isPending || message.trim() === ""}
 					className="w-full"
 				>
-					{send.isPending ? "Invio…" : "Invia"}
+					{send.isPending ? m.feedback_sending() : m.feedback_send()}
 				</Button>
 			</form>
 		</>

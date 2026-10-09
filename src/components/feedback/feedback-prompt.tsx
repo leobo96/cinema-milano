@@ -6,6 +6,7 @@ import { Button } from "#/components/ui/button";
 import { Card } from "#/components/ui/card";
 import { Sheet, SheetContent } from "#/components/ui/sheet";
 import { capture, type FeedbackCategory } from "#/lib/analytics";
+import { m } from "#/paraglide/messages";
 
 type Step =
 	| { kind: "topics" }
@@ -32,17 +33,17 @@ export function FeedbackPrompt() {
 					id="feedback-prompt-title"
 					className="text-[17px] leading-[22px] font-semibold"
 				>
-					Manca qualcosa?
+					{m.feedback_prompt_title()}
 				</h2>
 				<p className="text-muted-foreground text-[15px] leading-snug">
-					Un cinema che vorresti, qualcosa che non va, un’idea. Leggiamo tutto.
+					{m.feedback_prompt_body()}
 				</p>
 				<Button
 					type="button"
 					onClick={() => onOpenChange(true)}
 					className="mt-2.5 self-start"
 				>
-					Scrivici
+					{m.feedback_prompt_open()}
 				</Button>
 			</Card>
 
