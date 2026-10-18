@@ -41,6 +41,7 @@ Why: PRODUCT.md persona 2 ("where is X showing?"). The owner also uses today's p
 - "Per cinema" remains the default view. The switch remembers the visitor's last choice (browser storage, wrapped in try/catch).
 - An open film has a shareable URL via a search param, such as `?film=<key>`.
 
+- Controls sit within thumb reach on phones: a floating bar at the bottom holds the "Per cinema / Per film" switch (full width of the bar) with a round search button on its right. Tapping search turns the bar into the search field above the keyboard, the button becomes close, and the gallery filters as the visitor types. On desktop the same controls sit at the top.
 - Wire-shape additions (`neighbourhood`, film `ticketUrl`) and the draft labels are approved.
 - Desktop panel overlays the gallery; the gallery never reflows.
 - The film view is today only. With `?date=` set to another day, the page stays on the cinema view and the "Per film" switch is hidden.
