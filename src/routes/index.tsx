@@ -104,6 +104,7 @@ function Home() {
 		navigate({
 			search: (previous) => withFilm(previous, key),
 			replace: key == null || openKey != null,
+			resetScroll: false,
 		});
 
 	useEffect(() => {

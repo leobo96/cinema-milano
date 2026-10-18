@@ -64,7 +64,8 @@ export function ViewBar({
 			<div
 				ref={bar}
 				data-view-bar
-				className="fixed inset-x-4 bottom-[calc(28px+env(safe-area-inset-bottom)+var(--keyboard-inset,0px))] z-20 flex items-center gap-2 sm:static sm:inset-auto sm:ml-auto sm:flex-row-reverse sm:justify-start"
+				data-searching={searching || undefined}
+				className="fixed inset-x-4 top-[calc(100svh-84px-env(safe-area-inset-bottom)-var(--keyboard-inset,0px))] z-20 flex items-center gap-2 sm:static sm:inset-auto sm:ml-auto sm:flex-row-reverse sm:justify-start"
 			>
 				<div
 					className={cn(

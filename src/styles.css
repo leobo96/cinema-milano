@@ -105,8 +105,22 @@
   }
 }
 
+body:has([data-slot="sheet-content"]) #ph-conversations-widget-container {
+  display: none;
+}
+
 @media (max-width: 639px) {
   body:has([data-view-bar]) #ph-conversations-widget-container > * {
-    bottom: calc(100px + env(safe-area-inset-bottom)) !important;
+    right: 16px !important;
+    top: calc(100svh - 81px - env(safe-area-inset-bottom)) !important;
+    bottom: auto !important;
+  }
+
+  body:has([data-view-bar]) [data-view-bar] {
+    right: calc(16px + 50px + 8px);
+  }
+
+  body:has([data-searching]) #ph-conversations-widget-container > * {
+    display: none !important;
   }
 }
