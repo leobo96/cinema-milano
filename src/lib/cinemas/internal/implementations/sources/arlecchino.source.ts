@@ -18,6 +18,10 @@ const LOOP = "e-page-a027ef2";
  * until one starts after the requested day. Sticky undated cards are skipped,
  * and screenings of the same title are merged. The cover comes from the
  * card's background image in its inline `loop-dynamic` style.
+ * Both the title link and the cover link go to the cinetecamilano.it film page.
+ * Ticketed cards also hold `<div class="dkrcma-ticket-link-cta"><a href=...>Acquista`,
+ * a per-film `arlecchino.cinetecadimilano.18tickets.it/film/<id>` URL. Event
+ * cards (masterclasses, undated entries) have no such link.
  */
 export const arlecchino: CinemaSource = {
 	id: "arlecchino",
@@ -68,11 +72,16 @@ export const arlecchino: CinemaSource = {
 				).trim();
 				if (!title) continue;
 				const time = `${when[4]}:${when[5]}`;
+				const ticketUrl = item.match(
+					/class="dkrcma-ticket-link-cta">\s*<a href="([^"]+)"/,
+				)?.[1];
 				const film = byTitle.get(title) ?? {
 					title,
 					cover: covers.get(id) ?? null,
 					times: [],
 				};
+				if (film.ticketUrl == null && ticketUrl != null)
+					film.ticketUrl = ticketUrl;
 				film.times.push(time);
 				byTitle.set(title, film);
 			}
