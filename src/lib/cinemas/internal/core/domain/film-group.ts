@@ -39,6 +39,11 @@ const commonSpelling = (spellings: Map<string, number>): string =>
 export const cinemaCount = (film: FilmGroup): number =>
 	new Set(film.screenings.map((screening) => screening.cinemaId)).size;
 
+export const unavailableCinemas = (listings: ListingSnapshot[]): string[] =>
+	listings
+		.filter((listing) => listing.error != null || listing.notice != null)
+		.map((listing) => listing.name);
+
 export const groupFilms = (listings: ListingSnapshot[]): FilmGroup[] => {
 	const entries = listings.flatMap((listing) =>
 		listing.films.map((film) => ({ listing, film })),

@@ -11,7 +11,7 @@ import { NewsletterInterest } from "#/components/newsletter-interest";
 import { ViewBar } from "#/components/view-bar";
 import { useNow } from "#/hooks/use-now";
 import { useViewPreference, type View } from "#/hooks/use-view-preference";
-import { bySoonestShow, groupFilms } from "#/lib/cinemas";
+import { bySoonestShow, groupFilms, unavailableCinemas } from "#/lib/cinemas";
 import { showtimesQuery } from "#/lib/showtimes-query";
 import { isIsoDate, prettyDate } from "#/lib/time";
 import { m } from "#/paraglide/messages";
@@ -83,9 +83,7 @@ function Home() {
 	// Ordered by the load-time clock so sections don't jump while reading.
 	const cinemas = bySoonestShow(data.cinemas, data.isToday ? data.now : null);
 	const films = groupFilms(data.cinemas);
-	const unavailable = data.cinemas
-		.filter((cinema) => cinema.error != null || cinema.notice != null)
-		.map((cinema) => cinema.name);
+	const unavailable = unavailableCinemas(data.cinemas);
 	const { film: filmParam } = Route.useSearch();
 	const navigate = Route.useNavigate();
 	const [preferred, setPreferred] = useViewPreference();
@@ -100,7 +98,6 @@ function Home() {
 		: openKey != null
 			? "film"
 			: (visitView ?? preferred);
-	const column = view === "film" ? "max-w-5xl" : "max-w-2xl";
 
 	const setFilm = (key: string | undefined) =>
 		navigate({ search: (previous) => withFilm(previous, key), replace: true });
@@ -121,6 +118,7 @@ function Home() {
 
 	const changeView = (next: View) => {
 		setVisitView(null);
+		setQuery("");
 		setPreferred(next);
 	};
 
@@ -131,12 +129,7 @@ function Home() {
 
 	return (
 		<>
-			<header
-				className={cn(
-					"mx-auto flex flex-wrap items-end justify-between gap-x-6 gap-y-4 px-5 pt-[max(env(safe-area-inset-top),2.5rem)] pb-4",
-					column,
-				)}
-			>
+			<header className="mx-auto flex max-w-5xl flex-wrap items-end justify-between gap-x-6 gap-y-4 px-5 pt-[max(env(safe-area-inset-top),2.5rem)] pb-4">
 				<div>
 					<h1 className={cn(largeTitle, "text-balance")}>
 						{data.isToday ? (
@@ -177,7 +170,7 @@ function Home() {
 					aria-label={m.page_nav_label()}
 					className="bg-background/85 sticky top-0 z-10 backdrop-blur-xl backdrop-saturate-150 sm:static sm:bg-transparent sm:backdrop-blur-none"
 				>
-					<ul className="relative mx-auto flex max-w-2xl gap-2 overflow-x-auto px-5 py-2 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible">
+					<ul className="relative mx-auto flex max-w-5xl gap-2 overflow-x-auto px-5 py-2 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible">
 						{cinemas.map((cinema) => (
 							<li key={cinema.id} className="flex-none">
 								<a
@@ -206,39 +199,46 @@ function Home() {
 				</nav>
 			)}
 
-			<main className={cn("mx-auto space-y-7 px-4 pt-4 pb-6", column)}>
-				{view === "film" ? (
-					<FilmGallery
-						films={films}
-						query={query}
-						openKey={openKey}
-						onOpen={setFilm}
-						unavailable={unavailable}
-						now={now}
-						onClose={closeFilm}
-					/>
-				) : (
-					cinemas.map((cinema, index) => (
-						<Fragment key={cinema.id}>
-							<CinemaSection cinema={cinema} now={now} isToday={data.isToday} />
-							{index ===
-								Math.min(INSTALL_PROMPT_AFTER_CINEMAS, cinemas.length) - 1 && (
-								<InstallPrompt />
-							)}
-						</Fragment>
-					))
-				)}
-				<NewsletterInterest />
-				<FeedbackPrompt />
+			<main className="mx-auto max-w-5xl px-4 pt-4 pb-6">
+				<div className={cn("space-y-7", view === "cinema" && "max-w-2xl")}>
+					{view === "film" ? (
+						<>
+							<FilmGallery
+								films={films}
+								query={query}
+								openKey={openKey}
+								onOpen={setFilm}
+								unavailable={unavailable}
+								now={now}
+								onClose={closeFilm}
+							/>
+							<InstallPrompt />
+						</>
+					) : (
+						cinemas.map((cinema, index) => (
+							<Fragment key={cinema.id}>
+								<CinemaSection
+									cinema={cinema}
+									now={now}
+									isToday={data.isToday}
+								/>
+								{index ===
+									Math.min(INSTALL_PROMPT_AFTER_CINEMAS, cinemas.length) -
+										1 && <InstallPrompt />}
+							</Fragment>
+						))
+					)}
+					<NewsletterInterest />
+					<FeedbackPrompt />
+				</div>
 			</main>
 
 			<footer
 				className={cn(
-					"text-muted-foreground mx-auto px-5 text-[13px] leading-[18px]",
+					"text-muted-foreground mx-auto max-w-5xl px-5 text-[13px] leading-[18px]",
 					data.isToday
 						? "pb-[calc(7rem+env(safe-area-inset-bottom))] sm:pb-[max(env(safe-area-inset-bottom),2.5rem)]"
 						: "pb-[max(env(safe-area-inset-bottom),2.5rem)]",
-					column,
 				)}
 			>
 				<ParaglideMessage

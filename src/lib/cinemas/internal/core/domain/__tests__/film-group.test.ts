@@ -5,6 +5,7 @@ import {
 	filmGroupKey,
 	groupFilms,
 	matchesQuery,
+	unavailableCinemas,
 } from "#/lib/cinemas/internal/core/domain/film-group";
 import type {
 	FilmSnapshot,
@@ -201,5 +202,16 @@ describe("cinemaCount", () => {
 		assert.ok(rider);
 		assert.equal(rider.screenings.length, 3);
 		assert.equal(cinemaCount(rider), 2);
+	});
+});
+
+describe("unavailableCinemas", () => {
+	it("names the listings with an error or a notice", () => {
+		const names = unavailableCinemas([
+			listing("a", [film("Heat")]),
+			listing("b", [], { error: "boom" }),
+			listing("c", [], { notice: "Solo oggi" }),
+		]);
+		assert.deepEqual(names, ["Cinema b", "Cinema c"]);
 	});
 });

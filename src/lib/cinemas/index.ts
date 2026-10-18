@@ -7,6 +7,7 @@ export {
 	filmGroupKey,
 	groupFilms,
 	matchesQuery,
+	unavailableCinemas,
 } from "./internal/core/domain/film-group";
 export type {
 	ListingSnapshot,

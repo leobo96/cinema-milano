@@ -85,7 +85,7 @@ export function ViewBar({
 						placeholder={m.search_placeholder()}
 						aria-label={m.search_placeholder()}
 						enterKeyHint="search"
-						className="placeholder:text-muted-foreground min-w-0 flex-1 bg-transparent text-[17px] outline-none"
+						className="placeholder:text-muted-foreground min-w-0 flex-1 bg-transparent text-[17px] outline-none [&::-webkit-search-cancel-button]:appearance-none"
 					/>
 				</label>
 				<button
