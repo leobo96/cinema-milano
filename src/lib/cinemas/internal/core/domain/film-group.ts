@@ -1,6 +1,6 @@
 import type { ListingSnapshot } from "./programme.model";
 
-export type GalleryScreening = {
+export type FilmScreening = {
 	cinemaId: string;
 	cinemaName: string;
 	neighbourhood: string;
@@ -10,17 +10,17 @@ export type GalleryScreening = {
 	times: string[];
 };
 
-export type GalleryFilm = {
+export type FilmGroup = {
 	key: string;
 	title: string;
 	cover: string | null;
-	screenings: GalleryScreening[];
+	screenings: FilmScreening[];
 };
 
 type Group = {
 	spellings: Map<string, number>;
 	cover: string | null;
-	screenings: GalleryScreening[];
+	screenings: FilmScreening[];
 };
 
 export const filmGroupKey = (title: string): string =>
@@ -36,7 +36,7 @@ const commonSpelling = (spellings: Map<string, number>): string =>
 		["", 0],
 	)[0];
 
-export const groupFilms = (listings: ListingSnapshot[]): GalleryFilm[] => {
+export const groupFilms = (listings: ListingSnapshot[]): FilmGroup[] => {
 	const entries = listings.flatMap((listing) =>
 		listing.films.map((film) => ({ listing, film })),
 	);
@@ -75,8 +75,8 @@ export const groupFilms = (listings: ListingSnapshot[]): GalleryFilm[] => {
 		);
 };
 
-export const matchesQuery = (film: GalleryFilm, query: string): boolean =>
+export const matchesQuery = (film: FilmGroup, query: string): boolean =>
 	filmGroupKey(film.title).includes(filmGroupKey(query));
 
-export const cinemaCount = (film: GalleryFilm): number =>
+export const cinemaCount = (film: FilmGroup): number =>
 	new Set(film.screenings.map((screening) => screening.cinemaId)).size;

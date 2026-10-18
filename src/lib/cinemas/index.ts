@@ -1,13 +1,13 @@
 export type {
-	GalleryFilm,
-	GalleryScreening,
-} from "./internal/core/domain/film-gallery";
+	FilmGroup,
+	FilmScreening,
+} from "./internal/core/domain/film-group";
 export {
 	cinemaCount,
 	filmGroupKey,
 	groupFilms,
 	matchesQuery,
-} from "./internal/core/domain/film-gallery";
+} from "./internal/core/domain/film-group";
 export type {
 	ListingSnapshot,
 	ProgrammeSnapshot,

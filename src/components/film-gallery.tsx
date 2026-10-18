@@ -1,6 +1,6 @@
 import { Film as FilmIcon } from "lucide-react";
 import { FilmDetail } from "#/components/film-detail";
-import { cinemaCount, type GalleryFilm, matchesQuery } from "#/lib/cinemas";
+import { cinemaCount, type FilmGroup, matchesQuery } from "#/lib/cinemas";
 import { m } from "#/paraglide/messages";
 
 export function FilmGallery({
@@ -12,7 +12,7 @@ export function FilmGallery({
 	now,
 	onClose,
 }: {
-	films: GalleryFilm[];
+	films: FilmGroup[];
 	query: string;
 	openKey: string | undefined;
 	onOpen: (key: string) => void;

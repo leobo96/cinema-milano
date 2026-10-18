@@ -5,7 +5,7 @@ import {
 	filmGroupKey,
 	groupFilms,
 	matchesQuery,
-} from "#/lib/cinemas/internal/core/domain/film-gallery";
+} from "#/lib/cinemas/internal/core/domain/film-group";
 import type {
 	FilmSnapshot,
 	ListingSnapshot,

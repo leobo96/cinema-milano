@@ -13,7 +13,7 @@ import { capture } from "#/lib/analytics";
 import {
 	cinemaCount,
 	countdown,
-	type GalleryFilm,
+	type FilmGroup,
 	nextScreening,
 	showStatus,
 } from "#/lib/cinemas";
@@ -32,7 +32,7 @@ export function FilmDetail({
 	now,
 	onClose,
 }: {
-	film: GalleryFilm | null;
+	film: FilmGroup | null;
 	now: string | null;
 	onClose: () => void;
 }) {
