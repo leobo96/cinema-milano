@@ -5,6 +5,7 @@ Preferences observed across sessions. Follow them without being asked.
 ## Workflow
 
 - Branch every piece of work from `origin/master`. Never stack on another feature branch without asking first.
+- Work in a git worktree (`../cinema-milano.worktrees/<name>`), never in the primary tree. Another session may be editing it with uncommitted changes, so don't switch its branch. Copy `.env.local` and run `pnpm install` in the worktree.
 - One feature per branch and per PR into `master`. Docs and product decisions (`PRODUCT.md`, specs) are their own commit.
 - Commit or push only when asked. "Push to master" means open a PR into master. Only "push direct" means straight to master.
 - Check git state and `git fetch` at the start. Report dirty trees and unmerged branches before working.
