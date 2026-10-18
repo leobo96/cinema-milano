@@ -8,35 +8,55 @@ web
 
 ## Users
 
-A public audience in Milan looking for what is showing **today** at a curated set of cinemas, mostly independent and arthouse rooms. They arrive with one job: pick a film and a time for today, quickly, without opening nine different websites.
+A public audience in Milan, mostly on a phone, deciding what to see **today** at a curated set of independent and arthouse cinemas. Two personas share one job: get from "I want to go" to a booked seat without opening nine websites.
+
+1. **The open evening ("what's on near me?").** Wants to go to the cinema, not to a particular film. Asks which cinema is close, what is showing there and what starts soon. Chooses the room first and the film second. Needs: where each cinema is, the next showtime, a short list per cinema.
+2. **The specific film ("where is X showing?").** Has a film in mind, often from a friend or a review. Asks which cinemas screen it, at what times, and how to book. Chooses the film first and the room second. Needs: find a title, see every cinema and time for it on one screen, one tap to book.
+
+Both end the same way: a showtime, a cinema and a booking link.
 
 ## Product Purpose
 
-"Cinema Milano oggi" gathers today's programme from a hand-picked list of Milan cinemas onto one page. Each cinema lists its films, and each film shows only its title, poster, and showtimes. Success means a visitor can scan every room's programme at a glance and decide in under a minute.
+"Cinema Milano oggi" gathers today's programme from a hand-picked list of Milan cinemas onto one page, and lets a visitor read it two ways: by cinema or by film. Each film shows only its title, poster and showtimes; each cinema links to its own booking page. Success means a visitor can answer "where and when do I go?" in under a minute, whichever question they start from.
 
 ## Positioning
 
-One glance, all these cinemas. The value is the curated selection of mostly independent rooms on a single, noise-free page. A big aggregator lists every multiplex, and each cinema's own site shows only itself. This page shows exactly this set, today, side by side.
+One glance, all these cinemas. The value is the curated selection of mostly independent rooms on a single, noise-free page. A big aggregator lists every multiplex, and each cinema's own site shows only itself. This page shows exactly this set, today, side by side, and answers both "what's near me" and "where is this film".
+
+## Information Architecture
+
+The same data has two entry points. They must stay two views of one snapshot, not two products.
+
+- **By cinema (default).** One section per cinema, its films and times inside. Serves persona 1. Cinemas carry a neighbourhood label so "near me" is answerable without a map.
+- **By film.** One row per film, the cinemas and times that screen it underneath. Serves persona 2. Films are grouped by a matching key that ignores case, accents, apostrophes and spacing, never by fuzzy distance.
+- **Search by title** sits over the film view. It does not search directors or actors (see Capabilities).
+- **Booking** is a link per cinema to that cinema's own booking page. It is shown where the cinema has one and omitted where it does not.
+- **Today first.** The default is today. Other days work only where a source publishes them.
 
 ## Operating Context
 
 - Visitors usually check on the day itself, mostly on a phone while on the move (street, tram), often in daylight or under streetlights, deciding quickly.
-- The data is scraped server-side from each cinema's public website at request time and cached for 10 minutes per date. Nothing is entered by hand.
+- The data is scraped server-side from each cinema's public website and cached in Redis per date for 45 minutes. A scheduled job refreshes today and a few days ahead every 30 minutes between 07:00 and 22:00 UTC; the page scrapes on a cache miss, so a cold visit can take several seconds. Nothing is entered by hand.
 - Cinemas currently covered: Cineteatro Stella, Centro Asteria, Noise Cinemino, Orfeo Multisala, Cinema Mexico, Cinema Ducale, Cinema Eliseo, Cineteca Milano Arlecchino, Multisala Centrale. Fondazione Prada was dropped because its site blocks automated access.
-- An optional `?date=YYYY-MM-DD` parameter shows another day. Some sources only publish today (Orfeo) or the current week or month.
+- Booking pages exist for seven of the nine. Cinema Mexico and Cinema Eliseo publish no online booking page. The booking systems in use are Webtic, 18tickets, Cinebot and cinemas' own pages.
+- An optional `?date=YYYY-MM-DD` parameter shows another day. Many sources publish only today or a short window, so other days are often thin or empty (Orfeo publishes only today; on a sample of the next two days, about half of the cinemas returned nothing). Cinema Ducale and Cinema Eliseo are slow and sometimes time out.
+- Analytics: PostHog (pageviews, feedback, booking-link clicks) and Vercel Web Analytics. Under EU rules, avoid persistent identifiers or add consent.
 
 ## Capabilities and Constraints
 
-- Per film, the data is deliberately minimal: title, cover image, times. No synopsis, ratings, trailers, or prices.
+- Per film, the data is deliberately minimal: title, cover image, times. No synopsis, ratings, trailers, prices, director or cast. No source publishes director or cast, so searching by them means a new metadata source and fuzzy title matching against Italian titles. Not worth it until users ask.
 - One adapter per cinema (`src/lib/cinemas/`). If one cinema fails, that cinema shows an error card and the rest of the page still loads.
-- Data quality follows each source. Titles come in mixed case (some sites are ALL CAPS). Some sources hide screenings that have already started (Arlecchino). Some publish free-text schedules (Centrale). Some serve slow posters (Eliseo, about 10s).
-- Stack: TanStack Start + TanStack Router, shadcn/ui, Tailwind v4, deployed on Vercel.
+- Data quality follows each source. Titles come in mixed case (some sites are ALL CAPS) and the same film is spelled differently across sites (for example `L'estranea` / `L’Estranea`, `Primetime` / `Prime Time`). Some sources hide screenings that have already started (Arlecchino). Some publish free-text schedules (Centrale). Some serve slow posters (Eliseo, about 10s).
+- No location data is scraped. Neighbourhood labels are written by hand, one per cinema.
+- Stack: TanStack Start + TanStack Router, shadcn/ui, Tailwind v4, Paraglide (Italian base), Upstash Redis, deployed on Vercel.
 - **Undecided:**
-  - Linking to each cinema's ticketing.
+  - Neighbourhood labels, and whether distance or a map is ever worth it.
   - Navigation to other days.
-  - Grouping or comparing the same film across cinemas.
   - The criteria for adding cinemas.
   - Any permission or attribution arrangement with the cinemas for public use of their programme data.
+  - A custom domain.
+  - Monetization. Parked until traffic is real; the most plausible shape is a flat sponsor slot or a paid booking link, never a change to film order.
+- **Decided against:** a checkout where this site buys tickets for visitors. No booking system offers a public reseller API, and it would put payment, refund and legal risk on the site for a few cents of margin. Link out to the cinema instead.
 
 ## Brand Commitments
 
@@ -48,11 +68,13 @@ One glance, all these cinemas. The value is the curated selection of mostly inde
 ## Evidence on Hand
 
 - Real, live programme data from the cinemas' own sites, including their poster images.
-- No testimonials, user numbers, press, or partnerships exist. Do not fabricate them.
+- On 2026-10-18, PostHog showed one or two visitors a day over the previous 14 days, almost all on mobile and probably including the author. There are no testimonials, user numbers, press or partnerships. Do not fabricate them.
+- On the same day, 24 distinct films ran across 35 listings. Six films screened at more than one cinema (Naza at four) and covered 17 of the 35 listings, so a film view is shorter than the cinema view. Matching missed three real duplicates, which the grouping key above fixes.
 
 ## Product Principles
 
 1. **Today first.** Every decision serves "what can I see today, and when?"
-2. **Minimal by design.** Title, poster, times. Add information only when it helps someone decide today.
-3. **Curated, not exhaustive.** The selection of cinemas is the product. Adding more is a deliberate choice.
-4. **Honest about sources.** When a cinema's data is missing or broken, say so plainly. Never hide it or guess.
+2. **Two doors, one page.** A visitor can start from the cinema or from the film. Neither view hides the other's answer.
+3. **Minimal by design.** Title, poster, times, booking link. Add information only when it helps someone decide today.
+4. **Curated, not exhaustive.** The selection of cinemas is the product. Adding more is a deliberate choice.
+5. **Honest about sources.** When a cinema's data is missing or broken, say so plainly. Never hide it or guess, and never imply a booking link where a cinema has none.
