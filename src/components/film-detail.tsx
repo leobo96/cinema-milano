@@ -1,6 +1,7 @@
 import { cn } from "cn";
 import { ArrowUpRight, Film as FilmIcon, XIcon } from "lucide-react";
 import { type PointerEvent, useEffect, useRef, useState } from "react";
+import { ShowTime } from "#/components/show-time";
 import { Badge } from "#/components/ui/badge";
 import {
 	Sheet,
@@ -10,13 +11,7 @@ import {
 } from "#/components/ui/sheet";
 import { useMediaQuery } from "#/hooks/use-media-query";
 import { capture } from "#/lib/analytics";
-import {
-	cinemaCount,
-	countdown,
-	type FilmGroup,
-	nextScreening,
-	showStatus,
-} from "#/lib/cinemas";
+import { cinemaCount, type FilmGroup, nextScreening } from "#/lib/cinemas";
 import { m } from "#/paraglide/messages";
 
 const DISMISS_DISTANCE_PX = 90;
@@ -207,42 +202,15 @@ export function FilmDetail({
 											aria-label={m.film_times_label({ title: shown.title })}
 											className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-2"
 										>
-											{screening.times.map((time) => {
-												const status = showStatus(time, now, next);
-												const minutes =
-													status === "next" ? countdown(time, now) : null;
-												return (
-													<li key={time} className="flex items-center gap-1.5">
-														<Badge
-															variant={
-																status === "next" ? "default" : "secondary"
-															}
-															className={cn(
-																"h-8 rounded-full px-3 text-[15px] font-semibold tabular-nums",
-																status === "started" &&
-																	"text-muted-foreground font-normal line-through decoration-1",
-															)}
-														>
-															<time>{time}</time>
-															{status === "next" && (
-																<span className="sr-only">
-																	{m.film_next_show()}
-																</span>
-															)}
-															{status === "started" && (
-																<span className="sr-only">
-																	{m.film_started()}
-																</span>
-															)}
-														</Badge>
-														{minutes != null && (
-															<span className="text-primary-ink text-[13px] font-semibold">
-																{m.film_starts_in({ minutes })}
-															</span>
-														)}
-													</li>
-												);
-											})}
+											{screening.times.map((time) => (
+												<ShowTime
+													key={time}
+													time={time}
+													now={now}
+													next={next}
+													pill
+												/>
+											))}
 										</ul>
 										{screening.ticketUrl != null ? (
 											<a

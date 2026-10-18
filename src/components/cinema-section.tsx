@@ -6,15 +6,14 @@ import {
 	Film as FilmIcon,
 	Info,
 } from "lucide-react";
+import { ShowTime } from "#/components/show-time";
 import { Badge } from "#/components/ui/badge";
 import { Card } from "#/components/ui/card";
 import { type AnalyticsEvents, capture } from "#/lib/analytics";
 import {
-	countdown,
 	isOver,
 	type ListingSnapshot,
 	nextScreening,
-	showStatus,
 	upcomingFirst,
 } from "#/lib/cinemas";
 import { m } from "#/paraglide/messages";
@@ -202,38 +201,9 @@ function FilmItem({
 					aria-label={m.film_times_label({ title: film.title })}
 					className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5"
 				>
-					{film.times.map((time) => {
-						const status = showStatus(time, now, next);
-						const minutes = status === "next" ? countdown(time, now) : null;
-						return (
-							<li key={time} className="flex h-8 items-center gap-1.5">
-								{status === "next" ? (
-									<Badge className="h-8 rounded-full px-3 text-[15px] font-semibold tabular-nums">
-										<time>{time}</time>
-										<span className="sr-only">{m.film_next_show()}</span>
-									</Badge>
-								) : (
-									<time
-										className={cn(
-											"text-[15px] font-semibold tabular-nums",
-											status === "started" &&
-												"text-muted-foreground font-normal line-through decoration-1",
-										)}
-									>
-										{time}
-										{status === "started" && (
-											<span className="sr-only">{m.film_started()}</span>
-										)}
-									</time>
-								)}
-								{minutes != null && (
-									<span className="text-primary-ink text-[13px] font-semibold">
-										{m.film_starts_in({ minutes })}
-									</span>
-								)}
-							</li>
-						);
-					})}
+					{film.times.map((time) => (
+						<ShowTime key={time} time={time} now={now} next={next} />
+					))}
 				</ul>
 			</div>
 		</li>
