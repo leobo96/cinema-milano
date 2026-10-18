@@ -48,7 +48,7 @@ Scheduled refresh: `.github/workflows/refresh-programme.yml` (every 30 min, 07â€
 - **Some sites block curl.** Cinema Mexico's host (IIS WAF) answers `curl` with 999, while `pnpm try-cinema mexico` works. Verify adapters with `try-cinema`, not curl. Ducale and Eliseo time out on some days.
 - **Booking links.** Systems in use: Webtic (Asteria, Orfeo, Ducale, Centrale), 18tickets (Cinemino, Arlecchino), Cinebot, Stella's own `/biglietteria/`. Mexico and Eliseo have none. Arlecchino is the only source found with per-film booking URLs (`â€¦18tickets.it/film/<id>`); its adapter does not read them yet.
 - **Film grouping** across cinemas uses an exact key (case, accents, apostrophes, spacing). Never fuzzy distance: `Rider` and `Digger` are different films.
-- **Design process.** Product changes go brainstorm, then a spec in `docs/superpowers/specs/`, then a plan in `docs/superpowers/plans/`, then code. Mockups are throwaway and never committed. `.superpowers/` is gitignored. Design-system hook flags on mockups are expected noise.
+- **Design process.** Product changes go brainstorm, then a spec in `docs/superpowers/specs/` (local only, gitignored), then a plan in `docs/superpowers/plans/`, then code. Mockups are throwaway and never committed. `.superpowers/` is gitignored. Design-system hook flags on mockups are expected noise.
 
 ## Session reflection
 
