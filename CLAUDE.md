@@ -50,6 +50,16 @@ Scheduled refresh: `.github/workflows/refresh-programme.yml` (every 30 min, 07â€
 - **Film grouping** across cinemas uses an exact key (case, accents, apostrophes, spacing). Never fuzzy distance: `Rider` and `Digger` are different films.
 - **Design process.** Product changes go brainstorm, then a spec in `docs/superpowers/specs/`, then a plan in `docs/superpowers/plans/`, then code. Mockups are throwaway and never committed. `.superpowers/` is gitignored. Design-system hook flags on mockups are expected noise.
 
+## Session reflection
+
+At the end of each substantial piece of work (a spec approved, a PR merged, a session wrapping up), reflect on the session and update the repo's notes. Keep it to a few lines.
+
+- A repeatable fact about the project goes in **Gotchas** above. A preference or habit of the developer goes in `.claude/rules/working-with-leo.md`. A product decision goes in `PRODUCT.md`.
+- Record only what a future session would get wrong again and cannot read from the code. Skip one-offs and anything already written.
+- Include what went wrong in the process (a misread request, an unverified claim, work done in the wrong order) as a rule that prevents it.
+- Mark a claim you did not verify as unverified. Fix or delete an entry that turns out wrong.
+- Edit the files and show the diff. Commit them as their own docs commit only when asked.
+
 ## Design
 
 `.impeccable/` holds design-tool state. The visual direction (category-standard listing at Apple / Citymapper / MUBI craft, system UI type, "Arancio tram" accent) is recorded in `PRODUCT.md`; the design system itself is in `DESIGN.md`.
