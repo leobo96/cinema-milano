@@ -10,6 +10,7 @@ export type ListingSnapshot = {
 	id: string;
 	name: string;
 	url: string;
+	ticketUrl: string | null;
 	films: FilmSnapshot[];
 	/** Italian, visitor-facing: a known source limit. */
 	notice: string | null;
@@ -41,6 +42,7 @@ export type ListingFacts = {
 	id: string;
 	name: string;
 	url: string;
+	ticketUrl: string | null;
 	outcome: ListingOutcome;
 };
 
@@ -52,6 +54,7 @@ export type ProgrammeRow = {
 		id: string;
 		name: string;
 		url: string;
+		ticketUrl: string | null;
 		films: {
 			title: string;
 			tags: string[];

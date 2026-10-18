@@ -55,6 +55,7 @@
 	],
 	"page_footer_source": "Times taken from the cinemas’ websites, updated at {#time}{updatedAt}{/time}.",
 	"page_footer_started": "Crossed-out times have already started.",
+	"cinema_tickets": "Tickets",
 	"cinema_new_tab": "(opens in a new tab)",
 	"cinema_unavailable": "Programme unavailable right now. {#link}Check the cinema’s website{/link}.",
 	"cinema_no_shows_today": "No screenings today.",

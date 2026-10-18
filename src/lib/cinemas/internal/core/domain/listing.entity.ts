@@ -12,7 +12,12 @@ export class Listing {
 		facts: ListingFacts,
 		knownTitles: Map<string, string>,
 	): Listing {
-		const source = { id: facts.id, name: facts.name, url: facts.url };
+		const source = {
+			id: facts.id,
+			name: facts.name,
+			url: facts.url,
+			ticketUrl: facts.ticketUrl,
+		};
 		const { outcome } = facts;
 		switch (outcome.kind) {
 			case "films": {
@@ -53,6 +58,7 @@ export class Listing {
 			id: this.state.id,
 			name: this.state.name,
 			url: this.state.url,
+			ticketUrl: this.state.ticketUrl,
 			films: this.state.films.map((film) => film.snapshot),
 			notice: this.state.notice,
 			error: this.state.error,

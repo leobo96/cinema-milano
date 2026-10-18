@@ -47,25 +47,42 @@ export function CinemaSection({
 			aria-labelledby={headingId}
 			className="scroll-mt-16"
 		>
-			<h2
-				id={headingId}
-				className="bg-background sticky top-[60px] z-[5] -mx-4 px-5 text-[22px] leading-7 font-bold tracking-tight sm:static sm:mx-0 sm:bg-transparent sm:px-1"
-			>
-				<a
-					href={cinema.url}
-					onClick={() => captureCinemaWebsiteOpen("cinema_heading")}
-					target="_blank"
-					rel="noreferrer"
-					className="group hover:text-primary-ink inline-flex min-h-11 items-center gap-1 rounded-md transition-colors"
+			<div className="bg-background sticky top-[60px] z-[5] -mx-4 flex items-center justify-between gap-3 px-5 sm:static sm:mx-0 sm:bg-transparent sm:px-1">
+				<h2
+					id={headingId}
+					className="min-w-0 text-[22px] leading-7 font-bold tracking-tight"
 				>
-					{cinema.name}
-					<ArrowUpRight
-						aria-hidden
-						className="text-muted-foreground group-hover:text-primary-ink size-5 transition-colors"
-					/>
-					<span className="sr-only">{m.cinema_new_tab()}</span>
-				</a>
-			</h2>
+					<a
+						href={cinema.url}
+						onClick={() => captureCinemaWebsiteOpen("cinema_heading")}
+						target="_blank"
+						rel="noreferrer"
+						className="group hover:text-primary-ink inline-flex min-h-11 items-center gap-1 rounded-md transition-colors"
+					>
+						{cinema.name}
+						<ArrowUpRight
+							aria-hidden
+							className="text-muted-foreground group-hover:text-primary-ink size-5 transition-colors"
+						/>
+						<span className="sr-only">{m.cinema_new_tab()}</span>
+					</a>
+				</h2>
+				{cinema.ticketUrl != null && (
+					<a
+						href={cinema.ticketUrl}
+						onClick={() =>
+							capture("ticket_link_opened", { cinema_id: cinema.id })
+						}
+						target="_blank"
+						rel="noreferrer"
+						className="text-primary-ink inline-flex min-h-11 flex-none items-center gap-1 rounded-md text-[15px] font-semibold"
+					>
+						{m.cinema_tickets()}
+						<ArrowUpRight aria-hidden className="size-4" />
+						<span className="sr-only">{m.cinema_new_tab()}</span>
+					</a>
+				)}
+			</div>
 			<Card className="gap-0 overflow-hidden rounded-2xl border-0 py-0 shadow-none">
 				{cinema.error ? (
 					<p className="flex items-start gap-3 px-4 py-3.5 text-[15px]">

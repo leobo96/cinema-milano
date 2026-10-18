@@ -23,6 +23,7 @@ export const arlecchino: CinemaSource = {
 	id: "arlecchino",
 	name: "Cineteca Milano Arlecchino",
 	url: `${PAGE}#film`,
+	ticketUrl: "https://arlecchino.cinetecadimilano.18tickets.it/",
 	async scrape(date) {
 		const [y, m, d] = date.split("-").map(Number);
 		const target = Date.UTC(y, m - 1, d);
