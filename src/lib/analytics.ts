@@ -10,6 +10,12 @@ export type AnalyticsEvents = {
 		entry_point: "cinema_heading" | "unavailable_programme";
 	};
 	ticket_link_opened: { cinema_id: string };
+	film_opened: { film_key: string; cinema_count: number };
+	booking_link_opened: {
+		cinema_id: string;
+		film_key: string;
+		scope: "film" | "cinema";
+	};
 	home_screen_prompt_viewed: { method: HomeScreenMethod };
 	home_screen_prompt_dismissed: { method: HomeScreenMethod };
 	home_screen_install_answered: { outcome: "accepted" | "dismissed" };
