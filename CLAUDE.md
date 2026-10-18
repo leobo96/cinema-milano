@@ -52,13 +52,15 @@ Scheduled refresh: `.github/workflows/refresh-programme.yml` (every 30 min, 07â€
 
 ## Session reflection
 
-At the end of each substantial piece of work (a spec approved, a PR merged, a session wrapping up), reflect on the session and update the repo's notes. Keep it to a few lines.
+At the end of each substantial piece of work (a spec approved, a PR merged, a session wrapping up), reflect on the session and update the repo's notes. Keep it to a few lines. The `check-learnings` skill is the fuller version, run only when asked.
 
-- A repeatable fact about the project goes in **Gotchas** above. A preference or habit of the developer goes in `.claude/rules/working-with-leo.md`. A product decision goes in `PRODUCT.md`.
-- Record only what a future session would get wrong again and cannot read from the code. Skip one-offs and anything already written.
-- Include what went wrong in the process (a misread request, an unverified claim, work done in the wrong order) as a rule that prevents it.
-- Mark a claim you did not verify as unverified. Fix or delete an entry that turns out wrong.
-- Edit the files and show the diff. Commit them as their own docs commit only when asked.
+- **Look at, in order:** corrections, short or ambiguous messages from the developer, approaches they confirmed, surprises (a tool or site that misbehaved), and claims you stated without checking.
+- **A short reply is usually a preference about the whole product or design,** not only your last output. If you guessed its scope, say so and record the real one.
+- **Keep only what is repeatable and transferable:** it will come up again, and it applies beyond the exact file or task. State it as a general rule with this case as the example. Drop one-offs, anything the code or git already shows, and anything already written.
+- **Route each item to one home:** project facts in **Gotchas** above, the developer's preferences in `.claude/rules/working-with-leo.md`, product decisions in `PRODUCT.md`. Update an existing entry instead of adding a duplicate.
+- **Include process slips** (a misread request, an unverified claim, work done in the wrong order) as a rule that prevents them.
+- **Mark a claim you did not verify as unverified.** Fix or delete an entry that turns out wrong.
+- **Apply:** edit these files and show the diff. Commit them as their own docs commit only when asked. Ask first before changing shared rules, hooks, settings or skills.
 
 ## Design
 
