@@ -1,6 +1,6 @@
 import { ParaglideMessage } from "@inlang/paraglide-js-react";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { cn } from "cn";
 import { Fragment, useEffect, useState } from "react";
 import { CinemaSection } from "#/components/cinema-section";
@@ -86,6 +86,7 @@ function Home() {
 	const unavailable = unavailableCinemas(data.cinemas);
 	const { film: filmParam } = Route.useSearch();
 	const navigate = Route.useNavigate();
+	const router = useRouter();
 	const [preferred, setPreferred] = useViewPreference();
 	const [visitView, setVisitView] = useState<View | null>(null);
 	const [query, setQuery] = useState("");
@@ -100,7 +101,10 @@ function Home() {
 			: (visitView ?? preferred);
 
 	const setFilm = (key: string | undefined) =>
-		navigate({ search: (previous) => withFilm(previous, key), replace: true });
+		navigate({
+			search: (previous) => withFilm(previous, key),
+			replace: key == null || openKey != null,
+		});
 
 	useEffect(() => {
 		if (filmParam != null && openKey == null) {
@@ -113,7 +117,8 @@ function Home() {
 
 	const closeFilm = () => {
 		setVisitView("film");
-		setFilm(undefined);
+		if (router.history.canGoBack()) router.history.back();
+		else setFilm(undefined);
 	};
 
 	const changeView = (next: View) => {
@@ -170,7 +175,7 @@ function Home() {
 					aria-label={m.page_nav_label()}
 					className="bg-background/85 sticky top-0 z-10 backdrop-blur-xl backdrop-saturate-150 sm:static sm:bg-transparent sm:backdrop-blur-none"
 				>
-					<ul className="relative mx-auto flex max-w-5xl gap-2 overflow-x-auto px-5 py-2 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible">
+					<ul className="relative mx-auto flex max-w-2xl gap-2 overflow-x-auto px-5 py-2 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible">
 						{cinemas.map((cinema) => (
 							<li key={cinema.id} className="flex-none">
 								<a
@@ -200,7 +205,9 @@ function Home() {
 			)}
 
 			<main className="mx-auto max-w-5xl px-4 pt-4 pb-6">
-				<div className={cn("space-y-7", view === "cinema" && "max-w-2xl")}>
+				<div
+					className={cn("space-y-7", view === "cinema" && "mx-auto max-w-2xl")}
+				>
 					{view === "film" ? (
 						<>
 							<FilmGallery
