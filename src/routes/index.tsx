@@ -2,20 +2,27 @@ import { ParaglideMessage } from "@inlang/paraglide-js-react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { cn } from "cn";
-import { Fragment } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { CinemaSection } from "#/components/cinema-section";
 import { FeedbackPrompt } from "#/components/feedback/feedback-prompt";
+import { FilmGallery } from "#/components/film-gallery";
 import { InstallPrompt } from "#/components/install-prompt";
 import { NewsletterInterest } from "#/components/newsletter-interest";
+import { ViewBar } from "#/components/view-bar";
 import { useNow } from "#/hooks/use-now";
-import { bySoonestShow } from "#/lib/cinemas";
+import { useViewPreference } from "#/hooks/use-view-preference";
+import { bySoonestShow, groupFilms } from "#/lib/cinemas";
 import { showtimesQuery } from "#/lib/showtimes-query";
 import { isIsoDate, prettyDate } from "#/lib/time";
 import { m } from "#/paraglide/messages";
 
-type Search = { date?: string };
+type Search = { date?: string; film?: string };
 
 const INSTALL_PROMPT_AFTER_CINEMAS = 3;
+const withFilm = (previous: Search, key: string | undefined): Search => ({
+	...(previous.date != null && { date: previous.date }),
+	...(key != null && { film: key }),
+});
 const largeTitle = "text-[34px] leading-[41px] font-bold tracking-tight";
 
 export const Route = createFileRoute("/")({
@@ -70,82 +77,155 @@ function Home() {
 	const now = data.isToday ? clock : null;
 	// Ordered by the load-time clock so sections don't jump while reading.
 	const cinemas = bySoonestShow(data.cinemas, data.isToday ? data.now : null);
+	const films = groupFilms(data.cinemas);
+	const unavailable = data.cinemas
+		.filter((cinema) => cinema.error != null || cinema.notice != null)
+		.map((cinema) => cinema.name);
+	const { film: filmParam } = Route.useSearch();
+	const navigate = Route.useNavigate();
+	const [preferred, setPreferred] = useViewPreference();
+	const [query, setQuery] = useState("");
+	const openKey =
+		data.isToday && films.some((film) => film.key === filmParam)
+			? filmParam
+			: undefined;
+	const view = !data.isToday ? "cinema" : openKey != null ? "film" : preferred;
+	const column = view === "film" ? "max-w-5xl" : "max-w-2xl";
+
+	const setFilm = (key: string | undefined) =>
+		navigate({ search: (previous) => withFilm(previous, key), replace: true });
+
+	useEffect(() => {
+		if (filmParam != null && openKey == null) {
+			navigate({
+				search: (previous) => withFilm(previous, undefined),
+				replace: true,
+			});
+		}
+	}, [filmParam, openKey, navigate]);
+
+	const closeFilm = () => {
+		setPreferred("film");
+		setFilm(undefined);
+	};
+
+	const changeQuery = (next: string) => {
+		setQuery(next);
+		if (next !== "") setPreferred("film");
+	};
 
 	return (
 		<>
-			<header className="mx-auto max-w-2xl px-5 pt-[max(env(safe-area-inset-top),2.5rem)] pb-4">
-				<h1 className={cn(largeTitle, "text-balance")}>
-					{data.isToday ? (
-						<ParaglideMessage
-							message={m.page_heading_today}
-							markup={{
-								accent: ({ children }) => (
-									<span className="text-primary-display">{children}</span>
-								),
-							}}
-						/>
-					) : (
-						m.page_heading()
-					)}
-				</h1>
-				<p className="text-muted-foreground mt-1 text-[17px] first-letter:uppercase">
-					<time dateTime={data.date}>{prettyDate(data.date)}</time>
-					{now != null && (
-						<>
-							{" · "}
-							<time className="tabular-nums">{now}</time>
-						</>
-					)}
-				</p>
+			<header
+				className={cn(
+					"mx-auto flex flex-wrap items-end justify-between gap-x-6 gap-y-4 px-5 pt-[max(env(safe-area-inset-top),2.5rem)] pb-4",
+					column,
+				)}
+			>
+				<div>
+					<h1 className={cn(largeTitle, "text-balance")}>
+						{data.isToday ? (
+							<ParaglideMessage
+								message={m.page_heading_today}
+								markup={{
+									accent: ({ children }) => (
+										<span className="text-primary-display">{children}</span>
+									),
+								}}
+							/>
+						) : (
+							m.page_heading()
+						)}
+					</h1>
+					<p className="text-muted-foreground mt-1 text-[17px] first-letter:uppercase">
+						<time dateTime={data.date}>{prettyDate(data.date)}</time>
+						{now != null && (
+							<>
+								{" · "}
+								<time className="tabular-nums">{now}</time>
+							</>
+						)}
+					</p>
+				</div>
+				{data.isToday && (
+					<ViewBar
+						view={view}
+						onViewChange={setPreferred}
+						query={query}
+						onQueryChange={changeQuery}
+					/>
+				)}
 			</header>
 
-			<nav
-				aria-label={m.page_nav_label()}
-				className="bg-background/85 sticky top-0 z-10 backdrop-blur-xl backdrop-saturate-150 sm:static sm:bg-transparent sm:backdrop-blur-none"
-			>
-				<ul className="relative mx-auto flex max-w-2xl gap-2 overflow-x-auto px-5 py-2 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible">
-					{cinemas.map((cinema) => (
-						<li key={cinema.id} className="flex-none">
-							<a
-								href={`#${cinema.id}`}
-								className={cn(
-									"bg-card hover:bg-accent inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-[15px] font-medium transition-colors",
-									cinema.films.length === 0 && "text-muted-foreground",
-								)}
-							>
-								{cinema.name}
-								<span className="text-muted-foreground tabular-nums">
-									<ParaglideMessage
-										message={m.page_nav_film_count}
-										inputs={{ count: cinema.films.length }}
-										markup={{
-											hidden: ({ children }) => (
-												<span className="sr-only">{children}</span>
-											),
-										}}
-									/>
-								</span>
-							</a>
-						</li>
-					))}
-				</ul>
-			</nav>
+			{view === "cinema" && (
+				<nav
+					aria-label={m.page_nav_label()}
+					className="bg-background/85 sticky top-0 z-10 backdrop-blur-xl backdrop-saturate-150 sm:static sm:bg-transparent sm:backdrop-blur-none"
+				>
+					<ul className="relative mx-auto flex max-w-2xl gap-2 overflow-x-auto px-5 py-2 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible">
+						{cinemas.map((cinema) => (
+							<li key={cinema.id} className="flex-none">
+								<a
+									href={`#${cinema.id}`}
+									className={cn(
+										"bg-card hover:bg-accent inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-[15px] font-medium transition-colors",
+										cinema.films.length === 0 && "text-muted-foreground",
+									)}
+								>
+									{cinema.name}
+									<span className="text-muted-foreground tabular-nums">
+										<ParaglideMessage
+											message={m.page_nav_film_count}
+											inputs={{ count: cinema.films.length }}
+											markup={{
+												hidden: ({ children }) => (
+													<span className="sr-only">{children}</span>
+												),
+											}}
+										/>
+									</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</nav>
+			)}
 
-			<main className="mx-auto max-w-2xl space-y-7 px-4 pt-4 pb-6">
-				{cinemas.map((cinema, index) => (
-					<Fragment key={cinema.id}>
-						<CinemaSection cinema={cinema} now={now} isToday={data.isToday} />
-						{index ===
-							Math.min(INSTALL_PROMPT_AFTER_CINEMAS, cinemas.length) - 1 && (
-							<InstallPrompt />
-						)}
-					</Fragment>
-				))}
+			<main className={cn("mx-auto space-y-7 px-4 pt-4 pb-6", column)}>
+				{view === "film" ? (
+					<FilmGallery
+						films={films}
+						query={query}
+						openKey={openKey}
+						onOpen={setFilm}
+						unavailable={unavailable}
+						now={now}
+						onClose={closeFilm}
+					/>
+				) : (
+					cinemas.map((cinema, index) => (
+						<Fragment key={cinema.id}>
+							<CinemaSection cinema={cinema} now={now} isToday={data.isToday} />
+							{index ===
+								Math.min(INSTALL_PROMPT_AFTER_CINEMAS, cinemas.length) - 1 && (
+								<InstallPrompt />
+							)}
+						</Fragment>
+					))
+				)}
 				<NewsletterInterest />
 				<FeedbackPrompt />
 			</main>
 
-			<footer className="text-muted-foreground mx-auto max-w-2xl px-5 pb-[max(env(safe-area-inset-bottom),2.5rem)] text-[13px] leading-[18px]">
+			<footer
+				className={cn(
+					"text-muted-foreground mx-auto px-5 text-[13px] leading-[18px]",
+					data.isToday
+						? "pb-[calc(7rem+env(safe-area-inset-bottom))] sm:pb-[max(env(safe-area-inset-bottom),2.5rem)]"
+						: "pb-[max(env(safe-area-inset-bottom),2.5rem)]",
+					column,
+				)}
+			>
 				<ParaglideMessage
 					message={m.page_footer_source}
 					inputs={{ updatedAt: data.updatedAt }}

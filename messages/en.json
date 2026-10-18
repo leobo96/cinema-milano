@@ -71,9 +71,44 @@
 	"film_next_show": ", next",
 	"film_started": ", already started",
 	"film_starts_in": "in {minutes} min",
-	"film_detail_cinemas_today": "{count} cinemas today",
+	"film_detail_cinemas_today": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} cinema today",
+				"countPlural=other": "{count} cinemas today"
+			}
+		}
+	],
 	"film_detail_no_booking": "No online booking",
 	"film_detail_close": "Close",
+	"view_by_cinema": "By cinema",
+	"view_by_film": "By film",
+	"search_placeholder": "Search a film",
+	"search_close": "Close search",
+	"gallery_cinema_count": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} cinema",
+				"countPlural=other": "{count} cinemas"
+			}
+		}
+	],
+	"gallery_none_found": "No films found",
+	"gallery_unavailable": "No data today from: {names}",
 	"install_title": "Add to Home Screen",
 	"install_ios_steps": "Tap {#share/} {#strong}Share{/strong}, then {#add/} {#strong}Add to Home Screen{/strong}.",
 	"install_pitch": "Today’s times one tap away, like an app.",

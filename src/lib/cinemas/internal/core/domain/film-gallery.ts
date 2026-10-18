@@ -77,3 +77,6 @@ export const groupFilms = (listings: ListingSnapshot[]): GalleryFilm[] => {
 
 export const matchesQuery = (film: GalleryFilm, query: string): boolean =>
 	filmGroupKey(film.title).includes(filmGroupKey(query));
+
+export const cinemaCount = (film: GalleryFilm): number =>
+	new Set(film.screenings.map((screening) => screening.cinemaId)).size;

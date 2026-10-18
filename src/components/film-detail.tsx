@@ -11,6 +11,7 @@ import {
 import { useMediaQuery } from "#/hooks/use-media-query";
 import { capture } from "#/lib/analytics";
 import {
+	cinemaCount,
 	countdown,
 	type GalleryFilm,
 	nextScreening,
@@ -43,15 +44,12 @@ export function FilmDetail({
 	const drag = useRef<Drag | null>(null);
 
 	const openKey = film?.key;
-	const cinemaCount =
-		shown == null
-			? 0
-			: new Set(shown.screenings.map((screening) => screening.cinemaId)).size;
+	const shownCinemas = shown == null ? 0 : cinemaCount(shown);
 	useEffect(() => {
 		if (openKey != null) {
-			capture("film_opened", { film_key: openKey, cinema_count: cinemaCount });
+			capture("film_opened", { film_key: openKey, cinema_count: shownCinemas });
 		}
-	}, [openKey, cinemaCount]);
+	}, [openKey, shownCinemas]);
 
 	const startDrag = (event: PointerEvent<HTMLDivElement>) => {
 		event.currentTarget.setPointerCapture(event.pointerId);
@@ -165,7 +163,7 @@ export function FilmDetail({
 									{shown.title}
 								</SheetTitle>
 								<p className="text-muted-foreground text-[15px] leading-5">
-									{m.film_detail_cinemas_today({ count: cinemaCount })}
+									{m.film_detail_cinemas_today({ count: shownCinemas })}
 								</p>
 							</div>
 							<SheetClose className="bg-secondary text-muted-foreground hover:text-foreground flex size-11 flex-none items-center justify-center rounded-full transition-colors">

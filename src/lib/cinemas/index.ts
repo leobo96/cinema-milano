@@ -3,6 +3,7 @@ export type {
 	GalleryScreening,
 } from "./internal/core/domain/film-gallery";
 export {
+	cinemaCount,
 	filmGroupKey,
 	groupFilms,
 	matchesQuery,

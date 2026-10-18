@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+	cinemaCount,
 	filmGroupKey,
 	groupFilms,
 	matchesQuery,
@@ -177,5 +178,17 @@ describe("matchesQuery", () => {
 	it("rejects an unrelated query", () => {
 		assert.ok(estranea);
 		assert.equal(matchesQuery(estranea, "zzz"), false);
+	});
+});
+
+describe("cinemaCount", () => {
+	it("counts distinct cinemas, not screenings", () => {
+		const [rider] = groupFilms([
+			listing("a", [film("Rider"), film("Rider", { tags: ["V.O."] })]),
+			listing("b", [film("Rider")]),
+		]);
+		assert.ok(rider);
+		assert.equal(rider.screenings.length, 3);
+		assert.equal(cinemaCount(rider), 2);
 	});
 });

@@ -1,0 +1,111 @@
+import { cn } from "cn";
+import { Search, XIcon } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import type { View } from "#/hooks/use-view-preference";
+import { m } from "#/paraglide/messages";
+
+const glass =
+	"border border-white/70 bg-[rgba(255,255,255,0.72)] shadow-[0_8px_24px_rgba(0,0,0,0.12)] backdrop-blur-[20px] backdrop-saturate-[180%] dark:border-white/15 dark:bg-[rgba(28,28,30,0.72)]";
+
+const views = [
+	{ value: "cinema", label: m.view_by_cinema },
+	{ value: "film", label: m.view_by_film },
+] satisfies { value: View; label: () => string }[];
+
+export function ViewBar({
+	view,
+	onViewChange,
+	query,
+	onQueryChange,
+}: {
+	view: View;
+	onViewChange: (view: View) => void;
+	query: string;
+	onQueryChange: (query: string) => void;
+}) {
+	const [searching, setSearching] = useState(false);
+	const input = useRef<HTMLInputElement>(null);
+
+	useEffect(() => {
+		if (searching) input.current?.focus();
+	}, [searching]);
+
+	const closeSearch = () => {
+		setSearching(false);
+		onQueryChange("");
+	};
+
+	return (
+		<>
+			<div
+				aria-hidden
+				className="from-background pointer-events-none fixed inset-x-0 bottom-0 z-10 h-[150px] bg-gradient-to-t to-transparent sm:hidden"
+			/>
+			<div className="fixed inset-x-4 bottom-[calc(28px+env(safe-area-inset-bottom))] z-20 flex items-center gap-2 sm:static sm:inset-auto sm:ml-auto sm:flex-row-reverse sm:justify-start">
+				<div
+					className={cn(
+						glass,
+						"h-14 flex-1 gap-1 rounded-full p-1 sm:h-11 sm:w-[260px] sm:flex-none",
+						searching ? "hidden sm:flex" : "flex",
+					)}
+				>
+					{views.map(({ value, label }) => (
+						<button
+							key={value}
+							type="button"
+							aria-pressed={view === value}
+							onClick={() => onViewChange(value)}
+							className={cn(
+								"flex-1 rounded-full text-[15px] font-semibold transition-colors",
+								view === value
+									? "bg-primary text-primary-foreground"
+									: "text-foreground",
+							)}
+						>
+							{label()}
+						</button>
+					))}
+				</div>
+				<label
+					className={cn(
+						glass,
+						"h-14 flex-1 items-center gap-2 rounded-full px-4 sm:h-11 sm:w-[240px] sm:flex-none",
+						searching ? "flex" : "hidden sm:flex",
+					)}
+				>
+					<Search
+						aria-hidden
+						className="text-muted-foreground size-5 flex-none"
+					/>
+					<input
+						ref={input}
+						type="search"
+						value={query}
+						onChange={(event) => onQueryChange(event.target.value)}
+						placeholder={m.search_placeholder()}
+						aria-label={m.search_placeholder()}
+						enterKeyHint="search"
+						className="placeholder:text-muted-foreground min-w-0 flex-1 bg-transparent text-[17px] outline-none"
+					/>
+				</label>
+				<button
+					type="button"
+					onClick={searching ? closeSearch : () => setSearching(true)}
+					className={cn(
+						glass,
+						"text-foreground flex size-14 flex-none items-center justify-center rounded-full sm:hidden",
+					)}
+				>
+					{searching ? (
+						<XIcon aria-hidden className="size-5" />
+					) : (
+						<Search aria-hidden className="size-5" />
+					)}
+					<span className="sr-only">
+						{searching ? m.search_close() : m.search_placeholder()}
+					</span>
+				</button>
+			</div>
+		</>
+	);
+}
