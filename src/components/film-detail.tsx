@@ -41,7 +41,6 @@ export function FilmDetail({
 	const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
 	const sheetRef = useRef<HTMLDivElement>(null);
 	const drag = useRef<Drag | null>(null);
-	const opener = useRef<Element | null>(null);
 
 	const openKey = film?.key;
 	const cinemaCount =
@@ -113,12 +112,14 @@ export function FilmDetail({
 				side={isWide ? "right" : "bottom"}
 				showCloseButton={false}
 				aria-describedby={undefined}
-				onOpenAutoFocus={() => {
-					opener.current = document.activeElement;
-				}}
 				onCloseAutoFocus={(event) => {
 					event.preventDefault();
-					if (opener.current instanceof HTMLElement) opener.current.focus();
+					if (shown == null) return;
+					document
+						.querySelector<HTMLElement>(
+							`[data-film-key="${CSS.escape(shown.key)}"]`,
+						)
+						?.focus();
 				}}
 				className={cn(
 					"gap-0 border-white/70 bg-[rgba(242,242,247,0.86)] shadow-[0_-8px_40px_rgba(0,0,0,0.12)] backdrop-blur-[28px] backdrop-saturate-[180%] data-[state=closed]:duration-300 data-[state=open]:duration-300 dark:border-white/15 dark:bg-[rgba(28,28,30,0.86)]",
