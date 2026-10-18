@@ -99,7 +99,18 @@ describe("groupFilms", () => {
 		);
 	});
 
-	it("orders by screening count, then by key", () => {
+	it("orders by cinema count, not screening count", () => {
+		const films = groupFilms([
+			listing("a", [film("Alfa"), film("Alfa"), film("Zeta")]),
+			listing("b", [film("Zeta")]),
+		]);
+		assert.deepEqual(
+			films.map((entry) => entry.title),
+			["Zeta", "Alfa"],
+		);
+	});
+
+	it("orders by cinema count, then by key", () => {
 		const films = groupFilms([
 			listing("a", [film("Zeta"), film("Alfa"), film("Many")]),
 			listing("b", [film("Many")]),
