@@ -11,13 +11,14 @@ pnpm dev                          # dev server on :3000
 pnpm build                        # production build (Nitro, deployed to Vercel)
 pnpm check                        # Biome lint + format check (tabs, double quotes)
 pnpm exec tsc --noEmit            # type-check (no script for it)
+pnpm test                         # node:test via tsx, src/**/__tests__/*.test.ts
 pnpm try-cinema <module> [date]   # run one adapter, print its films as JSON
                                   #   e.g. pnpm try-cinema eliseo 2026-10-04
 pnpm dlx shadcn@latest add <name> # add a shadcn/ui component (src/components/ui/)
 pnpm check-messages               # fail on unused message keys or keys missing from a locale
 ```
 
-There is no test suite. `try-cinema` against the live site is how an adapter is verified.
+Tests cover the pure domain helpers and the serializer, in `__tests__/` beside the code. Adapters have none: `try-cinema` against the live site verifies them.
 
 ## Architecture
 
@@ -27,8 +28,8 @@ Data flow: `src/routes/index.tsx` loader → `getShowtimes` server fn (`src/serv
 
 Scheduled refresh: `.github/workflows/refresh-programme.yml` (every 30 min, 07–22 UTC; Vercel Hobby cron is daily-only) → `POST /api/refresh-programme` (`src/routes/api/`, `src/server/refresh-programme.ts`, bearer `CRON_SECRET`) → `RefreshProgrammeCommand` (`core/commands/refresh-programme/`) re-scrapes today + `REFRESH_DAYS_AHEAD` days. The page's scrape-on-miss is the correctness path; the schedule only makes visitors faster.
 
-- **Entry points**: `#/lib/cinemas` (`index.ts`) is client-safe: snapshot types and the pure showtime helpers the page uses. `#/lib/cinemas/server` (`server.ts`) exports the module factory, and only `src/server/*` may import it, so scraper code never reaches the browser bundle.
-- **Domain** (`core/domain/`): `Programme` aggregate (one date, all cinemas; ranks listings, owns cache freshness) → `Listing` entity (one cinema: films, notice or error) → `Film` entity. State is private, read via `.snapshot`; snapshot types in `programme.model.ts` are the wire shape. `film-title.ts` and `showtime.ts` are pure value logic.
+- **Entry points**: `#/lib/cinemas` (`index.ts`) is client-safe: snapshot types, the pure showtime helpers and the `film-gallery` helpers (`groupFilms`, `matchesQuery`, `cinemaCount`, `filmGroupKey`) the page uses. `#/lib/cinemas/server` (`server.ts`) exports the module factory, and only `src/server/*` may import it, so scraper code never reaches the browser bundle.
+- **Domain** (`core/domain/`): `Programme` aggregate (one date, all cinemas; ranks listings, owns cache freshness) → `Listing` entity (one cinema: films, notice or error) → `Film` entity. State is private, read via `.snapshot`; snapshot types in `programme.model.ts` are the wire shape. `film-title.ts`, `showtime.ts` and `film-gallery.ts` (groups listings into films by exact key, searches by title) are pure value logic. Snapshots carry the cinema's `neighbourhood` and each film's `ticketUrl` (null when the cinema has no per-film link; the cinema's own booking link is the fallback).
 - **Sources** (`implementations/sources/<id>.source.ts`): one per cinema, each a `CinemaSource` (port in `core/repos/cinema-source.port.ts`) whose `scrape(date)` returns raw `FilmRow[]` (title, cover, times) for a `YYYY-MM-DD` date in Europe/Rome. They parse HTML with regexes over `fetchHtml` output — no DOM parser. Shared helpers (`fetchHtml` with UA + 20s timeout, `decodeEntities`, `meta`, `mapLimit`, Italian `monthNames`) are in `implementations/html.ts`. The JSDoc above each source documents the site's markup; keep it current when a parser changes.
 - **Adding a cinema**: new source file, register it in `implementations/sources/cinema-sources.ts`, verify with `try-cinema` (see the `add-cinema` skill).
 - **Errors vs. limits**: throw a plain `Error` for real failures (logged by the query handler; the cinema shows an error card, the rest of the page still loads via `Promise.allSettled`). Throw `SourceLimit` with an **Italian, visitor-facing** message for known source limitations (e.g. a site that only publishes today); it is shown as a notice, not an error. `core/repos/programme.serializer.ts` turns each settled scrape into `ListingFacts`.
@@ -36,7 +37,8 @@ Scheduled refresh: `.github/workflows/refresh-programme.yml` (every 30 min, 07�
 - **Persistence**: `ProgrammeRedisRepo` (`implementations/`, Upstash REST via `@upstash/redis`) stores a `ProgrammeRow` per date under `programme:<date>`, expiring after `PROGRAMME_TTL_MS` (45 min, longer than the 30-min schedule plus GitHub lag); `Programme.isFreshAt` applies the same TTL. `programme.serializer.ts` owns row ↔ entity conversion. `now` is computed per request (not stored) because it drives the "already started" styling.
 - **Env vars**: `KV_REST_API_URL` + `KV_REST_API_TOKEN` (from the Upstash store connected in Vercel; the server throws at startup without them, so `pnpm dev` needs them in `.env.local`), and `CRON_SECRET` (Vercel env + GitHub secret, plus `SITE_URL` as a GitHub repo variable). For a throwaway local store: `docker run` Redis plus `hiett/serverless-redis-http` (`SRH_MODE=env`, `SRH_TOKEN`, `SRH_CONNECTION_STRING`) and point `KV_REST_API_URL` at it.
 - **Time**: always go through `src/lib/time.ts` (`todayInRome`, `timeInRome`, `prettyDate`, `isIsoDate`) — never the server's local timezone. Whether a show has started and film ordering live in `core/domain/showtime.ts` (shows before 05:00 count as the end of the night).
-- **Routing**: TanStack Start file-based routes in `src/routes/`; `src/routeTree.gen.ts` is generated (`pnpm generate-routes`, also done by the Vite plugin) — don't edit it. Only route is `/` with optional `?date=YYYY-MM-DD`.
+- **Routing**: TanStack Start file-based routes in `src/routes/`; `src/routeTree.gen.ts` is generated (`pnpm generate-routes`, also done by the Vite plugin) — don't edit it. Only route is `/` with optional `?date=YYYY-MM-DD` and `?film=<key>` (opens that film's detail; today only).
+- **Views**: the page shows by cinema (`CinemaSection`) or by film (`FilmGallery`, with `FilmDetail` as a drawer or side panel). `ViewBar` holds the switch and the title search; `useViewPreference` (`src/hooks/`) keeps the choice in localStorage, written only from the switch. Other days always show by cinema. Events: `film_opened`, `booking_link_opened` and `ticket_link_opened` (`src/lib/analytics.ts`).
 - **Imports**: use the `#/*` alias for `src/*`.
 - **Copy**: UI text lives in `messages/<locale>.json` (Paraglide, base locale `it`), never inline. Components call `m.<key>()` from `#/paraglide/messages`; `src/paraglide/` is generated (Vite plugin and `postinstall`) and gitignored. Add a key to every locale file, then run `pnpm check-messages`. Sentences with links, times or icons use `ParaglideMessage` (`@inlang/paraglide-js-react`) with `{#tag}…{/tag}` markup. Still Italian-only: `SourceLimit` notices, `prettyDate` and `public/manifest.webmanifest`.
 

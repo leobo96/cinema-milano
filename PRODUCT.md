@@ -28,9 +28,9 @@ One glance, all these cinemas. The value is the curated selection of mostly inde
 The same data has two entry points. They must stay two views of one snapshot, not two products.
 
 - **By cinema (default).** One section per cinema, its films and times inside. Serves persona 1. Cinemas carry a neighbourhood label so "near me" is answerable without a map.
-- **By film.** One row per film, the cinemas and times that screen it underneath. Serves persona 2. Films are grouped by a matching key that ignores case, accents, apostrophes and spacing, never by fuzzy distance.
-- **Search by title** sits over the film view. It does not search directors or actors (see Capabilities).
-- **Booking** is a link per cinema to that cinema's own booking page. It is shown where the cinema has one and omitted where it does not.
+- **By film (shipped).** One row per film, the cinemas and times that screen it underneath. Serves persona 2. Films are grouped by a matching key that ignores case, accents, apostrophes and spacing, never by fuzzy distance.
+- **Search by title** (shipped) sits over the film view. It does not search directors or actors (see Capabilities).
+- **Booking** (shipped, labelled "Biglietti") is a link per cinema to that cinema's own booking page. It is shown where the cinema has one and omitted where it does not.
 - **Today first.** The default is today. Other days work only where a source publishes them.
 
 ## Operating Context
