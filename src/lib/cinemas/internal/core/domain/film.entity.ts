@@ -13,6 +13,7 @@ export class Film {
 			tags,
 			cover: facts.cover,
 			times: normaliseTimes(facts.times),
+			ticketUrl: facts.ticketUrl,
 		});
 	}
 

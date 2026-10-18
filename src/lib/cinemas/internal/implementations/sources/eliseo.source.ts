@@ -38,6 +38,7 @@ export const eliseo: CinemaSource = {
 	id: "eliseo",
 	name: "Cinema Eliseo",
 	url: PAGE,
+	neighbourhood: "Porta Romana",
 	ticketUrl: null,
 	async scrape(date) {
 		const page = await fetchHtml(PAGE);

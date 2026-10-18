@@ -19,6 +19,7 @@ export const cinemino: CinemaSource = {
 	id: "cinemino",
 	name: "Noise Cinemino",
 	url: PAGE,
+	neighbourhood: "Isola",
 	ticketUrl: "https://www.noisecinemino.it/biglietteria/",
 	async scrape(date) {
 		const page = await fetchHtml(PAGE);

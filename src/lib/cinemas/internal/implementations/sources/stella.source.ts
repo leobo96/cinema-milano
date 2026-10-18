@@ -20,6 +20,7 @@ export const stella: CinemaSource = {
 	id: "stella",
 	name: "Cineteatro Stella",
 	url: `${BASE}/`,
+	neighbourhood: "Niguarda",
 	ticketUrl: "https://www.cineteatrostella.it/biglietteria/",
 	async scrape(date) {
 		const home = await fetchHtml(`${BASE}/`);

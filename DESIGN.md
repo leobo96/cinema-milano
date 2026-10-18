@@ -186,7 +186,7 @@ A cool-neutral grouped palette (iOS system grays) with a single warm orange; the
 
 ## Layout
 
-A single centred column, `max-w-2xl` (672px), with 20px gutters on headings and chip row and 16px around the cards, so card edges sit 4px inside the heading text, as in iOS inset grouping. Vertical rhythm: 28px between cinema sections, header 40px (or safe-area) from the top and 16px below. The film row is a poster (64x96, 12px vertical margin, 16px left inset) beside a content column with a 14px gap; the row's content area carries a 12px vertical padding.
+The cinema view is a single centred column, `max-w-2xl` (672px). The header (title, search, view switch) and the film gallery share a wider `max-w-5xl` so the switch never moves between views. Gutters: 20px on headings and chip row and 16px around the cards, so card edges sit 4px inside the heading text, as in iOS inset grouping. Vertical rhythm: 28px between cinema sections, header 40px (or safe-area) from the top and 16px below. The film row is a poster (64x96, 12px vertical margin, 16px left inset) beside a content column with a 14px gap; the row's content area carries a 12px vertical padding.
 
 Responsive behaviour is sticky-on-mobile, static from 640px: the chip nav is sticky at the top with 85% background and a blur, and each cinema h2 is sticky at 60px (the chip bar's height: 44px chips plus 8px padding) with a solid background. From `sm` both become static, and the chips wrap instead of scrolling horizontally. Interactive targets are at least 44px tall (chips, cinema-name link). Time items are 32px tall and are not controls.
 

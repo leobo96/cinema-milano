@@ -1,20 +1,15 @@
 import { ParaglideMessage } from "@inlang/paraglide-js-react";
 import { cn } from "cn";
-import {
-	AlertCircle,
-	ArrowUpRight,
-	Film as FilmIcon,
-	Info,
-} from "lucide-react";
-import { Badge } from "#/components/ui/badge";
+import { AlertCircle, ArrowUpRight, Info } from "lucide-react";
+import { Poster } from "#/components/poster";
+import { ShowTime } from "#/components/show-time";
 import { Card } from "#/components/ui/card";
+import { VersionTag } from "#/components/version-tag";
 import { type AnalyticsEvents, capture } from "#/lib/analytics";
 import {
-	countdown,
 	isOver,
 	type ListingSnapshot,
 	nextScreening,
-	showStatus,
 	upcomingFirst,
 } from "#/lib/cinemas";
 import { m } from "#/paraglide/messages";
@@ -47,26 +42,33 @@ export function CinemaSection({
 			aria-labelledby={headingId}
 			className="scroll-mt-16"
 		>
-			<div className="bg-background sticky top-[60px] z-[5] -mx-4 flex items-center justify-between gap-3 px-5 sm:static sm:mx-0 sm:bg-transparent sm:px-1">
-				<h2
-					id={headingId}
-					className="min-w-0 text-[22px] leading-7 font-bold tracking-tight"
-				>
-					<a
-						href={cinema.url}
-						onClick={() => captureCinemaWebsiteOpen("cinema_heading")}
-						target="_blank"
-						rel="noreferrer"
-						className="group hover:text-primary-ink inline-flex min-h-11 items-center gap-1 rounded-md transition-colors"
+			<div className="bg-background sticky top-[60px] z-[5] -mx-4 flex items-start justify-between gap-3 px-5 sm:static sm:mx-0 sm:bg-transparent sm:px-1">
+				<div className="min-w-0">
+					<h2
+						id={headingId}
+						className="min-w-0 text-[22px] leading-7 font-bold tracking-tight"
 					>
-						{cinema.name}
-						<ArrowUpRight
-							aria-hidden
-							className="text-muted-foreground group-hover:text-primary-ink size-5 transition-colors"
-						/>
-						<span className="sr-only">{m.cinema_new_tab()}</span>
-					</a>
-				</h2>
+						<a
+							href={cinema.url}
+							onClick={() => captureCinemaWebsiteOpen("cinema_heading")}
+							target="_blank"
+							rel="noreferrer"
+							className="group hover:text-primary-ink inline-flex min-h-11 items-center gap-1 rounded-md transition-colors"
+						>
+							{cinema.name}
+							<ArrowUpRight
+								aria-hidden
+								className="text-muted-foreground group-hover:text-primary-ink size-5 transition-colors"
+							/>
+							<span className="sr-only">{m.cinema_new_tab()}</span>
+						</a>
+					</h2>
+					{cinema.neighbourhood !== "" && (
+						<p className="text-muted-foreground -mt-1.5 pb-1 text-[13px] leading-4">
+							{cinema.neighbourhood}
+						</p>
+					)}
+				</div>
 				{cinema.ticketUrl != null && (
 					<a
 						href={cinema.ticketUrl}
@@ -150,23 +152,13 @@ function FilmItem({
 
 	return (
 		<li className="group/row flex gap-3.5 pl-4">
-			<div
+			<Poster
+				cover={film.cover}
 				className={cn(
-					"bg-muted text-muted-foreground relative my-3 flex h-24 w-16 flex-none items-center justify-center overflow-hidden rounded-[10px] outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10",
+					"my-3 h-24 w-16 rounded-[10px] outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10",
 					over && "opacity-50",
 				)}
-			>
-				<FilmIcon aria-hidden className="size-5" />
-				{film.cover && (
-					<img
-						src={film.cover}
-						alt=""
-						loading="lazy"
-						decoding="async"
-						className="absolute inset-0 size-full object-cover"
-					/>
-				)}
-			</div>
+			/>
 
 			<div className="border-border flex min-w-0 flex-1 flex-col justify-center border-t py-3 pr-4 group-first/row:border-t-0">
 				<div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
@@ -179,15 +171,7 @@ function FilmItem({
 						{film.title}
 					</h3>
 					{film.tags.map((tag) => (
-						<Badge
-							key={tag}
-							variant="secondary"
-							className="text-muted-foreground flex-none rounded-[5px] px-1.5 py-0 text-xs font-semibold"
-							title={m.film_original_version()}
-						>
-							{tag}
-							<span className="sr-only"> {m.film_original_version_hint()}</span>
-						</Badge>
+						<VersionTag key={tag} tag={tag} />
 					))}
 				</div>
 
@@ -195,38 +179,9 @@ function FilmItem({
 					aria-label={m.film_times_label({ title: film.title })}
 					className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5"
 				>
-					{film.times.map((time) => {
-						const status = showStatus(time, now, next);
-						const minutes = status === "next" ? countdown(time, now) : null;
-						return (
-							<li key={time} className="flex h-8 items-center gap-1.5">
-								{status === "next" ? (
-									<Badge className="h-8 rounded-full px-3 text-[15px] font-semibold tabular-nums">
-										<time>{time}</time>
-										<span className="sr-only">{m.film_next_show()}</span>
-									</Badge>
-								) : (
-									<time
-										className={cn(
-											"text-[15px] font-semibold tabular-nums",
-											status === "started" &&
-												"text-muted-foreground font-normal line-through decoration-1",
-										)}
-									>
-										{time}
-										{status === "started" && (
-											<span className="sr-only">{m.film_started()}</span>
-										)}
-									</time>
-								)}
-								{minutes != null && (
-									<span className="text-primary-ink text-[13px] font-semibold">
-										{m.film_starts_in({ minutes })}
-									</span>
-								)}
-							</li>
-						);
-					})}
+					{film.times.map((time) => (
+						<ShowTime key={time} time={time} now={now} next={next} />
+					))}
 				</ul>
 			</div>
 		</li>

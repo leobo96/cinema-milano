@@ -4,12 +4,14 @@ export type FilmSnapshot = {
 	tags: string[];
 	cover: string | null;
 	times: string[];
+	ticketUrl: string | null;
 };
 
 export type ListingSnapshot = {
 	id: string;
 	name: string;
 	url: string;
+	neighbourhood: string;
 	ticketUrl: string | null;
 	films: FilmSnapshot[];
 	/** Italian, visitor-facing: a known source limit. */
@@ -31,6 +33,7 @@ export type FilmFacts = {
 	title: string;
 	cover: string | null;
 	times: string[];
+	ticketUrl: string | null;
 };
 
 export type ListingOutcome =
@@ -42,6 +45,7 @@ export type ListingFacts = {
 	id: string;
 	name: string;
 	url: string;
+	neighbourhood: string;
 	ticketUrl: string | null;
 	outcome: ListingOutcome;
 };
@@ -54,12 +58,14 @@ export type ProgrammeRow = {
 		id: string;
 		name: string;
 		url: string;
+		neighbourhood?: string;
 		ticketUrl: string | null;
 		films: {
 			title: string;
 			tags: string[];
 			cover: string | null;
 			times: string[];
+			ticketUrl?: string | null;
 		}[];
 		notice: string | null;
 		error: string | null;
