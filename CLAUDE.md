@@ -40,6 +40,16 @@ Scheduled refresh: `.github/workflows/refresh-programme.yml` (every 30 min, 07�
 - **Imports**: use the `#/*` alias for `src/*`.
 - **Copy**: UI text lives in `messages/<locale>.json` (Paraglide, base locale `it`), never inline. Components call `m.<key>()` from `#/paraglide/messages`; `src/paraglide/` is generated (Vite plugin and `postinstall`) and gitignored. Add a key to every locale file, then run `pnpm check-messages`. Sentences with links, times or icons use `ParaglideMessage` (`@inlang/paraglide-js-react`) with `{#tag}…{/tag}` markup. Still Italian-only: `SourceLimit` notices, `prettyDate` and `public/manifest.webmanifest`.
 
+## Gotchas
+
+- **New snapshot fields lag a deploy.** Programmes are cached up to 45 min, so rows written before a deploy lack any new field. Read new fields as optional until the next refresh, and get the owner's sign-off before changing the wire shape (`programme.model.ts`).
+- **Stale Paraglide output.** A new message key fails type-check until `pnpm exec paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --strategy baseLocale --emit-ts-declarations` runs (the `postinstall` script). Add the key to every locale, then `pnpm check-messages`.
+- **Scratch scripts** that scrape use `.mts` (top-level await) and run with `pnpm exec tsx`. Keep them out of the repo.
+- **Some sites block curl.** Cinema Mexico's host (IIS WAF) answers `curl` with 999, while `pnpm try-cinema mexico` works. Verify adapters with `try-cinema`, not curl. Ducale and Eliseo time out on some days.
+- **Booking links.** Systems in use: Webtic (Asteria, Orfeo, Ducale, Centrale), 18tickets (Cinemino, Arlecchino), Cinebot, Stella's own `/biglietteria/`. Mexico and Eliseo have none. Arlecchino is the only source found with per-film booking URLs (`…18tickets.it/film/<id>`); its adapter does not read them yet.
+- **Film grouping** across cinemas uses an exact key (case, accents, apostrophes, spacing). Never fuzzy distance: `Rider` and `Digger` are different films.
+- **Design process.** Product changes go brainstorm, then a spec in `docs/superpowers/specs/`, then a plan in `docs/superpowers/plans/`, then code. Mockups are throwaway and never committed. `.superpowers/` is gitignored. Design-system hook flags on mockups are expected noise.
+
 ## Design
 
 `.impeccable/` holds design-tool state. The visual direction (category-standard listing at Apple / Citymapper / MUBI craft, system UI type, "Arancio tram" accent) is recorded in `PRODUCT.md`; the design system itself is in `DESIGN.md`.
