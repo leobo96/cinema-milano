@@ -64,6 +64,7 @@ The same data has two entry points. They must stay two views of one snapshot, no
 - Typeface: open. Inter was confirmed earlier; the user reopened it for the redesign (2026-10-03).
 - Visual direction (chosen 2026-10-03): the category-standard listing app, executed at full craft. Craft bar: Apple (TV / Weather), Citymapper, MUBI. No ironic or themed treatment.
 - Accent: "Arancio tram", the orange of Milan's historic trams.
+- Minimal, in both interface and scope (owner preference, 2026-10-18): the fewest elements and words that do the job. No explanatory notes, badges or extra controls unless a visitor needs them to decide today. Example: a booking link reads just "Biglietti".
 
 ## Evidence on Hand
 
