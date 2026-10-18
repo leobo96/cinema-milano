@@ -1,14 +1,10 @@
 import { ParaglideMessage } from "@inlang/paraglide-js-react";
 import { cn } from "cn";
-import {
-	AlertCircle,
-	ArrowUpRight,
-	Film as FilmIcon,
-	Info,
-} from "lucide-react";
+import { AlertCircle, ArrowUpRight, Info } from "lucide-react";
+import { Poster } from "#/components/poster";
 import { ShowTime } from "#/components/show-time";
-import { Badge } from "#/components/ui/badge";
 import { Card } from "#/components/ui/card";
+import { VersionTag } from "#/components/version-tag";
 import { type AnalyticsEvents, capture } from "#/lib/analytics";
 import {
 	isOver,
@@ -156,23 +152,13 @@ function FilmItem({
 
 	return (
 		<li className="group/row flex gap-3.5 pl-4">
-			<div
+			<Poster
+				cover={film.cover}
 				className={cn(
-					"bg-muted text-muted-foreground relative my-3 flex h-24 w-16 flex-none items-center justify-center overflow-hidden rounded-[10px] outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10",
+					"my-3 h-24 w-16 rounded-[10px] outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10",
 					over && "opacity-50",
 				)}
-			>
-				<FilmIcon aria-hidden className="size-5" />
-				{film.cover && (
-					<img
-						src={film.cover}
-						alt=""
-						loading="lazy"
-						decoding="async"
-						className="absolute inset-0 size-full object-cover"
-					/>
-				)}
-			</div>
+			/>
 
 			<div className="border-border flex min-w-0 flex-1 flex-col justify-center border-t py-3 pr-4 group-first/row:border-t-0">
 				<div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
@@ -185,15 +171,7 @@ function FilmItem({
 						{film.title}
 					</h3>
 					{film.tags.map((tag) => (
-						<Badge
-							key={tag}
-							variant="secondary"
-							className="text-muted-foreground flex-none rounded-[5px] px-1.5 py-0 text-xs font-semibold"
-							title={m.film_original_version()}
-						>
-							{tag}
-							<span className="sr-only"> {m.film_original_version_hint()}</span>
-						</Badge>
+						<VersionTag key={tag} tag={tag} />
 					))}
 				</div>
 

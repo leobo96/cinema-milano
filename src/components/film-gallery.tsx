@@ -1,5 +1,5 @@
-import { Film as FilmIcon } from "lucide-react";
 import { FilmDetail } from "#/components/film-detail";
+import { Poster } from "#/components/poster";
 import { cinemaCount, type FilmGroup, matchesQuery } from "#/lib/cinemas";
 import { m } from "#/paraglide/messages";
 
@@ -39,18 +39,11 @@ export function FilmGallery({
 								onClick={() => onOpen(film.key)}
 								className="block w-full rounded-[14px] text-left"
 							>
-								<span className="bg-muted text-muted-foreground relative flex aspect-[2/3] items-center justify-center overflow-hidden rounded-[14px] shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_4px_12px_rgba(0,0,0,0.08)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)]">
-									<FilmIcon aria-hidden className="size-8" />
-									{film.cover && (
-										<img
-											src={film.cover}
-											alt=""
-											loading="lazy"
-											decoding="async"
-											className="absolute inset-0 size-full object-cover"
-										/>
-									)}
-								</span>
+								<Poster
+									cover={film.cover}
+									iconClassName="size-8"
+									className="aspect-[2/3] rounded-[14px] shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_4px_12px_rgba(0,0,0,0.08)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)]"
+								/>
 								<span className="mt-2 block text-[17px] leading-[22px] font-semibold text-pretty break-words">
 									{film.title}
 								</span>

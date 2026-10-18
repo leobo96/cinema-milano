@@ -1,14 +1,15 @@
 import { cn } from "cn";
-import { ArrowUpRight, Film as FilmIcon, XIcon } from "lucide-react";
+import { ArrowUpRight, XIcon } from "lucide-react";
 import { type PointerEvent, useEffect, useRef, useState } from "react";
+import { Poster } from "#/components/poster";
 import { ShowTime } from "#/components/show-time";
-import { Badge } from "#/components/ui/badge";
 import {
 	Sheet,
 	SheetClose,
 	SheetContent,
 	SheetTitle,
 } from "#/components/ui/sheet";
+import { VersionTag } from "#/components/version-tag";
 import { useMediaQuery } from "#/hooks/use-media-query";
 import { capture } from "#/lib/analytics";
 import { cinemaCount, type FilmGroup, nextScreening } from "#/lib/cinemas";
@@ -142,17 +143,11 @@ export function FilmDetail({
 								isWide ? "pt-5" : "pt-1",
 							)}
 						>
-							<div className="bg-muted text-muted-foreground relative flex h-[72px] w-12 flex-none items-center justify-center overflow-hidden rounded-lg outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10">
-								<FilmIcon aria-hidden className="size-5" />
-								{shown.cover && (
-									<img
-										src={shown.cover}
-										alt=""
-										decoding="async"
-										className="absolute inset-0 size-full object-cover"
-									/>
-								)}
-							</div>
+							<Poster
+								cover={shown.cover}
+								lazy={false}
+								className="h-[72px] w-12 rounded-lg outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10"
+							/>
 							<div className="min-w-0 flex-1">
 								<SheetTitle className="text-[22px] leading-7 font-bold tracking-tight text-pretty break-words">
 									{shown.title}
@@ -184,18 +179,7 @@ export function FilmDetail({
 												</span>
 											)}
 											{screening.tags.map((tag) => (
-												<Badge
-													key={tag}
-													variant="secondary"
-													className="text-muted-foreground flex-none rounded-[5px] px-1.5 py-0 text-xs font-semibold"
-													title={m.film_original_version()}
-												>
-													{tag}
-													<span className="sr-only">
-														{" "}
-														{m.film_original_version_hint()}
-													</span>
-												</Badge>
+												<VersionTag key={tag} tag={tag} />
 											))}
 										</div>
 										<ul

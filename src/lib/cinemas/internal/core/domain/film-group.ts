@@ -70,17 +70,21 @@ export const groupFilms = (listings: ListingSnapshot[]): FilmGroup[] => {
 	}, new Map<string, Group>());
 
 	return [...groups]
-		.map(([key, group]) => ({
-			key,
-			title: commonSpelling(group.spellings),
-			cover: group.cover,
-			screenings: group.screenings,
-		}))
+		.map(([key, group]) => {
+			const film = {
+				key,
+				title: commonSpelling(group.spellings),
+				cover: group.cover,
+				screenings: group.screenings,
+			};
+			return { film, cinemas: cinemaCount(film) };
+		})
 		.sort(
 			(left, right) =>
-				cinemaCount(right) - cinemaCount(left) ||
-				left.key.localeCompare(right.key),
-		);
+				right.cinemas - left.cinemas ||
+				left.film.key.localeCompare(right.film.key),
+		)
+		.map(({ film }) => film);
 };
 
 export const matchesQuery = (film: FilmGroup, query: string): boolean =>
