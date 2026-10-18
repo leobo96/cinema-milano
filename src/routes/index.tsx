@@ -10,7 +10,7 @@ import { InstallPrompt } from "#/components/install-prompt";
 import { NewsletterInterest } from "#/components/newsletter-interest";
 import { ViewBar } from "#/components/view-bar";
 import { useNow } from "#/hooks/use-now";
-import { useViewPreference } from "#/hooks/use-view-preference";
+import { useViewPreference, type View } from "#/hooks/use-view-preference";
 import { bySoonestShow, groupFilms } from "#/lib/cinemas";
 import { showtimesQuery } from "#/lib/showtimes-query";
 import { isIsoDate, prettyDate } from "#/lib/time";
@@ -28,6 +28,11 @@ const largeTitle = "text-[34px] leading-[41px] font-bold tracking-tight";
 export const Route = createFileRoute("/")({
 	validateSearch: (search: Record<string, unknown>): Search => ({
 		...(typeof search.date === "string" && { date: search.date }),
+		// The router JSON-parses values, so ?film=1917 arrives as a number.
+		...((typeof search.film === "string" ||
+			typeof search.film === "number") && {
+			film: String(search.film),
+		}),
 	}),
 	// Filter here, not in validateSearch: the router merges raw params back in.
 	// An unusable ?date= falls back to today instead of failing the page.
@@ -84,12 +89,17 @@ function Home() {
 	const { film: filmParam } = Route.useSearch();
 	const navigate = Route.useNavigate();
 	const [preferred, setPreferred] = useViewPreference();
+	const [visitView, setVisitView] = useState<View | null>(null);
 	const [query, setQuery] = useState("");
 	const openKey =
 		data.isToday && films.some((film) => film.key === filmParam)
 			? filmParam
 			: undefined;
-	const view = !data.isToday ? "cinema" : openKey != null ? "film" : preferred;
+	const view = !data.isToday
+		? "cinema"
+		: openKey != null
+			? "film"
+			: (visitView ?? preferred);
 	const column = view === "film" ? "max-w-5xl" : "max-w-2xl";
 
 	const setFilm = (key: string | undefined) =>
@@ -105,13 +115,18 @@ function Home() {
 	}, [filmParam, openKey, navigate]);
 
 	const closeFilm = () => {
-		setPreferred("film");
+		setVisitView("film");
 		setFilm(undefined);
+	};
+
+	const changeView = (next: View) => {
+		setVisitView(null);
+		setPreferred(next);
 	};
 
 	const changeQuery = (next: string) => {
 		setQuery(next);
-		if (next !== "") setPreferred("film");
+		if (next !== "") setVisitView("film");
 	};
 
 	return (
@@ -150,7 +165,7 @@ function Home() {
 				{data.isToday && (
 					<ViewBar
 						view={view}
-						onViewChange={setPreferred}
+						onViewChange={changeView}
 						query={query}
 						onQueryChange={changeQuery}
 					/>

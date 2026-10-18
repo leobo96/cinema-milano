@@ -45,7 +45,7 @@ export function ViewBar({
 				<div
 					className={cn(
 						glass,
-						"h-14 flex-1 gap-1 rounded-full p-1 sm:h-11 sm:w-[260px] sm:flex-none",
+						"h-14 flex-1 gap-1 rounded-full p-1 sm:h-13.5 sm:w-[260px] sm:flex-none",
 						searching ? "hidden sm:flex" : "flex",
 					)}
 				>
@@ -69,7 +69,7 @@ export function ViewBar({
 				<label
 					className={cn(
 						glass,
-						"h-14 flex-1 items-center gap-2 rounded-full px-4 sm:h-11 sm:w-[240px] sm:flex-none",
+						"h-14 flex-1 items-center gap-2 rounded-full px-4 sm:h-13.5 sm:w-[240px] sm:flex-none",
 						searching ? "flex" : "hidden sm:flex",
 					)}
 				>
