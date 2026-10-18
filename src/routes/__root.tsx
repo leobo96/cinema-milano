@@ -9,6 +9,9 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { Analytics } from "@vercel/analytics/react";
 import { PostHogErrorBoundary, PostHogProvider } from "posthog-js/react";
 
+import { m } from "#/paraglide/messages";
+import { getLocale } from "#/paraglide/runtime";
+
 import appCss from "../styles.css?url";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
@@ -20,7 +23,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 					name: "viewport",
 					content: "width=device-width, initial-scale=1, viewport-fit=cover",
 				},
-				{ title: "Cinema Milano oggi" },
+				{ title: m.app_title() },
 				{
 					name: "theme-color",
 					content: "#f2f2f7",
@@ -33,7 +36,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 				},
 				{ name: "apple-mobile-web-app-capable", content: "yes" },
 				{ name: "mobile-web-app-capable", content: "yes" },
-				{ name: "apple-mobile-web-app-title", content: "Cinema oggi" },
+				{ name: "apple-mobile-web-app-title", content: m.app_short_name() },
 				{ name: "apple-mobile-web-app-status-bar-style", content: "default" },
 			],
 			links: [
@@ -87,7 +90,7 @@ function RootDocumentContents({
 	captureErrors?: boolean;
 }) {
 	return (
-		<html lang="it" suppressHydrationWarning>
+		<html lang={getLocale()} suppressHydrationWarning>
 			<head>
 				<HeadContent />
 			</head>
@@ -119,10 +122,10 @@ function ApplicationErrorFallback() {
 	return (
 		<main className="mx-auto max-w-2xl px-5 pt-12">
 			<h1 className="text-[34px] leading-[41px] font-bold tracking-tight">
-				Si è verificato un errore
+				{m.app_error_title()}
 			</h1>
 			<p className="text-muted-foreground mt-3 text-[17px]">
-				Ricarica la pagina per riprovare.
+				{m.app_error_body()}
 			</p>
 		</main>
 	);

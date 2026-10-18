@@ -38,7 +38,7 @@ Scheduled refresh: `.github/workflows/refresh-programme.yml` (every 30 min, 07�
 - **Time**: always go through `src/lib/time.ts` (`todayInRome`, `timeInRome`, `prettyDate`, `isIsoDate`) — never the server's local timezone. Whether a show has started and film ordering live in `core/domain/showtime.ts` (shows before 05:00 count as the end of the night).
 - **Routing**: TanStack Start file-based routes in `src/routes/`; `src/routeTree.gen.ts` is generated (`pnpm generate-routes`, also done by the Vite plugin) — don't edit it. Only route is `/` with optional `?date=YYYY-MM-DD`.
 - **Imports**: use the `#/*` alias for `src/*`.
-- **Copy**: UI text lives in `messages/<locale>.json` (Paraglide, base locale `it`), never inline. Components call `m.<key>()` from `#/paraglide/messages`; `src/paraglide/` is generated (Vite plugin and `postinstall`) and gitignored. Add a key to every locale file, then run `pnpm check-messages`. Feedback has moved; the cinema page, `SourceLimit` notices and `prettyDate` are still Italian-only.
+- **Copy**: UI text lives in `messages/<locale>.json` (Paraglide, base locale `it`), never inline. Components call `m.<key>()` from `#/paraglide/messages`; `src/paraglide/` is generated (Vite plugin and `postinstall`) and gitignored. Add a key to every locale file, then run `pnpm check-messages`. Sentences with links, times or icons use `ParaglideMessage` (`@inlang/paraglide-js-react`) with `{#tag}…{/tag}` markup. Still Italian-only: `SourceLimit` notices, `prettyDate` and `public/manifest.webmanifest`.
 
 ## Design
 

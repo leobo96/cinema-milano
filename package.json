@@ -18,6 +18,7 @@
     "postinstall": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --strategy baseLocale --emit-ts-declarations"
   },
   "dependencies": {
+    "@inlang/paraglide-js-react": "^1.0.3",
     "@opentelemetry/exporter-logs-otlp-http": "^0.222.0",
     "@opentelemetry/resources": "^2.11.0",
     "@opentelemetry/sdk-logs": "^0.222.0",
