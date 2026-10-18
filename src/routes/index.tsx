@@ -259,31 +259,6 @@ function Home() {
 					}}
 				/>
 				{now != null && <> {m.page_footer_started()}</>}
-				<a
-					href="https://www.plannix.co/"
-					target="_blank"
-					rel="noreferrer"
-					className="hover:text-foreground mt-1 flex min-h-11 w-fit items-center gap-1.5 transition-colors"
-				>
-					<img
-						src="/plannix-icon.png"
-						alt=""
-						width={18}
-						height={18}
-						className="size-[18px]"
-					/>
-					<ParaglideMessage
-						message={m.page_footer_sponsor}
-						markup={{
-							name: ({ children }) => (
-								<span className="text-foreground font-semibold">
-									{children}
-								</span>
-							),
-						}}
-					/>
-					<span className="sr-only">{m.cinema_new_tab()}</span>
-				</a>
 			</footer>
 		</>
 	);
