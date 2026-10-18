@@ -25,9 +25,29 @@ export function ViewBar({
 }) {
 	const [searching, setSearching] = useState(false);
 	const input = useRef<HTMLInputElement>(null);
+	const bar = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
 		if (searching) input.current?.focus();
+	}, [searching]);
+
+	useEffect(() => {
+		const viewport = window.visualViewport;
+		const element = bar.current;
+		if (!searching || viewport == null || element == null) return;
+		const follow = () =>
+			element.style.setProperty(
+				"--keyboard-inset",
+				`${Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop)}px`,
+			);
+		follow();
+		viewport.addEventListener("resize", follow);
+		viewport.addEventListener("scroll", follow);
+		return () => {
+			viewport.removeEventListener("resize", follow);
+			viewport.removeEventListener("scroll", follow);
+			element.style.removeProperty("--keyboard-inset");
+		};
 	}, [searching]);
 
 	const closeSearch = () => {
@@ -41,7 +61,11 @@ export function ViewBar({
 				aria-hidden
 				className="from-background pointer-events-none fixed inset-x-0 bottom-0 z-10 h-[150px] bg-gradient-to-t to-transparent sm:hidden"
 			/>
-			<div className="fixed inset-x-4 bottom-[calc(28px+env(safe-area-inset-bottom))] z-20 flex items-center gap-2 sm:static sm:inset-auto sm:ml-auto sm:flex-row-reverse sm:justify-start">
+			<div
+				ref={bar}
+				data-view-bar
+				className="fixed inset-x-4 bottom-[calc(28px+env(safe-area-inset-bottom)+var(--keyboard-inset,0px))] z-20 flex items-center gap-2 sm:static sm:inset-auto sm:ml-auto sm:flex-row-reverse sm:justify-start"
+			>
 				<div
 					className={cn(
 						glass,

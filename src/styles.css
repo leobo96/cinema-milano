@@ -104,3 +104,9 @@
     -webkit-tap-highlight-color: transparent;
   }
 }
+
+@media (max-width: 639px) {
+  body:has([data-view-bar]) #ph-conversations-widget-container > * {
+    bottom: calc(100px + env(safe-area-inset-bottom)) !important;
+  }
+}
