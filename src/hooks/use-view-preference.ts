@@ -8,7 +8,7 @@ const isView = (value: string | null): value is View =>
 	value === "cinema" || value === "film";
 
 export const useViewPreference = (): [View, (view: View) => void] => {
-	const [view, setView] = useState<View>("cinema");
+	const [view, setView] = useState<View>("film");
 
 	useEffect(() => {
 		try {
