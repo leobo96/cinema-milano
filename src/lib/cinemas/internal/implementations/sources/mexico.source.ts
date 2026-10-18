@@ -22,6 +22,7 @@ export const mexico: CinemaSource = {
 	id: "mexico",
 	name: "Cinema Mexico",
 	url: PAGE,
+	ticketUrl: null,
 	async scrape(date) {
 		const page = await fetchHtml(PAGE);
 		const header = page.match(

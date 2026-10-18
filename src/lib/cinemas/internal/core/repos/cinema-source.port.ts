@@ -9,6 +9,8 @@ export type CinemaSource = {
 	id: string;
 	name: string;
 	url: string;
+	/** Public booking page, or null when the cinema sells only at the door. */
+	ticketUrl: string | null;
 	/** Returns the films showing on `date` (YYYY-MM-DD, Europe/Rome). */
 	scrape: (date: string) => Promise<FilmRow[]>;
 };

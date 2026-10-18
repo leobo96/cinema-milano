@@ -27,6 +27,7 @@ export const orfeo: CinemaSource = {
 	id: "orfeo",
 	name: "Orfeo Multisala",
 	url: `${BASE}/`,
+	ticketUrl: "https://www.webtic.it/app/shopping/loadLocal/MI/5351",
 	async scrape(date) {
 		if (date !== todayRome()) {
 			throw new SourceLimit("Orfeo pubblica solo la programmazione di oggi.");

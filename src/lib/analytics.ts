@@ -9,6 +9,7 @@ export type AnalyticsEvents = {
 		cinema_id: string;
 		entry_point: "cinema_heading" | "unavailable_programme";
 	};
+	ticket_link_opened: { cinema_id: string };
 	home_screen_prompt_viewed: { method: HomeScreenMethod };
 	home_screen_prompt_dismissed: { method: HomeScreenMethod };
 	home_screen_install_answered: { outcome: "accepted" | "dismissed" };

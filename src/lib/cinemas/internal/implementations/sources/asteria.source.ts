@@ -20,6 +20,7 @@ export const asteria: CinemaSource = {
 	id: "asteria",
 	name: "Centro Asteria",
 	url: PAGE,
+	ticketUrl: "https://www.webtic.it/app/shop?action=loadLocal&localId=7519",
 	async scrape(date) {
 		const page = await fetchHtml(PAGE);
 		if (!page.includes("evcal_list")) {

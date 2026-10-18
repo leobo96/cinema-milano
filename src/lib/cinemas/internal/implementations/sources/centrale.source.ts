@@ -38,6 +38,8 @@ export const centrale: CinemaSource = {
 	id: "centrale",
 	name: "Multisala Centrale",
 	url: "https://www.multisalacentrale.it/blog",
+	ticketUrl:
+		"https://www.webtic.it/index.htm#/home?action=loadLocal&localId=5742",
 	async scrape(date) {
 		const xml = await fetchHtml(FEED);
 		const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)];

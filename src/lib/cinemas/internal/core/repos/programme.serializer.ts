@@ -35,12 +35,13 @@ const outcomeFromScrape = (
 };
 
 export const listingFactsFromScrape = (
-	source: Pick<CinemaSource, "id" | "name" | "url">,
+	source: Pick<CinemaSource, "id" | "name" | "url" | "ticketUrl">,
 	result: PromiseSettledResult<FilmRow[]>,
 ): ListingFacts => ({
 	id: source.id,
 	name: source.name,
 	url: source.url,
+	ticketUrl: source.ticketUrl,
 	outcome: outcomeFromScrape(result),
 });
 
@@ -53,6 +54,7 @@ export const programmeToRow = (programme: Programme): ProgrammeRow => {
 			id: listing.id,
 			name: listing.name,
 			url: listing.url,
+			ticketUrl: listing.ticketUrl,
 			films: listing.films.map((film) => ({
 				title: film.title,
 				tags: film.tags,
@@ -76,6 +78,7 @@ export const programmeFromRow = (row: ProgrammeRow): Programme =>
 					id: listing.id,
 					name: listing.name,
 					url: listing.url,
+					ticketUrl: listing.ticketUrl,
 					films: listing.films.map(
 						(film) =>
 							new Film({

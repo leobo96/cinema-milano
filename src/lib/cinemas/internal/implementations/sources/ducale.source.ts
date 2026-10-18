@@ -21,6 +21,7 @@ export const ducale: CinemaSource = {
 	id: "ducale",
 	name: "Cinema Ducale",
 	url: `${BASE}/ducale/`,
+	ticketUrl: "https://www.webtic.it/#/shopping?action=loadLocal&localId=5065",
 	async scrape(date) {
 		const page = await fetchHtml(`${BASE}/ducale/`);
 		const boxes = page.split('<div class="vw-post-box ').slice(1);
