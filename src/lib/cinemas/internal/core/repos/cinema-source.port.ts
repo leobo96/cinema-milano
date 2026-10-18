@@ -3,12 +3,15 @@ export type FilmRow = {
 	title: string;
 	cover: string | null;
 	times: string[];
+	/** Per-film booking page, when the site links one. */
+	ticketUrl?: string;
 };
 
 export type CinemaSource = {
 	id: string;
 	name: string;
 	url: string;
+	neighbourhood: string;
 	/** Public booking page, or null when the cinema sells only at the door. */
 	ticketUrl: string | null;
 	/** Returns the films showing on `date` (YYYY-MM-DD, Europe/Rome). */

@@ -16,6 +16,7 @@ export class Listing {
 			id: facts.id,
 			name: facts.name,
 			url: facts.url,
+			neighbourhood: facts.neighbourhood,
 			ticketUrl: facts.ticketUrl,
 		};
 		const { outcome } = facts;
@@ -58,6 +59,7 @@ export class Listing {
 			id: this.state.id,
 			name: this.state.name,
 			url: this.state.url,
+			neighbourhood: this.state.neighbourhood,
 			ticketUrl: this.state.ticketUrl,
 			films: this.state.films.map((film) => film.snapshot),
 			notice: this.state.notice,

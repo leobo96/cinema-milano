@@ -38,6 +38,7 @@ export const centrale: CinemaSource = {
 	id: "centrale",
 	name: "Multisala Centrale",
 	url: "https://www.multisalacentrale.it/blog",
+	neighbourhood: "Centro",
 	ticketUrl:
 		"https://www.webtic.it/index.htm#/home?action=loadLocal&localId=5742",
 	async scrape(date) {
