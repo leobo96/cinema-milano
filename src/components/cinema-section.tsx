@@ -47,26 +47,33 @@ export function CinemaSection({
 			aria-labelledby={headingId}
 			className="scroll-mt-16"
 		>
-			<div className="bg-background sticky top-[60px] z-[5] -mx-4 flex items-center justify-between gap-3 px-5 sm:static sm:mx-0 sm:bg-transparent sm:px-1">
-				<h2
-					id={headingId}
-					className="min-w-0 text-[22px] leading-7 font-bold tracking-tight"
-				>
-					<a
-						href={cinema.url}
-						onClick={() => captureCinemaWebsiteOpen("cinema_heading")}
-						target="_blank"
-						rel="noreferrer"
-						className="group hover:text-primary-ink inline-flex min-h-11 items-center gap-1 rounded-md transition-colors"
+			<div className="bg-background sticky top-[60px] z-[5] -mx-4 flex items-start justify-between gap-3 px-5 sm:static sm:mx-0 sm:bg-transparent sm:px-1">
+				<div className="min-w-0">
+					<h2
+						id={headingId}
+						className="min-w-0 text-[22px] leading-7 font-bold tracking-tight"
 					>
-						{cinema.name}
-						<ArrowUpRight
-							aria-hidden
-							className="text-muted-foreground group-hover:text-primary-ink size-5 transition-colors"
-						/>
-						<span className="sr-only">{m.cinema_new_tab()}</span>
-					</a>
-				</h2>
+						<a
+							href={cinema.url}
+							onClick={() => captureCinemaWebsiteOpen("cinema_heading")}
+							target="_blank"
+							rel="noreferrer"
+							className="group hover:text-primary-ink inline-flex min-h-11 items-center gap-1 rounded-md transition-colors"
+						>
+							{cinema.name}
+							<ArrowUpRight
+								aria-hidden
+								className="text-muted-foreground group-hover:text-primary-ink size-5 transition-colors"
+							/>
+							<span className="sr-only">{m.cinema_new_tab()}</span>
+						</a>
+					</h2>
+					{cinema.neighbourhood !== "" && (
+						<p className="text-muted-foreground -mt-1.5 pb-1 text-[13px] leading-4">
+							{cinema.neighbourhood}
+						</p>
+					)}
+				</div>
 				{cinema.ticketUrl != null && (
 					<a
 						href={cinema.ticketUrl}
