@@ -9,6 +9,7 @@ Preferences observed across sessions. Follow them without being asked.
 - Commit or push only when asked. "Push to master" means open a PR into master. Only "push direct" means straight to master.
 - Check git state and `git fetch` at the start. Report dirty trees and unmerged branches before working.
 - Brainstorm, spec, plan, then code. Nothing is built before Leo approves a written design.
+- Run `/simplify` on the branch diff before declaring a task done, and apply its fixes. Report what was fixed and what was skipped, with the reason. Do it before the commit that finishes the work, not after review comments.
 
 ## Design taste
 
