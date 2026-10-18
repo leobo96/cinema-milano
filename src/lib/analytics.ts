@@ -15,6 +15,8 @@ export type AnalyticsEvents = {
 	home_screen_install_answered: { outcome: "accepted" | "dismissed" };
 	home_screen_app_installed: NoProperties;
 	home_screen_app_opened: NoProperties;
+	newsletter_interest_viewed: NoProperties;
+	newsletter_interest_tapped: NoProperties;
 	feedback_opened: NoProperties;
 	feedback_sent: { category: FeedbackCategory };
 	feedback_send_failed: {

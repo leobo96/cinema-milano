@@ -1,5 +1,10 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"newsletter_interest_title": "The programme in your inbox",
+	"newsletter_interest_body": "Every morning, on the days you choose. It doesn’t exist yet: we’d like to know if you’d use it.",
+	"newsletter_interest_action": "I’m interested",
+	"newsletter_interest_thanks_title": "Thanks, that helps",
+	"newsletter_interest_thanks_body": "The email isn’t live yet. If there’s interest, we’ll build it.",
 	"feedback_prompt_title": "Something missing?",
 	"feedback_prompt_body": "A cinema you’d like, something broken, an idea. We read everything.",
 	"feedback_prompt_open": "Write to us",

@@ -6,6 +6,7 @@ import { Fragment } from "react";
 import { CinemaSection } from "#/components/cinema-section";
 import { FeedbackPrompt } from "#/components/feedback/feedback-prompt";
 import { InstallPrompt } from "#/components/install-prompt";
+import { NewsletterInterest } from "#/components/newsletter-interest";
 import { useNow } from "#/hooks/use-now";
 import { bySoonestShow } from "#/lib/cinemas";
 import { showtimesQuery } from "#/lib/showtimes-query";
@@ -140,6 +141,7 @@ function Home() {
 						)}
 					</Fragment>
 				))}
+				<NewsletterInterest />
 				<FeedbackPrompt />
 			</main>
 

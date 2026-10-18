@@ -3,6 +3,7 @@ import { Share, SquarePlus, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "#/components/ui/button";
 import { Card } from "#/components/ui/card";
+import { useOnFirstView } from "#/hooks/use-on-first-view";
 import { capture } from "#/lib/analytics";
 
 import {
@@ -53,20 +54,13 @@ export function InstallPrompt() {
 		};
 	}, []);
 
-	useEffect(() => {
-		const element = ref.current;
-		if (method == null || element == null) return;
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				if (!entry?.isIntersecting) return;
-				capture("home_screen_prompt_viewed", { method });
-				observer.disconnect();
-			},
-			{ threshold: 0.5 },
-		);
-		observer.observe(element);
-		return () => observer.disconnect();
-	}, [method]);
+	useOnFirstView(
+		ref,
+		() => {
+			if (method != null) capture("home_screen_prompt_viewed", { method });
+		},
+		method != null,
+	);
 
 	if (platform == null) return null;
 
