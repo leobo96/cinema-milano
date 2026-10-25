@@ -59,6 +59,8 @@
 		}
 	],
 	"page_footer_source": "Times taken from the cinemas’ websites, updated at {#time}{updatedAt}{/time}.",
+	"page_footer_source_yesterday": "Times taken from the cinemas’ websites, updated yesterday at {#time}{updatedAt}{/time}.",
+	"page_footer_source_on_date": "Times taken from the cinemas’ websites, updated on {date} at {#time}{updatedAt}{/time}.",
 	"page_footer_started": "Crossed-out times have already started.",
 	"cinema_tickets": "Tickets",
 	"cinema_new_tab": "(opens in a new tab)",

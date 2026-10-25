@@ -14,6 +14,7 @@ import { useViewPreference, type View } from "#/hooks/use-view-preference";
 import { bySoonestShow, groupFilms, unavailableCinemas } from "#/lib/cinemas";
 import { showtimesQuery } from "#/lib/showtimes-query";
 import { isIsoDate, prettyDate } from "#/lib/time";
+import { updatedMessage } from "#/lib/updated-message";
 import { m } from "#/paraglide/messages";
 
 type Search = { date?: string; film?: string };
@@ -249,17 +250,38 @@ function Home() {
 						: "pb-[max(env(safe-area-inset-bottom),2.5rem)]",
 				)}
 			>
-				<ParaglideMessage
-					message={m.page_footer_source}
-					inputs={{ updatedAt: data.updatedAt }}
-					markup={{
-						time: ({ children }) => (
-							<time className="tabular-nums">{children}</time>
-						),
-					}}
+				<UpdatedNote
+					updatedAt={data.updatedAt}
+					updatedOn={data.updatedOn}
+					daysAgo={data.updatedDaysAgo}
 				/>
 				{now != null && <> {m.page_footer_started()}</>}
 			</footer>
 		</>
+	);
+}
+
+const updatedTime = {
+	time: ({ children }: { children?: React.ReactNode }) => (
+		<time className="tabular-nums">{children}</time>
+	),
+};
+
+function UpdatedNote({
+	updatedAt,
+	updatedOn,
+	daysAgo,
+}: {
+	updatedAt: string;
+	updatedOn: string;
+	daysAgo: number;
+}) {
+	const inputs = { updatedAt, date: prettyDate(updatedOn) };
+	return (
+		<ParaglideMessage
+			message={updatedMessage(daysAgo)}
+			inputs={inputs}
+			markup={updatedTime}
+		/>
 	);
 }

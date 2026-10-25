@@ -1,4 +1,4 @@
-import { PROGRAMME_TTL_MS } from "#/lib/cinemas/internal/core/constants/programme.constants";
+import { PROGRAMME_FRESH_MS } from "#/lib/cinemas/internal/core/constants/programme.constants";
 import { normalCaseTitles } from "./film-title";
 import { Listing } from "./listing.entity";
 import type { ListingFacts, ProgrammeSnapshot } from "./programme.model";
@@ -36,7 +36,7 @@ export class Programme {
 	}
 
 	isFreshAt(nowMs: number): boolean {
-		return nowMs - this.snapshot.scrapedAt < PROGRAMME_TTL_MS;
+		return nowMs - this.snapshot.scrapedAt < PROGRAMME_FRESH_MS;
 	}
 
 	get failures(): { id: string; error: string }[] {
