@@ -197,7 +197,7 @@ Cinemas are ordered by soonest show (fixed at load time so sections do not jump 
 
 **The Interaction Hint.** When a list hides an interaction a visitor would not guess (tapping a showtime to add it to a calendar), teach it in place, never with a banner or a tooltip. The list reads as three blocks: the first item, then one muted line (13px, `--muted-foreground`, with a 14px icon for the action) that names the interaction, then the rest of the list. The three blocks are separated by 24px, more than the gap between the list's own items, and the line aligns with the section headers. One line per list, no container, no dismiss.
 
-**The Avatar Rule.** Every listed film or cinema leads with its avatar. A film shows its cover as a small poster (32×48px, 6px radius); a cinema shows a circle with its logo, or its initial on `--secondary` until a logo exists: 40px as a list's own item, 32px as a row inside another item's list (cinemas in a film drawer), 20px inline beside showtimes. Drawer headers use the larger form (64px poster or circle). The avatar sits left of the name, vertically centred, 12px apart.
+**The Avatar Rule.** Every listed film or cinema leads with its avatar. A film shows its cover as a small poster (32×48px, the `tag` radius, 5px); a cinema shows a circle with its logo, or its initial on `--secondary` until a logo exists: 40px as a list's own item, 32px as a row inside another item's list (cinemas in a film drawer), 20px inline beside showtimes. Drawer headers use the larger form (64px poster or circle). The avatar sits left of the name, vertically centred, 12px apart.
 
 ## Elevation & Depth
 
