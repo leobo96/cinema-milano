@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-03T17:35:42+00:00",
+  "generatedAt": "2026-10-25T20:50:55+00:00",
   "title": "Design System: Cinema Milano oggi",
   "extensions": {
     "colorMeta": {
@@ -215,6 +215,11 @@
         "name": "smooth-scroll",
         "value": "scroll-behavior: smooth, only under prefers-reduced-motion: no-preference",
         "purpose": "Chip anchor jumps."
+      },
+      {
+        "name": "ease-out-house",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1) 350ms",
+        "purpose": "Display–Interaction Split collapse and drawer growth; instant under prefers-reduced-motion."
       }
     ],
     "breakpoints": [
@@ -280,6 +285,27 @@
       "description": "Section title that links out to the cinema; arrow icon in muted gray, ink on hover.",
       "html": "<h2 class=\"ds-sec\"><a href=\"#x\">Anteo <svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a></h2>",
       "css": ".ds-sec{margin:0;padding:0 4px;background:var(--background);font:700 22px/28px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;letter-spacing:-.025em}.ds-sec a{display:inline-flex;align-items:center;gap:4px;min-height:44px;border-radius:6px;color:var(--foreground);text-decoration:none;transition:color .15s}.ds-sec svg{color:var(--muted-foreground);transition:color .15s}.ds-sec a:hover,.ds-sec a:hover svg{color:var(--primary-ink)}.ds-sec a:focus-visible{outline:2px solid var(--ring);outline-offset:2px}"
+    },
+    {
+      "name": "Selected Time",
+      "kind": "chip",
+      "description": "A future showtime pill after the visitor taps it: Ink fill, white text; wins over the orange next-show fill while selected and summons the calendar button.",
+      "html": "<button class=\"ds-time-selected\" aria-pressed=\"true\">21:30</button>",
+      "css": ".ds-time-selected { appearance: none; border: 0; border-radius: 9999px; background: #111114; color: #ffffff; padding: 6px 11px; font: 600 15px/20px -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Segoe UI\", Roboto, sans-serif; font-variant-numeric: tabular-nums; transition: background 150ms ease-out, color 150ms ease-out; } .ds-time-selected:focus-visible { outline: 2px solid #111114; outline-offset: 2px; }"
+    },
+    {
+      "name": "Interaction Hint",
+      "kind": "custom",
+      "description": "One muted line with an action icon, placed after a list's first item, 24px above and below; teaches a hidden interaction without a banner.",
+      "html": "<p class=\"ds-hint\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5\"/></svg>Tocca un orario per aggiungerlo al calendario</p>",
+      "css": ".ds-hint { margin: 24px 0; padding-left: 16px; display: flex; align-items: center; gap: 6px; font: 400 13px/18px -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Segoe UI\", Roboto, sans-serif; color: #6e6e73; }"
+    },
+    {
+      "name": "Avatars",
+      "kind": "custom",
+      "description": "Film cover as a 32×48 poster (tag radius) and cinema initials in a circle (40/32/20px; 64px in drawer headers), left of the name, 12px apart.",
+      "html": "<div class=\"ds-avatars\"><span class=\"ds-film-avatar\" aria-hidden=\"true\"></span><span class=\"ds-cinema-avatar\" aria-hidden=\"true\">El</span></div>",
+      "css": ".ds-avatars { display: flex; align-items: center; gap: 12px; } .ds-film-avatar { width: 32px; height: 48px; border-radius: 5px; background: #e3e3e8; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05); } .ds-cinema-avatar { width: 40px; height: 40px; border-radius: 9999px; background: #ececf1; color: #6e6e73; display: flex; align-items: center; justify-content: center; font: 600 15px/1 -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Segoe UI\", Roboto, sans-serif; }"
     }
   ],
   "narrative": {
@@ -307,6 +333,21 @@
         "name": "The Tabular Time Rule",
         "body": "Every clock value (showtimes, live clock, update stamp, chip counts) is `tabular-nums` so columns of times align and the live clock does not jitter.",
         "section": "typography"
+      },
+      {
+        "name": "The Display–Interaction Split",
+        "body": "On a phone, every top-level screen has two zones, after One UI. The top ~38% is display (320px on an 844px screen): the large title and one line of state (the date, how far the programme reaches), centred in the zone. Its only controls are back (top left) and close (top right), after One UI; they never go in the bottom bar. The remaining ~62% is interaction: the list and the floating bottom bar, within thumb reach. Scrolling the list past half the display's height expands it to full height and collapses the display into a compact title bar; scrolling back to the top restores the split. The move uses the house ease-out curve (`cubic-bezier(0.22, 1, 0.36, 1)`, 350ms) and is instant under reduced motion. Drawers follow the same rule: their header (poster or avatar, title, state line, close) is display, so a drawer opens with its list starting on the 38% line and grows to full height once its content scrolls, falling back when the content returns to the top. Never stack a drawer on a drawer; a short choice made from inside one is a centred dialog. From 640px up the split does not apply.",
+        "section": "layout"
+      },
+      {
+        "name": "The Interaction Hint",
+        "body": "When a list hides an interaction a visitor would not guess (tapping a showtime to add it to a calendar), teach it in place, never with a banner or a tooltip. The list reads as three blocks: the first item, then one muted line (13px, `--muted-foreground`, with a 14px icon for the action) that names the interaction, then the rest of the list. The three blocks are separated by 24px, more than the gap between the list's own items, and the line aligns with the section headers. One line per list, no container, no dismiss.",
+        "section": "layout"
+      },
+      {
+        "name": "The Avatar Rule",
+        "body": "Every listed film or cinema leads with its avatar. A film shows its cover as a small poster (32×48px, the `tag` radius, 5px); a cinema shows a circle with its logo, or its initial on `--secondary` until a logo exists: 40px as a list's own item, 32px as a row inside another item's list (cinemas in a film drawer), 20px inline beside showtimes. Drawer headers use the larger form (64px poster or circle). The avatar sits left of the name, vertically centred, 12px apart.",
+        "section": "layout"
       },
       {
         "name": "The Flat Group Rule",
