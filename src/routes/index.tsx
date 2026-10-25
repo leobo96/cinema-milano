@@ -14,6 +14,7 @@ import { useViewPreference, type View } from "#/hooks/use-view-preference";
 import { bySoonestShow, groupFilms, unavailableCinemas } from "#/lib/cinemas";
 import { showtimesQuery } from "#/lib/showtimes-query";
 import { isIsoDate, prettyDate } from "#/lib/time";
+import { updatedMessage } from "#/lib/updated-message";
 import { m } from "#/paraglide/messages";
 
 type Search = { date?: string; film?: string };
@@ -275,28 +276,11 @@ function UpdatedNote({
 	updatedOn: string;
 	daysAgo: number;
 }) {
-	if (daysAgo === 0) {
-		return (
-			<ParaglideMessage
-				message={m.page_footer_source}
-				inputs={{ updatedAt }}
-				markup={updatedTime}
-			/>
-		);
-	}
-	if (daysAgo === 1) {
-		return (
-			<ParaglideMessage
-				message={m.page_footer_source_yesterday}
-				inputs={{ updatedAt }}
-				markup={updatedTime}
-			/>
-		);
-	}
+	const inputs = { updatedAt, date: prettyDate(updatedOn) };
 	return (
 		<ParaglideMessage
-			message={m.page_footer_source_on_date}
-			inputs={{ updatedAt, date: prettyDate(updatedOn) }}
+			message={updatedMessage(daysAgo)}
+			inputs={inputs}
 			markup={updatedTime}
 		/>
 	);
