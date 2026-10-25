@@ -14,6 +14,7 @@
     "lint": "biome lint",
     "check": "biome check",
     "try-cinema": "tsx scripts/try-cinema.ts",
+    "export-archive": "tsx --env-file-if-exists=.env.local scripts/export-archive.ts",
     "check-messages": "tsx scripts/check-messages.ts",
     "test": "tsx --test 'src/**/__tests__/*.test.ts'",
     "postinstall": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --strategy baseLocale --emit-ts-declarations"
