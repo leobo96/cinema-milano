@@ -192,6 +192,9 @@ Responsive behaviour is sticky-on-mobile, static from 640px: the chip nav is sti
 
 Cinemas are ordered by soonest show (fixed at load time so sections do not jump while reading); chips follow the same order and show a film count. Films within a cinema list upcoming first.
 
+### Named Rules
+**The Display–Interaction Split.** On a phone, every top-level screen has two zones, after One UI. The top ~38% is display (320px on an 844px screen): the large title and one line of state (the date, how far the programme reaches), centred in the zone, with no controls. The remaining ~62% is interaction: the list and the floating bottom bar, within thumb reach. Scrolling the list past half the display's height expands it to full height and collapses the display into a compact title bar; scrolling back to the top restores the split. The move uses the house ease-out curve (`cubic-bezier(0.22, 1, 0.36, 1)`, 350ms) and is instant under reduced motion. Drawers follow the same rule: they open at half height and grow to full height once their content scrolls, falling back to half when it returns to the top. Never stack a drawer on a drawer; a short choice made from inside one (adding a showtime to a calendar) is a centred dialog. From 640px up the split does not apply.
+
 ## Elevation & Depth
 
 Flat. Depth is tonal layering only: Grouped Ground behind Inset Card, with a 1px inset outline at 5% black (10% white in dark) on posters to keep pale artwork from bleeding into white. The shadcn Card primitive ships with a border and `shadow-sm`; the page overrides both (`border-0 shadow-none`). The only blur anywhere is `backdrop-blur-xl` with saturation on the sticky chip bar below 640px.
