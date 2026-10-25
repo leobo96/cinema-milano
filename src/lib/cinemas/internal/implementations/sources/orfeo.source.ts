@@ -31,7 +31,7 @@ export const orfeo: CinemaSource = {
 	ticketUrl: "https://www.webtic.it/app/shopping/loadLocal/MI/5351",
 	async scrape(date) {
 		if (date !== todayRome()) {
-			throw new SourceLimit("Orfeo pubblica solo la programmazione di oggi.");
+			throw new SourceLimit("Orfeo pubblica solo il programma di oggi.");
 		}
 		const page = await fetchHtml(`${BASE}/`);
 		if (!page.includes("Film In Programmazione")) {

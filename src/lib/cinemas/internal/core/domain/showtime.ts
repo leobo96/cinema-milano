@@ -26,8 +26,11 @@ export const hasStarted = (time: string, now: string | null): boolean =>
 export const isOver = (film: Scheduled, now: string | null): boolean =>
 	film.times.every((time) => hasStarted(time, now));
 
+export const compareTimes = (left: string, right: string): number =>
+	nightOrder(left).localeCompare(nightOrder(right));
+
 export const byFirstShow = (left: Scheduled, right: Scheduled): number =>
-	nightOrder(left.times[0]).localeCompare(nightOrder(right.times[0]));
+	compareTimes(left.times[0] ?? "", right.times[0] ?? "");
 
 /** Films with a show still to come first; stable within each group. */
 export const upcomingFirst = <T extends Scheduled>(
@@ -68,7 +71,7 @@ export const soonestScreening = <T extends Scheduled>(
 	films.reduce<{ film: T; time: string } | null>((acc, film) => {
 		const time = nextShow(film, now);
 		if (time == null) return acc;
-		if (acc != null && nightOrder(acc.time) <= nightOrder(time)) return acc;
+		if (acc != null && compareTimes(acc.time, time) <= 0) return acc;
 		return { film, time };
 	}, null);
 

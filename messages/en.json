@@ -40,8 +40,9 @@
 	"app_error_title": "Something went wrong",
 	"app_error_body": "Reload the page to try again.",
 	"page_heading": "Cinema Milano",
-	"page_heading_today": "Cinema Milano {#accent}today{/accent}",
-	"page_load_error": "Couldn’t load the programme. {#retry}Try again{/retry}.",
+	"page_heading_oggi": "Today",
+	"page_load_error": "Couldn’t load the programme.",
+	"page_retry": "Try again",
 	"page_nav_label": "Go to cinema",
 	"page_nav_film_count": [
 		{
@@ -94,22 +95,8 @@
 	"view_by_film": "By film",
 	"search_placeholder": "Search a film",
 	"search_close": "Close search",
-	"gallery_cinema_count": [
-		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
-			"match": {
-				"countPlural=one": "{count} cinema",
-				"countPlural=other": "{count} cinemas"
-			}
-		}
-	],
 	"gallery_none_found": "No films found",
+	"gallery_over": "Today’s shows are over.",
 	"gallery_unavailable": "No data today from: {names}",
 	"install_title": "Add to Home Screen",
 	"install_ios_steps": "Tap {#share/} {#strong}Share{/strong}, then {#add/} {#strong}Add to Home Screen{/strong}.",

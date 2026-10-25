@@ -1,10 +1,14 @@
 export type {
 	FilmGroup,
+	FilmPlace,
 	FilmScreening,
 } from "./internal/core/domain/film-group";
 export {
+	allOver,
 	cinemaCount,
 	filmGroupKey,
+	filmPlace,
+	filmTags,
 	groupFilms,
 	matchesQuery,
 	unavailableCinemas,

@@ -1,5 +1,5 @@
 import { ParaglideMessage } from "@inlang/paraglide-js-react";
-import { Share, SquarePlus, X } from "lucide-react";
+import { Share, SquarePlus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "#/components/ui/button";
 import { Card } from "#/components/ui/card";
@@ -72,7 +72,7 @@ export function InstallPrompt() {
 
 	return (
 		<aside ref={ref} aria-labelledby="install-prompt-title">
-			<Card className="flex-row items-center gap-3.5 rounded-2xl border-0 py-0 pl-4 shadow-none">
+			<Card className="flex-row items-start gap-3.5 rounded-2xl border-0 py-0 px-4 shadow-none">
 				<img
 					src="/apple-touch-icon.png"
 					alt=""
@@ -80,7 +80,7 @@ export function InstallPrompt() {
 					height={56}
 					className="my-3.5 size-14 flex-none self-start rounded-[13px] outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10"
 				/>
-				<div className="min-w-0 flex-1 py-3.5">
+				<div className="min-w-0 flex-1 pt-3.5 pb-1">
 					<h2
 						id="install-prompt-title"
 						className="text-[17px] leading-[22px] font-semibold"
@@ -103,10 +103,19 @@ export function InstallPrompt() {
 							/>
 						</p>
 					) : (
-						<>
-							<p className="text-muted-foreground mt-1 text-[15px] leading-snug">
-								{m.install_pitch()}
-							</p>
+						<p className="text-muted-foreground mt-1 text-[15px] leading-snug">
+							{m.install_pitch()}
+						</p>
+					)}
+					<div className="mt-1.5 flex items-center justify-end gap-4">
+						<button
+							type="button"
+							onClick={dismiss}
+							className="text-primary-ink flex min-h-11 items-center text-[15px] font-semibold"
+						>
+							{m.install_dismiss()}
+						</button>
+						{platform.kind === "prompt" && (
 							<Button
 								type="button"
 								onClick={async () => {
@@ -115,21 +124,12 @@ export function InstallPrompt() {
 									capture("home_screen_install_answered", { outcome });
 									setPlatform(null);
 								}}
-								className="mt-2.5"
 							>
 								{m.install_action()}
 							</Button>
-						</>
-					)}
+						)}
+					</div>
 				</div>
-				<button
-					type="button"
-					onClick={dismiss}
-					aria-label={m.install_dismiss()}
-					className="text-muted-foreground hover:text-foreground flex size-11 flex-none items-center justify-center self-start rounded-full transition-colors focus-visible:-outline-offset-2"
-				>
-					<X aria-hidden className="size-5" />
-				</button>
 			</Card>
 		</aside>
 	);

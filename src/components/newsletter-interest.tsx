@@ -35,7 +35,7 @@ export function NewsletterInterest() {
 							capture("newsletter_interest_tapped", {});
 							setTapped(true);
 						}}
-						className="mt-2.5 self-start"
+						className="mt-2.5 self-end"
 					>
 						{m.newsletter_interest_action()}
 					</Button>
