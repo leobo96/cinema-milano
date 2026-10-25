@@ -1,0 +1,60 @@
+name: Archive programme
+
+# Commits each finished day's archive from Redis (kept 30 days) to the `archive` branch,
+# the permanent copy. Re-exports the last 30 days, so skipped scheduled runs lose nothing.
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - uses: actions/checkout@v4
+        with:
+          ref: archive
+          path: archive-data
+
+      - name: Export finished days
+        env:
+          KV_REST_API_URL: ${{ secrets.KV_REST_API_URL }}
+          KV_REST_API_TOKEN: ${{ secrets.KV_REST_API_READ_ONLY_TOKEN }}
+        run: |
+          FROM=$(TZ=Europe/Rome date -d '-30 days' +%F)
+          TO=$(TZ=Europe/Rome date -d '-1 day' +%F)
+          echo "TO=$TO" >> "$GITHUB_ENV"
+          mkdir -p archive-data/archive
+          pnpm export-archive "$FROM" "$TO" --files archive-data/archive
+
+      - name: Commit and push
+        working-directory: archive-data
+        run: |
+          git add archive
+          if git diff --cached --quiet; then
+            echo "Nothing new to archive"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Archive $TO"
+          git push
