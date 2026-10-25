@@ -52,6 +52,8 @@ The same data has two entry points. They must stay two views of one snapshot, no
 - **Undecided:**
   - Neighbourhood labels, and whether distance or a map is ever worth it.
   - Navigation to other days. One visitor asked to plan the week ahead (2026-10-25). Leading option: a day picker for today plus the next three days on `?date=`, today still the default. A full week is not honest with current sources (see Evidence on Hand).
+  - Earlier days of the cinema week (owner idea, 2026-10-25): show Thursday to yesterday, dimmed like screenings that have started. Needs a stored archive of past programmes first, and nothing shown can be booked, which works against "Today first". Revisit once an archive holds a full week.
+  - A "most films in a week" challenge (owner idea, 2026-10-25): visitors mark films as watched. Needs per-visitor state (browser storage only, to avoid EU consent) and moves the product toward a film diary. Parked until traffic is real.
   - The criteria for adding cinemas.
   - Any permission or attribution arrangement with the cinemas for public use of their programme data.
   - A custom domain.
