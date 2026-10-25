@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Orari, varianti</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1400px; height: 980px; box-sizing: border-box; padding: 40px; background: #ffffff; color: #111114; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; display: grid; grid-template-columns: repeat(3, 390px); gap: 55px">
+<sc-for list="{{variants}}" as="v" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-height: 62px">
+<span style="font-size: 17px; line-height: 22px; font-weight: 600">{{v.name}}</span>
+<span style="font-size: 13px; line-height: 18px; color: #6e6e73">{{v.note}}</span>
+</div>
+<div style="width: 390px; height: 440px; position: relative; overflow: hidden; border-radius: 16px; border: 1px solid #e3e3e8; background: #f2f2f7; box-sizing: border-box; padding: 20px 16px">
+<h3 style="margin: 0 0 6px; padding-left: 16px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: #6e6e73">Lunedì 26</h3>
+<div style="display: flex; flex-direction: column; gap: 1px; background: #e3e3e8; border-radius: 16px; overflow: hidden">
+<sc-for list="{{screenings}}" as="s" hint-placeholder-count="3">
+<div style="background: #ffffff; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: baseline; gap: 6px">
+<span style="font-size: 15px; line-height: 20px; font-weight: 600">{{s.cinema}}</span>
+<span style="font-size: 13px; line-height: 18px; color: #6e6e73">{{s.area}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{s.times}}" as="t" hint-placeholder-count="2">
+<sc-if value="{{v.icon}}" hint-placeholder-val="{{false}}">
+<a href="Calendario.dc.html" style="display: inline-flex; align-items: center; gap: 5px; border-radius: 9999px; background: #ececf1; color: #111114; padding: 6px 10px 6px 11px; font-size: 15px; line-height: 20px; font-weight: 600; text-decoration: none; font-variant-numeric: tabular-nums">{{t.label}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6e6e73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg></a>
+</sc-if>
+<sc-if value="{{v.outline}}" hint-placeholder-val="{{false}}">
+<a href="Calendario.dc.html" style="border-radius: 9999px; background: #ffffff; border: 1.5px solid #c7c7cc; color: #111114; padding: 5px 12px; font-size: 15px; line-height: 20px; font-weight: 600; text-decoration: none; font-variant-numeric: tabular-nums">{{t.label}}</a>
+</sc-if>
+<sc-if value="{{v.select}}" hint-placeholder-val="{{false}}">
+<span style="border-radius: 9999px; background: {{t.bg}}; color: {{t.fg}}; padding: 6px 11px; font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums">{{t.label}}</span>
+</sc-if>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{v.select}}" hint-placeholder-val="{{false}}">
+<a href="Calendario.dc.html" style="position: absolute; left: 16px; right: 16px; bottom: 20px; min-height: 50px; border-radius: 9999px; background: #111114; color: #ffffff; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; font-weight: 600; text-decoration: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Aggiungi 21:30 al calendario</a>
+</sc-if>
+</div>
+<sc-if value="{{v.ref}}" hint-placeholder-val="{{false}}">
+<img src="{{v.ref}}" alt="{{v.refAlt}}" style="width: 180px; height: 360px; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid #e3e3e8; box-sizing: border-box">
+</sc-if>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":980}}'>
+class Component extends DCLogic {
+renderVals() {
+const kinds = { icon: false, outline: false, select: false };
+return {
+screenings: [
+{ cinema: "Cinema Eliseo", area: "Porta Romana", times: ["15:00", "17:25", "19:25", "21:30"] },
+{ cinema: "Cinema Mexico", area: "Navigli", times: ["17:15"] },
+{ cinema: "Noise Cinemino", area: "Isola", times: ["15:00"] }
+].map((row) => ({ ...row, times: row.times.map((label) => {
+const on = row.cinema === "Cinema Eliseo" && label === "21:30";
+return { label, bg: on ? "#111114" : "#ececf1", fg: on ? "#ffffff" : "#111114" };
+}) })),
+variants: [
+{ ...kinds, icon: true, name: "1 · Icona calendario nella pill", note: "Ogni orario dice cosa fa: tocca e aggiungi (come i pulsanti + di Posh)", ref: "/_blob/e755f2bc19f2fbb4b320c198d11959ae", refAlt: "Posh: righe con pulsante + per aggiungere" },
+{ ...kinds, outline: true, name: "2 · Pill con bordo", note: "Bordo al posto del grigio pieno: si legge come un pulsante (come gli orari di District)", ref: "/_blob/446fc22f986bb417550809cf8d1741ef", refAlt: "District: orari come pill con bordo" },
+{ ...kinds, select: true, name: "3 · Tocca un orario, poi il pulsante", note: "L'orario scelto si accende in nero; in basso, sotto il pollice, compare “Aggiungi al calendario”. Nessuna finestra in più" }
+]
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Proporzioni display</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1720px; height: 940px; box-sizing: border-box; background: #ffffff; color: #111114; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; display: grid; grid-template-columns: repeat(4, 390px); gap: 53px">
+<sc-for list="{{options}}" as="o" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 2px; height: 62px; justify-content: flex-end">
+<span style="font-size: 17px; line-height: 22px; font-weight: 600">{{o.name}}</span>
+<span style="font-size: 13px; line-height: 18px; color: #6e6e73">{{o.note}}</span>
+</div>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; border-radius: 16px; border: 1px solid #e3e3e8; box-sizing: border-box">
+<dc-import name="SettimanaOneUI" display="{{o.display}}" hint-size="390px,844px"></dc-import>
+</div>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1720,"height":940}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+options: [
+{ display: 380, name: "1 · 45 / 55", note: "Il display di One UI: metà schermo al titolo" },
+{ display: 320, name: "2 · 38 / 62 (scelta)", note: "Sezione aurea: il titolo respira, due giorni visibili" },
+{ display: 250, name: "3 · 30 / 70", note: "Titolo ancora centrato, la lista parte a un terzo" },
+{ display: 190, name: "4 · 22 / 78", note: "Quasi il titolo grande di iOS, centrato" }
+]
+};
+}
+}
+</script>
+</body>
+</html>
