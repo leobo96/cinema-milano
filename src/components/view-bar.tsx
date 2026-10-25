@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { cn } from "cn";
 import { Search, XIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -67,6 +68,16 @@ export function ViewBar({
 				data-searching={searching || undefined}
 				className="fixed inset-x-4 top-[calc(100svh-84px-env(safe-area-inset-bottom)-var(--keyboard-inset,0px))] z-20 flex items-center gap-2 sm:static sm:inset-auto sm:ml-auto sm:flex-row-reverse sm:justify-start"
 			>
+				<Link
+					to="/cinema"
+					className={cn(
+						glass,
+						"text-foreground order-first h-14 flex-none items-center rounded-full px-3.5 text-[15px] font-semibold sm:order-last sm:h-13.5",
+						searching ? "hidden sm:flex" : "flex",
+					)}
+				>
+					{m.esplora_button()}
+				</Link>
 				<div
 					className={cn(
 						glass,
@@ -81,7 +92,7 @@ export function ViewBar({
 							aria-pressed={view === value}
 							onClick={() => onViewChange(value)}
 							className={cn(
-								"flex-1 rounded-full text-[15px] font-semibold transition-colors",
+								"flex-1 rounded-full px-2 text-[15px] font-semibold whitespace-nowrap transition-colors",
 								view === value
 									? "bg-primary text-primary-foreground"
 									: "text-foreground",

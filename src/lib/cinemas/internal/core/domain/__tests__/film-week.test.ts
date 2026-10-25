@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { filmGroupKey } from "#/lib/cinemas/internal/core/domain/film-group";
 import {
+	cinemaWeek,
 	filmDays,
 	filmFromDays,
 	filmSections,
@@ -191,5 +192,41 @@ describe("filmSections", () => {
 			sections.map((section) => section.date),
 			["2026-10-26"],
 		);
+	});
+});
+
+describe("cinemaWeek", () => {
+	const days = [
+		day("2026-10-26", [
+			listing("a", [film("Heat")]),
+			listing("b", [film("Ran")]),
+		]),
+		day("2026-10-27", [listing("a", []), listing("b", [film("Ran")])]),
+		day("2026-10-28", [
+			listing("a", [film("Heat")]),
+			listing("b", [], { notice: "Solo oggi." }),
+		]),
+	];
+
+	it("lists the cinema's films on each day it has any", () => {
+		const week = cinemaWeek("a", days);
+		assert.deepEqual(
+			week.days.map((entry) => entry.date),
+			["2026-10-26", "2026-10-28"],
+		);
+		assert.equal(week.notice, null);
+	});
+
+	it("carries a source limit in place of the days it covers", () => {
+		const week = cinemaWeek("b", days);
+		assert.deepEqual(
+			week.days.map((entry) => entry.date),
+			["2026-10-26", "2026-10-27"],
+		);
+		assert.equal(week.notice, "Solo oggi.");
+	});
+
+	it("is empty for an unknown cinema", () => {
+		assert.deepEqual(cinemaWeek("zzz", days), { days: [], notice: null });
 	});
 });

@@ -1,12 +1,15 @@
 import { ParaglideMessage } from "@inlang/paraglide-js-react";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { cn } from "cn";
+import { ChevronRight } from "lucide-react";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { CinemaSection } from "#/components/cinema-section";
+import { CompactTitleBar } from "#/components/compact-title-bar";
 import { FeedbackPrompt } from "#/components/feedback/feedback-prompt";
 import { FilmGallery } from "#/components/film-gallery";
 import { InstallPrompt } from "#/components/install-prompt";
+import { LoadError } from "#/components/load-error";
 import { NewsletterInterest } from "#/components/newsletter-interest";
 import { ViewBar } from "#/components/view-bar";
 import { useNow } from "#/hooks/use-now";
@@ -61,20 +64,7 @@ export const Route = createFileRoute("/")({
 		],
 	}),
 	component: Home,
-	errorComponent: () => (
-		<main className="mx-auto flex min-h-[200px] max-w-2xl flex-col items-center justify-center px-5 pt-[env(safe-area-inset-top)] text-center">
-			<h1 className={largeTitle}>{m.page_heading()}</h1>
-			<p className="text-muted-foreground mt-3 text-[15px] leading-5">
-				{m.page_load_error()}
-			</p>
-			<a
-				href="/"
-				className="text-primary-ink flex min-h-11 items-center text-[15px] font-semibold"
-			>
-				{m.page_retry()}
-			</a>
-		</main>
-	),
+	errorComponent: LoadError,
 });
 
 function Home() {
@@ -149,15 +139,7 @@ function Home() {
 	return (
 		<>
 			{data.isToday && view === "film" && (
-				<div
-					aria-hidden
-					className={cn(
-						"bg-background/85 border-border fixed inset-x-0 top-0 z-10 flex h-24 items-end justify-center border-b pb-3 text-[17px] font-semibold backdrop-blur-xl backdrop-saturate-150 transition-opacity duration-200 motion-reduce:transition-none sm:hidden",
-						pastDisplay ? "opacity-100" : "pointer-events-none opacity-0",
-					)}
-				>
-					{m.page_heading_oggi()}
-				</div>
+				<CompactTitleBar title={m.page_heading_oggi()} visible={pastDisplay} />
 			)}
 			<header className="relative mx-auto flex min-h-[200px] max-w-5xl flex-col items-center justify-center px-5 pt-[env(safe-area-inset-top)] text-center sm:min-h-0 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-x-6 sm:gap-y-4 sm:pt-[max(env(safe-area-inset-top),2.5rem)] sm:pb-4 sm:text-left">
 				<span
@@ -258,6 +240,25 @@ function Home() {
 										1 && <InstallPrompt />}
 							</Fragment>
 						))
+					)}
+					{view === "film" && (
+						<Link
+							to="/cinema"
+							className="bg-card flex min-h-14 items-center gap-3 rounded-2xl px-4 py-2.5"
+						>
+							<span className="min-w-0 flex-1">
+								<span className="block text-[17px] leading-[22px] font-semibold">
+									{m.esplora_title()}
+								</span>
+								<span className="text-muted-foreground block text-[13px] leading-[18px]">
+									{m.esplora_state({ count: data.cinemas.length })}
+								</span>
+							</span>
+							<ChevronRight
+								aria-hidden
+								className="text-muted-foreground size-[18px] flex-none"
+							/>
+						</Link>
 					)}
 					{view === "cinema" && <NewsletterInterest />}
 					<FeedbackPrompt />

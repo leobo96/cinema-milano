@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CinemaRouteImport } from './routes/cinema'
 import { Route as ApiRefreshProgrammeRouteImport } from './routes/api/refresh-programme'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CinemaRoute = CinemaRouteImport.update({
+  id: '/cinema',
+  path: '/cinema',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiRefreshProgrammeRoute = ApiRefreshProgrammeRouteImport.update({
@@ -25,27 +31,31 @@ const ApiRefreshProgrammeRoute = ApiRefreshProgrammeRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cinema': typeof CinemaRoute
   '/api/refresh-programme': typeof ApiRefreshProgrammeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cinema': typeof CinemaRoute
   '/api/refresh-programme': typeof ApiRefreshProgrammeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cinema': typeof CinemaRoute
   '/api/refresh-programme': typeof ApiRefreshProgrammeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/refresh-programme'
+  fullPaths: '/' | '/cinema' | '/api/refresh-programme'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/refresh-programme'
-  id: '__root__' | '/' | '/api/refresh-programme'
+  to: '/' | '/cinema' | '/api/refresh-programme'
+  id: '__root__' | '/' | '/cinema' | '/api/refresh-programme'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CinemaRoute: typeof CinemaRoute
   ApiRefreshProgrammeRoute: typeof ApiRefreshProgrammeRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cinema': {
+      id: '/cinema'
+      path: '/cinema'
+      fullPath: '/cinema'
+      preLoaderRoute: typeof CinemaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/refresh-programme': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CinemaRoute: CinemaRoute,
   ApiRefreshProgrammeRoute: ApiRefreshProgrammeRoute,
 }
 export const routeTree = rootRouteImport

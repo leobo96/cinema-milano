@@ -14,11 +14,14 @@ export {
 	unavailableCinemas,
 } from "./internal/core/domain/film-group";
 export type {
+	CinemaDay,
+	CinemaWeek,
 	FilmDay,
 	FilmSection,
 	WeekDay,
 } from "./internal/core/domain/film-week";
 export {
+	cinemaWeek,
 	filmDays,
 	filmFromDays,
 	filmSections,
