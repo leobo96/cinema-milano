@@ -8,16 +8,19 @@ web
 
 ## Users
 
-A public audience in Milan, mostly on a phone, deciding what to see **today** at a curated set of independent and arthouse cinemas. Two personas share one job: get from "I want to go" to a booked seat without opening nine websites.
+A public audience in Milan, mostly on a phone, deciding what to see at a curated set of independent and arthouse cinemas. One job: get from "I want to go" to a seat without opening nine websites.
 
-1. **The open evening ("what's on near me?").** Wants to go to the cinema, not to a particular film. Asks which cinema is close, what is showing there and what starts soon. Chooses the room first and the film second. Needs: where each cinema is, the next showtime, a short list per cinema.
-2. **The specific film ("where is X showing?").** Has a film in mind, often from a friend or a review. Asks which cinemas screen it, at what times, and how to book. Chooses the film first and the room second. Needs: find a title, see every cinema and time for it on one screen, one tap to book.
+1. **The today decider ("what do I see today?").** The default. Has the evening free or a film in mind and wants where and when, today. Chooses the film first and the room second. Needs: posters, where each film plays, the earliest time, one tap to the full list.
+2. **The week planner ("when can I see X this week?").** Plans the next few evenings and puts a screening in a calendar. Needs: every day to the end of what the cinemas have published, grouped by day then film, and a one-tap calendar event.
+3. **The open evening ("what's on at this cinema?").** A minor job since 2026-10-25 (owner decision; there is no usage data either way, 1–2 visitors a day). Served by Esplora cinema: each cinema, its neighbourhood and its week.
 
-Both end the same way: a showtime, a cinema and a booking link.
+All end with a showtime and, where the cinema sells online, a booking link.
 
 ## Product Purpose
 
-"Cinema Milano oggi" gathers today's programme from a hand-picked list of Milan cinemas onto one page, and lets a visitor read it two ways: by cinema or by film. Each film shows only its title, poster and showtimes; each cinema links to its own booking page. Success means a visitor can answer "where and when do I go?" in under a minute, whichever question they start from.
+"Cinema Milano oggi" gathers the programme of a hand-picked list of Milan cinemas onto one page. Oggi shows today's films as a poster gallery; Settimana shows the coming days, day by day. Each film shows only its title, poster and showtimes. Success means a visitor can answer "where and when do I go?" in under a minute, and can put a showtime in their calendar in two taps.
+
+**Bet: planning first, buying second** (owner, 2026-10-25). People mostly use the app to plan: adding a show to the calendar is the first action, buying a ticket on the cinema's site comes after it. We are wrong if `ticket_link_opened` clearly outnumbers `calendar_added`.
 
 ## Positioning
 
@@ -25,13 +28,16 @@ One glance, all these cinemas. The value is the curated selection of mostly inde
 
 ## Information Architecture
 
-The same data has two entry points. They must stay two views of one snapshot, not two products.
+One snapshot per date, three ways in. They stay views of the same data, not separate products.
 
-- **By cinema.** One section per cinema, its films and times inside. Serves persona 1. Cinemas carry a neighbourhood label so "near me" is answerable without a map.
-- **By film (default).** A poster gallery, most cinemas first; a drawer on phones and a side panel on desktop list the cinemas and times that screen the film. Serves persona 2. Films are grouped by a matching key that ignores case, accents, apostrophes and spacing, never by fuzzy distance.
-- **Search by title** (shipped) sits over the film view. It does not search directors or actors (see Capabilities).
-- **Booking** (shipped, labelled "Biglietti") is a link to the cinema's own booking page, or to the film's page where the cinema has one per film (Arlecchino). Where a cinema has neither, the cinema view omits it and the film drawer says "Nessuna prenotazione online".
-- **Today first.** The default is today. Other days work only where a source publishes them.
+- **Oggi (default).** A poster gallery of today's films, most cinemas first. Each poster says where it plays and from when ("19:25 · Eliseo +3"). Tapping a film opens its drawer (a side panel on desktop). Films are grouped by a matching key that ignores case, accents, apostrophes and spacing, never by fuzzy distance.
+- **Settimana.** One scroll from today to the last published day (at most today + 6), a section per day, films by most cinemas, each with its cinemas and time pills. The state line says where the sources stop ("Pubblicato fino a mercoledì 28"); a day on which fewer than half the cinemas that publish ahead have films is marked "Parziale".
+- **Film drawer.** Today's cinemas and times, then the coming days.
+- **Esplora cinema.** A secondary page, reached from the "Cinema" button in the bottom bar and a row at the end of Oggi: each cinema with its neighbourhood and today's films, and a cinema drawer with its week.
+- **Switch and bar.** A bottom bar holds the `Settimana · Oggi` switch (Oggi on the right), the "Cinema" button and a round search button (title search over Oggi and Settimana). The page opens on the view used last, Oggi on a first visit.
+- **Add to calendar.** Tap a time, then the orange "Aggiungi al calendario" button: an `.ics` file on Apple devices, Google Calendar elsewhere, a two-hour event. Started times are not tappable.
+- **Booking** (labelled "Biglietti") is the secondary button beside the calendar button, shown only after a time is picked at a cinema that sells online: a link to the cinema's booking page, or to the film's page where the cinema has one per film (Arlecchino). A cinema without booking shows "Nessuna prenotazione online".
+- **Search by title** does not search directors or actors (see Capabilities).
 
 ## Operating Context
 
@@ -39,7 +45,7 @@ The same data has two entry points. They must stay two views of one snapshot, no
 - The data is scraped server-side from each cinema's public website and kept in Redis per date for 3 days. A stored programme is shown at once; if it is over 45 minutes old it is re-scraped in the background for the next visitor, and the footer says when it was updated ("ieri alle …" for an earlier day). A scheduled job refreshes today and a few days ahead (nominally every 30 minutes between 07:00 and 22:00 UTC; GitHub runs it 2–6 times a day). Only a date with nothing stored waits for a scrape. Today's first visitor may see the previous evening's days-ahead scrape, thinner for cinemas that publish only today, such as Orfeo, until the background refresh lands (owner decision, 2026-10-25). Nothing is entered by hand.
 - Cinemas currently covered: Cineteatro Stella, Centro Asteria, Noise Cinemino, Orfeo Multisala, Cinema Mexico, Cinema Ducale, Cinema Eliseo, Cineteca Milano Arlecchino, Multisala Centrale. Fondazione Prada was dropped because its site blocks automated access.
 - Booking pages exist for seven of the nine. Cinema Mexico and Cinema Eliseo publish no online booking page. The booking systems in use are Webtic, 18tickets, Cinebot and cinemas' own pages.
-- An optional `?date=YYYY-MM-DD` parameter shows another day. Many sources publish only today or a short window, so other days are often thin or empty (Orfeo publishes only today; most others publish a Thursday-to-Wednesday week, so coverage drops on Thursday until the next week is published; see Evidence on Hand). Cinema Ducale and Cinema Eliseo are slow and sometimes time out.
+- An optional `?date=YYYY-MM-DD` parameter shows the film gallery for another day. Many sources publish only today or a short window, so other days are often thin or empty (Orfeo publishes only today; most others publish a Thursday-to-Wednesday week, so coverage drops on Thursday until the next week is published; see Evidence on Hand). Cinema Ducale and Cinema Eliseo are slow and sometimes time out.
 - Analytics: PostHog (pageviews, feedback, booking-link clicks) and Vercel Web Analytics. Under EU rules, avoid persistent identifiers or add consent.
 
 ## Capabilities and Constraints
@@ -51,7 +57,7 @@ The same data has two entry points. They must stay two views of one snapshot, no
 - Stack: TanStack Start + TanStack Router, shadcn/ui, Tailwind v4, Paraglide (Italian base), Upstash Redis, deployed on Vercel.
 - **Undecided:**
   - Neighbourhood labels, and whether distance or a map is ever worth it.
-  - Navigation to other days. One visitor asked to plan the week ahead (2026-10-25). Leading option: a day picker for today plus the next three days on `?date=`, today still the default. A full week is not honest with current sources (see Evidence on Hand).
+  - Whether the name "Cinema Milano oggi" still fits a product that also plans the week.
   - Earlier days of the cinema week (owner idea, 2026-10-25): show Thursday to yesterday, dimmed like screenings that have started. Needs a stored archive of past programmes first, and nothing shown can be booked, which works against "Today first". Revisit once an archive holds a full week.
   - A "most films in a week" challenge (owner idea, 2026-10-25): visitors mark films as watched. Needs per-visitor state (browser storage only, to avoid EU consent) and moves the product toward a film diary. Parked until traffic is real.
   - The criteria for adding cinemas.
@@ -77,8 +83,8 @@ The same data has two entry points. They must stay two views of one snapshot, no
 
 ## Product Principles
 
-1. **Today first.** Every decision serves "what can I see today, and when?"
-2. **Two doors, one page.** A visitor can start from the cinema or from the film. Neither view hides the other's answer.
+1. **Today first.** Every default serves "what can I see today, and when?"
+2. **Today first, the week one tap away.** Oggi is the default. Settimana and Esplora cinema never hide today's answer and never pretend the sources publish more than they do.
 3. **Minimal by design.** Title, poster, times, booking link. Add information only when it helps someone decide today.
 4. **Curated, not exhaustive.** The selection of cinemas is the product. Adding more is a deliberate choice.
 5. **Honest about sources.** When a cinema's data is missing or broken, say so plainly. Never hide it or guess, and never imply a booking link where a cinema has none.

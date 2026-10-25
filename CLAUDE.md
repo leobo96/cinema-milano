@@ -58,7 +58,7 @@ Archive backup: `.github/workflows/archive-programme.yml` (daily 04:00 UTC) runs
 - **Some sites block curl.** Cinema Mexico's host (IIS WAF) answers `curl` with 999, while `pnpm try-cinema mexico` works. Verify adapters with `try-cinema`, not curl. Ducale and Eliseo time out on some days.
 - **Booking links.** Systems in use: Webtic (Asteria, Orfeo, Ducale, Centrale), 18tickets (Cinemino, Arlecchino), Cinebot, Stella's own `/biglietteria/`. Mexico and Eliseo have none. Arlecchino is the only source found with per-film booking URLs (`…18tickets.it/film/<id>`, the card's `dkrcma-ticket-link-cta` link, absent on event cards); its adapter reads them into `ticketUrl`.
 - **Film grouping** across cinemas uses an exact key (case, accents, apostrophes, spacing). Never fuzzy distance: `Rider` and `Digger` are different films.
-- **Design process.** Product changes go brainstorm, then a spec in `docs/superpowers/specs/` (local only, gitignored), then a plan in `docs/superpowers/plans/`, then code. Mockups are throwaway and never committed. `.superpowers/` is gitignored. Design-system hook flags on mockups are expected noise.
+- **Design process.** Product changes go brainstorm, then a spec in `docs/superpowers/specs/` (local only, gitignored), then a plan in `docs/superpowers/plans/`, then code. The Oggi · Settimana canvas boards are committed in `design/canvas/oggi-settimana/` (republish with `root` there and `file_path` `project/canvas.json`); other mockups are throwaway. `.superpowers/` is gitignored. Design-system hook flags on mockups are expected noise.
 
 ## Session reflection
 
