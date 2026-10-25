@@ -53,6 +53,7 @@ a{color:#a65300}a:hover{color:#7a3d00}
 .pill.next{background:#f28b00;color:#1f1300}
 .started{padding:6px 11px;font-size:15px;line-height:20px;color:#6e6e73;text-decoration:line-through;font-variant-numeric:tabular-nums}
 .vo{font-size:12px;line-height:18px;font-weight:600;color:#111114;background:#ececf1;border-radius:5px;padding:0 6px}
+.round.cinema{width:auto;padding:0 16px;font-size:15px;font-weight:600}
 </style>
 </helmet>
 <div style="width: 2690px; height: 1010px; box-sizing: border-box; padding: 40px; background: #ffffff; color: #111114; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; display: grid; grid-template-columns: repeat(6, 390px); gap: 53px">
@@ -64,14 +65,14 @@ a{color:#a65300}a:hover{color:#7a3d00}
 <div class="list">
 <aside class="card"><h2>Il programma nella tua email</h2><p>Ogni mattina, nei giorni che scegli. Non c’è ancora: ci interessa sapere se ti serve.</p><div class="actions"><button type="button" class="ink">Mi interessa</button></div></aside>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
-<div style="display: flex; flex-direction: column; gap: 8px"><img src="/_blob/6ad8f98afb051e1bf9aa34edf7d8190b" alt="" style="display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; background: #e3e3e8"><span style="font-size: 15px; line-height: 20px; font-weight: 600">Zustissia</span><span style="font-size: 13px; line-height: 18px; color: #6e6e73">Mexico +1 · dalle 19:00</span></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><img src="/_blob/e141adc0dee2fdab714f32ec8a71e07a" alt="" style="display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; background: #e3e3e8"><span style="font-size: 15px; line-height: 20px; font-weight: 600">Caro mondo crudele</span><span style="font-size: 13px; line-height: 18px; color: #6e6e73">Mexico · dalle 19:00</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><img src="/_blob/6ad8f98afb051e1bf9aa34edf7d8190b" alt="" style="display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; background: #e3e3e8"><span style="font-size: 15px; line-height: 20px; font-weight: 600">Zustissia</span><span style="font-size: 13px; line-height: 18px; color: #6e6e73"><span style="font-variant-numeric: tabular-nums">19:00</span> · Mexico +1</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><img src="/_blob/e141adc0dee2fdab714f32ec8a71e07a" alt="" style="display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; background: #e3e3e8"><span style="font-size: 15px; line-height: 20px; font-weight: 600">Caro mondo crudele</span><span style="font-size: 13px; line-height: 18px; color: #6e6e73"><span style="font-variant-numeric: tabular-nums">19:00</span> · Mexico</span></div>
 </div>
 <a href="EsploraCinema.dc.html" style="background: #ffffff; border-radius: 16px; min-height: 56px; padding: 10px 16px; display: flex; align-items: center; gap: 12px; color: #111114; text-decoration: none"><span style="display: flex; flex-direction: column; flex-grow: 1"><span style="font-size: 17px; line-height: 22px; font-weight: 600">Esplora cinema</span><span style="font-size: 13px; line-height: 18px; color: #6e6e73">9 cinema, programma di oggi</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6e6e73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 <aside class="card"><h2>Manca qualcosa?</h2><p>Un cinema che vorresti, qualcosa che non va, un’idea. Leggiamo tutto.</p><div class="actions"><button type="button" class="ink">Scrivici</button></div></aside>
 <p class="footer">Orari presi dai siti dei cinema, aggiornati alle <span style="font-variant-numeric: tabular-nums">18:30</span>.</p>
 </div>
-<div class="nav"><span class="glass round" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/><path d="M3 21h18"/></svg></span><span class="glass switch"><span>Settimana</span><span class="on">Oggi</span></span><span class="glass round" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span></div>
+<div class="nav"><span class="glass round cinema" aria-hidden="true">Cinema</span><span class="glass switch"><span>Settimana</span><span class="on">Oggi</span></span><span class="glass round" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span></div>
 </div>
 </div>
 
@@ -92,7 +93,7 @@ a{color:#a65300}a:hover{color:#7a3d00}
 <aside class="card"><h2>Manca qualcosa?</h2><p>Un cinema che vorresti, qualcosa che non va, un’idea. Leggiamo tutto.</p><div class="actions"><button type="button" class="ink">Scrivici</button></div></aside>
 <p class="footer">Orari presi dai siti dei cinema, aggiornati ieri alle <span style="font-variant-numeric: tabular-nums">23:30</span>.</p>
 </div>
-<div class="nav"><span class="glass round" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/><path d="M3 21h18"/></svg></span><span class="glass switch"><span>Settimana</span><span class="on">Oggi</span></span><span class="glass round" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span></div>
+<div class="nav"><span class="glass round cinema" aria-hidden="true">Cinema</span><span class="glass switch"><span>Settimana</span><span class="on">Oggi</span></span><span class="glass round" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span></div>
 </div>
 </div>
 
