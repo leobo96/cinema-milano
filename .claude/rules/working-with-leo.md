@@ -5,11 +5,12 @@ Preferences observed across sessions. Follow them without being asked.
 ## Workflow
 
 - Branch every piece of work from `origin/master`. Never stack on another feature branch without asking first.
-- Work in a git worktree (`../cinema-milano.worktrees/<name>`), never in the primary tree. Another session may be editing it with uncommitted changes, so don't switch its branch. Copy `.env.local` and run `pnpm install` in the worktree.
+- Work in a git worktree (`../cinema-milano.worktrees/<name>`), never in the primary tree. Another session may be editing it with uncommitted changes, so don't switch its branch. Copy `.env` (PostHog keys; the dev server 500s without them) and `.env.local`, and run `pnpm install` in the worktree.
 - One feature per branch and per PR into `master`. Docs and product decisions (`PRODUCT.md`, specs) are their own commit.
 - Commit or push only when asked. "Push to master" means open a PR into master. Only "push direct" means straight to master.
 - Check git state and `git fetch` at the start. Report dirty trees and unmerged branches before working.
 - Brainstorm, spec, plan, then code. Nothing is built before Leo approves a written design.
+- Mutation-check a guard by backing the file up (`cp`) and restoring from the copy, never `git checkout -- <file>`: it also wipes the uncommitted fix being tested.
 - Run `/simplify` on the branch diff before declaring a task done, and apply its fixes. Report what was fixed and what was skipped, with the reason. Do it before the commit that finishes the work, not after review comments.
 
 ## Design taste
