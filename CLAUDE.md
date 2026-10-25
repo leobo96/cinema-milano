@@ -48,7 +48,7 @@ Archive backup: `.github/workflows/archive-programme.yml` (daily 04:00 UTC) runs
 
 ## Gotchas
 
-- **New snapshot fields lag a deploy.** Programmes are cached up to 45 min, so rows written before a deploy lack any new field. Read new fields as optional until the next refresh, and get the owner's sign-off before changing the wire shape (`programme.model.ts`).
+- **New snapshot fields lag a deploy.** Programmes are kept up to 3 days and served stale, so rows written before a deploy lack any new field for days on a date nobody visits. Read new fields as optional, and get the owner's sign-off before changing the wire shape (`programme.model.ts`).
 - **Stale Paraglide output.** A new message key fails type-check until `pnpm exec paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --strategy baseLocale --emit-ts-declarations` runs (the `postinstall` script). Add the key to every locale, then `pnpm check-messages`.
 - **Paraglide needs jsdelivr.** `project.inlang` loads its plugin from cdn.jsdelivr.net at compile time; where that host is blocked (cloud sandbox) compile still says success but emits no messages, so `tsc` fails with "no exported member 'm'". Point a scratch copy of `project.inlang` at a local `npm pack` of the plugin to verify.
 - **Scratch scripts** that scrape use `.mts` (top-level await) and run with `pnpm exec tsx`. Keep them out of the repo.
