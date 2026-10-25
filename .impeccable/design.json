@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-25T20:50:55+00:00",
+  "generatedAt": "2026-10-25T22:45:51+00:00",
   "title": "Design System: Cinema Milano oggi",
   "extensions": {
     "colorMeta": {
@@ -173,31 +173,27 @@
     "typographyMeta": {
       "large-title": {
         "displayName": "Large title",
-        "purpose": "Page title; 'oggi' in Tram Display."
+        "purpose": "Screen title in the display zone (Oggi, Settimana, Esplora cinema) and the error heading."
       },
       "section-title": {
         "displayName": "Section title",
-        "purpose": "Cinema name headings."
+        "purpose": "Day number and drawer titles."
       },
       "row-title": {
         "displayName": "Row title",
-        "purpose": "Film titles and the date subtitle."
+        "purpose": "Film titles in Settimana, the primary action label and the 17px state line."
       },
       "body": {
-        "displayName": "Body / chip",
-        "purpose": "Chip labels and notice rows."
+        "displayName": "Body / button",
+        "purpose": "Poster titles, bar buttons and card text."
       },
       "time": {
         "displayName": "Time",
-        "purpose": "Showtimes, tabular-nums."
-      },
-      "countdown": {
-        "displayName": "Countdown",
-        "purpose": "'tra N min' in Tram Ink."
+        "purpose": "Showtimes and poster meta time, tabular-nums."
       },
       "footnote": {
         "displayName": "Footnote",
-        "purpose": "Source and update line."
+        "purpose": "Poster meta, source and update line, calendar hint."
       },
       "tag": {
         "displayName": "Tag",
@@ -207,19 +203,9 @@
     "shadows": [],
     "motion": [
       {
-        "name": "colour-fade",
-        "value": "transition-colors (150ms default)",
-        "purpose": "Hover on chips and header links."
-      },
-      {
-        "name": "smooth-scroll",
-        "value": "scroll-behavior: smooth, only under prefers-reduced-motion: no-preference",
-        "purpose": "Chip anchor jumps."
-      },
-      {
         "name": "ease-out-house",
         "value": "cubic-bezier(0.22, 1, 0.36, 1) 350ms",
-        "purpose": "Display–Interaction Split collapse and drawer growth; instant under prefers-reduced-motion."
+        "purpose": "Display–Interaction Split collapse; instant under prefers-reduced-motion."
       }
     ],
     "breakpoints": [
@@ -231,34 +217,42 @@
   },
   "components": [
     {
-      "name": "Cinema Chip",
+      "name": "Bar Button",
       "kind": "chip",
-      "refersTo": "chip",
-      "description": "Pill link in the sticky nav row; name plus muted film count.",
-      "html": "<a class=\"ds-chip\" href=\"#x\">Anteo <span class=\"ds-chip-n\">6</span></a>",
-      "css": ".ds-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:9999px;background:var(--card);color:var(--foreground);font:500 15px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;text-decoration:none;transition:background-color .15s}.ds-chip:hover{background:var(--secondary)}.ds-chip:focus-visible{outline:2px solid var(--ring);outline-offset:2px}.ds-chip-n{color:var(--muted-foreground);font-variant-numeric:tabular-nums}"
+      "refersTo": "bar-button",
+      "description": "Pill button in the glass bottom bar; word label, 48px tall.",
+      "html": "<a class=\"ds-bar-btn\" href=\"#x\">Cinema</a>",
+      "css": ".ds-bar-btn{display:inline-flex;align-items:center;height:48px;padding:0 16px;border-radius:9999px;background:var(--card);color:var(--foreground);font:500 15px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;text-decoration:none}.ds-bar-btn:focus-visible{outline:2px solid var(--ring);outline-offset:2px}"
     },
     {
-      "name": "Next-Show Pill",
+      "name": "Primary Action",
       "kind": "custom",
-      "refersTo": "next-time",
-      "description": "The one lit departure: orange fill pill with the countdown in ink.",
-      "html": "<span class=\"ds-next\"><span class=\"ds-next-pill\">20:30</span><span class=\"ds-next-min\">tra 25 min</span></span>",
-      "css": ".ds-next{display:inline-flex;align-items:center;gap:6px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif}.ds-next-pill{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:9999px;background:var(--primary);color:var(--primary-foreground);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}.ds-next-min{color:var(--primary-ink);font-size:13px;font-weight:600}"
+      "refersTo": "primary-action",
+      "description": "The screen's one orange action: 56px full-width pill (calendar button).",
+      "html": "<button class=\"ds-primary\">Aggiungi al calendario</button>",
+      "css": ".ds-primary{width:100%;height:56px;border:0;border-radius:9999px;background:var(--primary);color:var(--primary-foreground);font:600 17px/22px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif}"
     },
     {
-      "name": "Later Time",
-      "kind": "custom",
-      "refersTo": "later-time",
-      "description": "Upcoming but not next: plain semibold time.",
-      "html": "<span class=\"ds-later\">22:15</span>",
-      "css": ".ds-later{display:inline-flex;align-items:center;height:32px;color:var(--foreground);font:600 15px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums}"
+      "name": "Time Pill",
+      "kind": "chip",
+      "refersTo": "time-pill",
+      "description": "Future showtime: Wash fill, Ink tabular text, 32px high, 44px hit area; tap selects.",
+      "html": "<button class=\"ds-pill\" aria-pressed=\"false\">21:30</button>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;height:32px;padding:6px 11px;border-radius:9999px;background:var(--secondary);color:var(--foreground);font:600 15px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums;border:0}.ds-pill[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}.ds-started{display:inline-flex;align-items:center;height:32px;color:var(--muted-foreground);font:400 15px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums;text-decoration:line-through;text-decoration-thickness:1px}"
+    },
+    {
+      "name": "Time Pill Selected",
+      "kind": "chip",
+      "refersTo": "time-pill-selected",
+      "description": "The selected showtime: Arancio Tram fill, Burnt Ink text; one per screen, summons the calendar button.",
+      "html": "<button class=\"ds-pill\" aria-pressed=\"true\">21:30</button>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;height:32px;padding:6px 11px;border-radius:9999px;background:var(--secondary);color:var(--foreground);font:600 15px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums;border:0}.ds-pill[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}.ds-started{display:inline-flex;align-items:center;height:32px;color:var(--muted-foreground);font:400 15px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums;text-decoration:line-through;text-decoration-thickness:1px}"
     },
     {
       "name": "Started Time",
       "kind": "custom",
       "refersTo": "started-time",
-      "description": "A show that has begun: muted, regular weight, struck through.",
+      "description": "A show that has begun: Quiet Gray, regular weight, struck through, not tappable.",
       "html": "<span class=\"ds-started\">17:45</span>",
       "css": ".ds-started{display:inline-flex;align-items:center;height:32px;color:var(--muted-foreground);font:400 15px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums;text-decoration:line-through;text-decoration-thickness:1px}"
     },
@@ -266,17 +260,17 @@
       "name": "V.O. Tag",
       "kind": "chip",
       "refersTo": "tag-vo",
-      "description": "Original-version marker beside a film title.",
+      "description": "Original-version marker beside a film title: Wash fill, Ink text.",
       "html": "<span class=\"ds-vo\">V.O.</span>",
-      "css": ".ds-vo{display:inline-flex;align-items:center;padding:0 6px;border-radius:5px;background:var(--secondary);color:var(--muted-foreground);font:600 12px/20px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif}"
+      "css": ".ds-vo{display:inline-flex;align-items:center;padding:0 6px;border-radius:5px;background:var(--secondary);color:var(--foreground);font:600 12px/20px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif}"
     },
     {
       "name": "Grouped Film Row",
       "kind": "card",
       "refersTo": "grouped-card",
-      "description": "Inset card with poster rows; hairline divider starts at the text column, none on the first row.",
-      "html": "<div class=\"ds-group\"><div class=\"ds-row\"><div class=\"ds-poster\"></div><div class=\"ds-body\"><div class=\"ds-title\">Anatomia di una caduta <span class=\"ds-vo\">V.O.</span></div><div class=\"ds-times\"><span class=\"ds-next-pill\">20:30</span><span class=\"ds-next-min\">tra 25 min</span><span class=\"ds-later\">22:15</span></div></div></div><div class=\"ds-row\"><div class=\"ds-poster ds-dim\"></div><div class=\"ds-body ds-line\"><div class=\"ds-title ds-muted\">Perfect Days</div><div class=\"ds-times\"><span class=\"ds-started\">17:45</span></div></div></div></div>",
-      "css": ".ds-group{background:var(--card);color:var(--foreground);border-radius:16px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif}.ds-row{display:flex;gap:14px;padding-left:16px}.ds-poster{flex:none;width:64px;height:96px;margin:12px 0;border-radius:10px;background:var(--secondary);outline:1px solid rgba(0,0,0,.05);outline-offset:-1px}.ds-dim{opacity:.5}.ds-body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:12px 16px 12px 0}.ds-line{border-top:1px solid var(--border)}.ds-title{display:flex;align-items:baseline;gap:8px;font-size:17px;line-height:22px;font-weight:600}.ds-muted{color:var(--muted-foreground)}.ds-times{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:8px}.ds-vo{padding:0 6px;border-radius:5px;background:var(--secondary);color:var(--muted-foreground);font-size:12px;line-height:20px;font-weight:600}.ds-next-pill{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:9999px;background:var(--primary);color:var(--primary-foreground);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}.ds-next-min{color:var(--primary-ink);font-size:13px;font-weight:600;margin-left:-10px}.ds-later{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}.ds-started{font-size:15px;color:var(--muted-foreground);text-decoration:line-through;font-variant-numeric:tabular-nums}"
+      "description": "Settimana card: per film a 32×48 poster avatar and title, then one line per cinema with time pills.",
+      "html": "<div class=\"ds-group\"><div class=\"ds-row\"><div class=\"ds-poster\"></div><div class=\"ds-body\"><div class=\"ds-title\">Anatomia di una caduta <span class=\"ds-vo\">V.O.</span></div><div class=\"ds-times\"><button class=\"ds-pill\">20:30</button><button class=\"ds-pill\">22:15</button></div></div></div><div class=\"ds-row\"><div class=\"ds-poster ds-dim\"></div><div class=\"ds-body ds-line\"><div class=\"ds-title ds-muted\">Perfect Days</div><div class=\"ds-times\"><span class=\"ds-started\">17:45</span></div></div></div></div>",
+      "css": ".ds-group{background:var(--card);color:var(--foreground);border-radius:16px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif}.ds-row{display:flex;gap:14px;padding-left:16px}.ds-poster{flex:none;width:64px;height:96px;margin:12px 0;border-radius:10px;background:var(--secondary);outline:1px solid rgba(0,0,0,.05);outline-offset:-1px}.ds-dim{opacity:.5}.ds-body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:12px 16px 12px 0}.ds-line{border-top:1px solid var(--border)}.ds-title{display:flex;align-items:baseline;gap:8px;font-size:17px;line-height:22px;font-weight:600}.ds-muted{color:var(--muted-foreground)}.ds-times{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:8px}.ds-vo{padding:0 6px;border-radius:5px;background:var(--secondary);color:var(--foreground);font-size:12px;line-height:20px;font-weight:600}.ds-started{font-size:15px;color:var(--muted-foreground);text-decoration:line-through;font-variant-numeric:tabular-nums}.ds-pill{display:inline-flex;align-items:center;height:32px;padding:6px 11px;border-radius:9999px;background:var(--secondary);color:var(--foreground);font:600 15px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums;border:0}.ds-pill[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}"
     },
     {
       "name": "Cinema Section Header",
@@ -287,11 +281,25 @@
       "css": ".ds-sec{margin:0;padding:0 4px;background:var(--background);font:700 22px/28px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;letter-spacing:-.025em}.ds-sec a{display:inline-flex;align-items:center;gap:4px;min-height:44px;border-radius:6px;color:var(--foreground);text-decoration:none;transition:color .15s}.ds-sec svg{color:var(--muted-foreground);transition:color .15s}.ds-sec a:hover,.ds-sec a:hover svg{color:var(--primary-ink)}.ds-sec a:focus-visible{outline:2px solid var(--ring);outline-offset:2px}"
     },
     {
-      "name": "Selected Time",
-      "kind": "chip",
-      "description": "A future showtime pill after the visitor taps it: Ink fill, white text; wins over the orange next-show fill while selected and summons the calendar button.",
-      "html": "<button class=\"ds-time-selected\" aria-pressed=\"true\">21:30</button>",
-      "css": ".ds-time-selected { appearance: none; border: 0; border-radius: 9999px; background: #111114; color: #ffffff; padding: 6px 11px; font: 600 15px/20px -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Segoe UI\", Roboto, sans-serif; font-variant-numeric: tabular-nums; transition: background 150ms ease-out, color 150ms ease-out; } .ds-time-selected:focus-visible { outline: 2px solid #111114; outline-offset: 2px; }"
+      "name": "Poster Tile",
+      "kind": "card",
+      "description": "Oggi tile: 2:3 poster (10px radius), 15px/600 title, 13px Quiet Gray meta line.",
+      "html": "<div class=\"ds-tile\"><div class=\"ds-tposter\"></div><div class=\"ds-ttitle\">Perfect Days</div><div class=\"ds-tmeta\">19:25 · Eliseo +3</div></div>",
+      "css": ".ds-tile{width:160px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif}.ds-tposter{aspect-ratio:2/3;border-radius:10px;background:var(--secondary);outline:1px solid rgba(0,0,0,.05);outline-offset:-1px}.ds-ttitle{margin-top:8px;font-size:15px;font-weight:600;line-height:20px}.ds-tmeta{color:var(--muted-foreground);font-size:13px;line-height:18px;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Bottom Bar",
+      "kind": "custom",
+      "description": "Floating glass bar: Cinema pill, Settimana · Oggi switch (active segment orange, Oggi right), round search button.",
+      "html": "<div class=\"ds-bar\"><a class=\"ds-bar-btn\" href=\"#x\">Cinema</a><nav class=\"ds-seg\"><a>Settimana</a><a aria-current=\"page\">Oggi</a></nav></div>",
+      "css": ".ds-bar{display:flex;align-items:center;gap:8px;padding:8px;border-radius:9999px;background:rgba(255,255,255,.72);backdrop-filter:blur(24px) saturate(1.8);box-shadow:0 8px 24px rgba(0,0,0,.12)}.ds-bar-btn{display:inline-flex;align-items:center;height:48px;padding:0 16px;border-radius:9999px;background:var(--card);color:var(--foreground);font:600 15px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif}.ds-seg{display:flex;font:500 15px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif}.ds-seg a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:9999px}.ds-seg a[aria-current]{background:var(--primary);color:var(--primary-foreground)}"
+    },
+    {
+      "name": "Info Popover",
+      "kind": "custom",
+      "description": "Small white 16px-radius popover with an arrow to the muted (i) button; opens on first visit.",
+      "html": "<div class=\"ds-pop\">Pubblicato fino al 2 novembre</div>",
+      "css": ".ds-pop{display:inline-block;padding:12px 16px;border-radius:16px;background:var(--card);color:var(--foreground);font:400 15px/22px -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif}"
     },
     {
       "name": "Interaction Hint",
@@ -310,18 +318,18 @@
   ],
   "narrative": {
     "northStar": "The Departure Board in Your Pocket",
-    "overview": "The build is a native-feeling grouped list: a pale grouped background, one white (or near-black) inset card per cinema, rows of small rounded posters with film titles and showtimes. It reads like Apple's Weather or TV app with Citymapper's sense of \"what leaves next\". The metaphor is a departure board for films: every cinema is a platform, the times are departures, and exactly one departure per platform is lit in tram orange. Everything else stays quiet so that one lit time is found at a glance.\n\nThe system is deliberately category-standard. Type is the platform's own UI font, geometry is rounded and soft, depth is tonal, and the page follows the phone's light or dark setting rather than choosing a mood. Craft shows in measured contrast, 44px tap targets, tabular numerals, and the discipline of a single accent.",
+    "overview": "The build is a native-feeling poster gallery and grouped list: a pale grouped background, a grid of posters on Oggi, one white inset card per day on Settimana, rows of small rounded posters with film titles and showtimes. It reads like Apple's Weather or TV app with Citymapper's sense of \"what leaves when\". Times are departures, cinemas are platforms, and tram orange marks only what you have picked and the one thing to do next. Everything else stays quiet.\n\nThe system is deliberately category-standard. Type is the platform's own UI font, geometry is rounded and soft, depth is tonal, and the page follows the phone's light or dark setting rather than choosing a mood. Craft shows in measured contrast, 44px tap targets, tabular numerals, and the discipline of a single accent.",
     "keyCharacteristics": [
-      "Inset grouped lists on a grouped background; cinema-first sections.",
+      "A poster gallery (Oggi) and inset grouped lists on a grouped background (Settimana, drawers, Esplora cinema).",
       "System UI font stack only; hierarchy by size and weight, never by a second family.",
-      "One accent (Arancio tram orange), restricted to the next show per cinema and its countdown.",
-      "Flat: tonal layering, no shadows, no card borders.",
+      "One accent (Arancio tram orange), restricted to a selection and the one primary action.",
+      "Flat: tonal layering, no shadows, no card borders. The glass bottom bar and drawers are the only floating surfaces.",
       "Light by default, dark when the device is (`prefers-color-scheme`), with `theme-color` matched to the background."
     ],
     "rules": [
       {
-        "name": "The One Lit Departure Rule",
-        "body": "Per cinema, one show is orange: the soonest not-yet-started time (pill), plus its \"tra N min\" countdown when it is within 60 minutes. Only today's page lights a departure; other dates show no orange pill. A second orange fill in the same cinema group is a bug.",
+        "name": "Orange Means Selection",
+        "body": "Orange fills three things: a selected time pill, the active segment of the `Settimana · Oggi` switch, and the one primary action of a screen, the bottom-bar \"Aggiungi al calendario\" button. No time is highlighted as \"next\" and there is no countdown. Today's day label is Ink. A second primary action on a screen is a bug; \"Biglietti\" is white and secondary.",
         "section": "colors"
       },
       {
@@ -331,12 +339,27 @@
       },
       {
         "name": "The Tabular Time Rule",
-        "body": "Every clock value (showtimes, live clock, update stamp, chip counts) is `tabular-nums` so columns of times align and the live clock does not jitter.",
+        "body": "Every clock value (showtimes, the time in the state line, update stamp, poster meta) is `tabular-nums` so columns of times align and the live clock does not jitter.",
         "section": "typography"
       },
       {
         "name": "The Display–Interaction Split",
-        "body": "On a phone, every top-level screen has two zones, after One UI. The top ~38% is display (320px on an 844px screen): the large title and one line of state (the date, how far the programme reaches), centred in the zone. Its only controls are back (top left) and close (top right), after One UI; they never go in the bottom bar. The remaining ~62% is interaction: the list and the floating bottom bar, within thumb reach. Scrolling the list past half the display's height expands it to full height and collapses the display into a compact title bar; scrolling back to the top restores the split. The move uses the house ease-out curve (`cubic-bezier(0.22, 1, 0.36, 1)`, 350ms) and is instant under reduced motion. Drawers follow the same rule: their header (poster or avatar, title, state line, close) is display, so a drawer opens with its list starting on the 38% line and grows to full height once its content scrolls, falling back when the content returns to the top. Never stack a drawer on a drawer; a short choice made from inside one is a centred dialog. From 640px up the split does not apply.",
+        "body": "On a phone, every top-level screen has two zones, after One UI. The top is display: the large title and one line of state (the date and time on Oggi, how far the programme reaches on Settimana), centred in the zone. Oggi and Settimana use a compact 200px display on an 844px screen; Esplora cinema and the drawers use ~38% (320px, a drawer's header included). Its only controls are back (top left) and close (top right), after One UI; they never go in the bottom bar. The rest is interaction: the list and the floating bottom bar, within thumb reach. Scrolling the list past half the display's height expands it to full height under a compact title bar; scrolling back to the top restores the split. The move uses the house ease-out curve (`cubic-bezier(0.22, 1, 0.36, 1)`, 350ms) and is instant under reduced motion. The collapsed display fades out but stays in the accessibility tree.",
+        "section": "layout"
+      },
+      {
+        "name": "Right-Hand Bias",
+        "body": "Every button group is aligned right and its primary action is rightmost (\"Non ora\" · \"Installa\"); a lone action sits right (\"Mi interessa\", \"Scrivici\"). Full-width buttons (calendar, \"Invia\") are exempt. The `Settimana · Oggi` switch puts Oggi, the default, on the right.",
+        "section": "layout"
+      },
+      {
+        "name": "Drawers Cover the Bar",
+        "body": "A film, cinema or Scrivici drawer opens over the bottom bar: the navigation sits under the drawer and its dim, and returns on close. The drawer's own bottom button takes the bar's place. Never stack a drawer on a drawer; a short choice made inside one is a centred dialog.",
+        "section": "layout"
+      },
+      {
+        "name": "One Empty-State Pattern",
+        "body": "No card and no bold title: one centred 15px `muted-foreground` sentence 40px below the display, then at most one tertiary `primary-ink` link (15px/600, 44px tall). \"Riprova\", \"Apri Settimana\" and \"Nessun film trovato\" all follow it. A notice about one cinema inside a list (not answering, publishes only today) is not an empty state and keeps its own row.",
         "section": "layout"
       },
       {
@@ -356,19 +379,21 @@
       }
     ],
     "dos": [
-      "**Do** keep one orange fill per cinema group: the soonest unstarted show.",
-      "**Do** use `primary-ink` for any orange text under 24px and `primary-display` only for the large title accent.",
+      "**Do** spend orange only on a selected time, the active switch segment and the screen's one primary action.",
+      "**Do** use `primary-ink` for any orange text under 24px.",
       "**Do** rely on tokens through the Tailwind theme names (`bg-card`, `text-muted-foreground`, `text-primary-ink`) so dark mode follows automatically.",
-      "**Do** keep controls at least 44px tall and sticky offsets in sync (header top 60px = chip bar height).",
+      "**Do** keep controls at least 44px tall and right-align button groups with the primary rightmost.",
       "**Do** use tabular numerals for every time.",
       "**Do** keep the page in the system font and let weight carry hierarchy."
     ],
     "donts": [
-      "**Don't** put the `primary` fill on text, borders or icons, and don't spend orange on decoration, tags or counts; its only roles are the next-show pill, Tram Ink for the countdown and links, and the title's \"oggi\".",
+      "**Don't** put the `primary` fill on text, borders or icons, and don't spend orange on decoration, tags, counts or a \"next show\" highlight.",
       "**Don't** add borders or shadows to grouped cards; override the Card primitive's defaults every time it is used.",
+      "**Don't** give time pills depth (shadow, border, gradient); it was tried and rejected.",
+      "**Don't** put an icon in a time pill, or an icon alone on a bar control that names a destination (\"Cinema\" is a word).",
       "**Don't** dim anything except posters and titles of fully started films, and don't hide started times (they are struck through, not removed).",
       "**Don't** introduce a second typeface or a gold-on-black cinema theme; dark mode is the system's, not a mood.",
-      "**Don't** fake depth with blur outside the mobile sticky chip bar."
+      "**Don't** use blur outside the glass bottom bar and drawers."
     ]
   }
 }
