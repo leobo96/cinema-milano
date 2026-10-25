@@ -106,7 +106,7 @@ export function CinemaDetail({
 								<DaySection date={day.date} today={today}>
 									{day.films.length === 0 ? (
 										<li>
-											<CinemaNotice cinema={shown} isToday />
+											<CinemaNotice cinema={shown} />
 										</li>
 									) : (
 										day.films.map((film) => (

@@ -20,7 +20,7 @@ All end with a showtime and, where the cinema sells online, a booking link.
 
 "Cinema Milano oggi" gathers the programme of a hand-picked list of Milan cinemas onto one page. Oggi shows today's films as a poster gallery; Settimana shows the coming days, day by day. Each film shows only its title, poster and showtimes. Success means a visitor can answer "where and when do I go?" in under a minute, and can put a showtime in their calendar in two taps.
 
-**Bet: planning first, buying second** (owner, 2026-10-25). People mostly use the app to plan: adding a show to the calendar is the first action, buying a ticket on the cinema's site comes after it. We are wrong if `ticket_link_opened` clearly outnumbers `calendar_added`.
+**Bet: planning first, buying second** (owner, 2026-10-25). People mostly use the app to plan: adding a show to the calendar is the first action, buying a ticket on the cinema's site comes after it. We are wrong if `booking_link_opened` clearly outnumbers `calendar_added`.
 
 ## Positioning
 

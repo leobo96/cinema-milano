@@ -50,6 +50,19 @@ export function shortWeekdayAndDay(iso: string): string {
 	}).format(new Date(`${iso}T00:00:00Z`));
 }
 
+/** "lun" for a YYYY-MM-DD date. */
+export function weekdayShort(iso: string): string {
+	return new Intl.DateTimeFormat("it-IT", {
+		weekday: "short",
+		timeZone: "UTC",
+	}).format(new Date(`${iso}T00:00:00Z`));
+}
+
+/** The day of the month of a YYYY-MM-DD date. */
+export function dayOfMonth(iso: string): number {
+	return Number(iso.slice(8, 10));
+}
+
 /** True for a real calendar day written as YYYY-MM-DD. */
 export function isIsoDate(value: string): boolean {
 	if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;

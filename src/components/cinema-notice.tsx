@@ -5,13 +5,7 @@ import type { ListingSnapshot } from "#/lib/cinemas";
 import { m } from "#/paraglide/messages";
 
 /** Why a cinema has no films to list: it failed, it has a source limit, or it shows nothing. Null when it has films. */
-export function CinemaNotice({
-	cinema,
-	isToday,
-}: {
-	cinema: ListingSnapshot;
-	isToday: boolean;
-}) {
+export function CinemaNotice({ cinema }: { cinema: ListingSnapshot }) {
 	const captureCinemaWebsiteOpen = (
 		entryPoint: AnalyticsEvents["cinema_website_opened"]["entry_point"],
 	) => {
@@ -62,7 +56,7 @@ export function CinemaNotice({
 	if (cinema.films.length === 0) {
 		return (
 			<p className="text-muted-foreground px-4 py-3.5 text-[15px]">
-				{isToday ? m.cinema_no_shows_today() : m.cinema_no_shows_on_date()}
+				{m.cinema_no_shows_today()}
 			</p>
 		);
 	}

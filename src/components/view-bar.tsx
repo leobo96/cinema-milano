@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { cn } from "cn";
 import { Search, XIcon } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import type { View } from "#/hooks/use-view-preference";
 import { m } from "#/paraglide/messages";
 
@@ -9,8 +9,8 @@ const glass =
 	"border border-white/70 bg-[rgba(255,255,255,0.72)] shadow-[0_8px_24px_rgba(0,0,0,0.12)] backdrop-blur-[20px] backdrop-saturate-[180%] dark:border-white/15 dark:bg-[rgba(28,28,30,0.72)]";
 
 const views = [
-	{ value: "cinema", label: m.view_by_cinema },
-	{ value: "film", label: m.view_by_film },
+	{ value: "settimana", label: m.view_week },
+	{ value: "oggi", label: m.view_today },
 ] satisfies { value: View; label: () => string }[];
 
 export function ViewBar({
@@ -18,13 +18,17 @@ export function ViewBar({
 	onViewChange,
 	query,
 	onQueryChange,
+	searching,
+	onSearchingChange,
 }: {
 	view: View;
 	onViewChange: (view: View) => void;
 	query: string;
 	onQueryChange: (query: string) => void;
+	searching: boolean;
+	onSearchingChange: (searching: boolean) => void;
 }) {
-	const [searching, setSearching] = useState(false);
+	const setSearching = onSearchingChange;
 	const input = useRef<HTMLInputElement>(null);
 	const bar = useRef<HTMLDivElement>(null);
 
@@ -78,7 +82,8 @@ export function ViewBar({
 				>
 					{m.esplora_button()}
 				</Link>
-				<div
+				<nav
+					aria-label={m.view_label()}
 					className={cn(
 						glass,
 						"h-14 flex-1 gap-1 rounded-full p-1 sm:h-13.5 sm:w-[260px] sm:flex-none",
@@ -89,7 +94,7 @@ export function ViewBar({
 						<button
 							key={value}
 							type="button"
-							aria-pressed={view === value}
+							aria-current={view === value ? "page" : undefined}
 							onClick={() => onViewChange(value)}
 							className={cn(
 								"flex-1 rounded-full px-2 text-[15px] font-semibold whitespace-nowrap transition-colors",
@@ -101,7 +106,7 @@ export function ViewBar({
 							{label()}
 						</button>
 					))}
-				</div>
+				</nav>
 				<label
 					className={cn(
 						glass,

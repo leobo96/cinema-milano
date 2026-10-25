@@ -1,4 +1,9 @@
-import { type FilmGroup, type FilmScreening, groupFilms } from "./film-group";
+import {
+	type FilmGroup,
+	type FilmScreening,
+	groupFilms,
+	matchesQuery,
+} from "./film-group";
 import type { ListingSnapshot } from "./programme.model";
 
 export type WeekDay = { date: string; cinemas: ListingSnapshot[] };
@@ -74,6 +79,34 @@ export const cinemaWeek = (cinemaId: string, days: WeekDay[]): CinemaWeek => {
 			null,
 	};
 };
+
+/** The days to show: from the first through the last one that has any film. */
+export const weekDays = (days: WeekDay[]): WeekDay[] => {
+	const last = days.reduce(
+		(acc, day, index) =>
+			day.cinemas.some((cinema) => cinema.films.length > 0) ? index : acc,
+		0,
+	);
+	return days.slice(0, last + 1);
+};
+
+export type WeekFilmsDay = {
+	date: string;
+	partial: boolean;
+	films: FilmGroup[];
+};
+
+/** Each day with its films grouped; a search keeps only matching films and drops days with none. */
+export const weekFilms = (days: WeekDay[], query: string): WeekFilmsDay[] =>
+	days
+		.map((day, index) => ({
+			date: day.date,
+			partial: index > 0 && isPartialDay(day.cinemas),
+			films: groupFilms(day.cinemas).filter((film) =>
+				matchesQuery(film, query),
+			),
+		}))
+		.filter((day) => query === "" || day.films.length > 0);
 
 /** Partial: fewer than half of the cinemas that answered have films that day. */
 export const isPartialDay = (cinemas: ListingSnapshot[]): boolean => {

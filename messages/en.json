@@ -43,31 +43,13 @@
 	"page_heading_oggi": "Today",
 	"page_load_error": "Couldn’t load the programme.",
 	"page_retry": "Try again",
-	"page_nav_label": "Go to cinema",
-	"page_nav_film_count": [
-		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
-			"match": {
-				"countPlural=one": "{count}{#hidden} film{/hidden}",
-				"countPlural=other": "{count}{#hidden} films{/hidden}"
-			}
-		}
-	],
 	"page_footer_source": "Times taken from the cinemas’ websites, updated at {#time}{updatedAt}{/time}.",
 	"page_footer_source_yesterday": "Times taken from the cinemas’ websites, updated yesterday at {#time}{updatedAt}{/time}.",
 	"page_footer_source_on_date": "Times taken from the cinemas’ websites, updated on {date} at {#time}{updatedAt}{/time}.",
-	"page_footer_started": "Crossed-out times have already started.",
 	"cinema_tickets": "Tickets",
 	"cinema_new_tab": "(opens in a new tab)",
 	"cinema_unavailable": "Programme unavailable right now. {#link}Check the cinema’s website{/link}.",
 	"cinema_no_shows_today": "No screenings today.",
-	"cinema_no_shows_on_date": "No screenings on this date.",
 	"film_original_version": "Original version",
 	"film_original_version_hint": "(original version)",
 	"film_times_label": "Times for {title}",
@@ -89,10 +71,18 @@
 	"esplora_state": "{count} cinemas, today’s programme",
 	"esplora_back": "Back to Today",
 	"esplora_button": "Cinemas",
-	"view_by_cinema": "By cinema",
-	"view_by_film": "By film",
 	"search_placeholder": "Search a film",
 	"search_close": "Close search",
+	"view_week": "Week",
+	"view_today": "Today",
+	"view_label": "View",
+	"week_title": "Week",
+	"week_partial": "Partial: the cinemas haven’t published the new week yet.",
+	"week_day_empty": "No films published",
+	"week_hint": "Cinemas usually publish the new week on Thursday.",
+	"week_hint_label": "When the new week comes out",
+	"gallery_tomorrow": "Tomorrow, {day}",
+	"gallery_open_week": "Open Week",
 	"gallery_none_found": "No films found",
 	"gallery_over": "Today’s shows are over.",
 	"gallery_unavailable": "No data today from: {names}",

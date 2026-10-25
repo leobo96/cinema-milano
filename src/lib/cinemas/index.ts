@@ -25,7 +25,10 @@ export {
 	filmDays,
 	filmFromDays,
 	filmSections,
+	isPartialDay,
 	publishedUntil,
+	weekDays,
+	weekFilms,
 } from "./internal/core/domain/film-week";
 export type {
 	ListingSnapshot,

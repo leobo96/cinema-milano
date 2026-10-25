@@ -9,6 +9,8 @@ import {
 	isPartialDay,
 	publishedUntil,
 	type WeekDay,
+	weekDays,
+	weekFilms,
 } from "#/lib/cinemas/internal/core/domain/film-week";
 import type {
 	FilmSnapshot,
@@ -228,5 +230,81 @@ describe("cinemaWeek", () => {
 
 	it("is empty for an unknown cinema", () => {
 		assert.deepEqual(cinemaWeek("zzz", days), { days: [], notice: null });
+	});
+});
+
+describe("weekDays", () => {
+	const withFilms = [listing("a", [film("Heat")])];
+	const empty = [listing("a", [])];
+
+	it("drops trailing days with no film", () => {
+		const days = [
+			day("2026-10-25", withFilms),
+			day("2026-10-26", withFilms),
+			day("2026-10-27", empty),
+			day("2026-10-28", empty),
+		];
+		assert.deepEqual(
+			weekDays(days).map((entry) => entry.date),
+			["2026-10-25", "2026-10-26"],
+		);
+	});
+
+	it("keeps an empty day between two days with films", () => {
+		const days = [
+			day("2026-10-25", withFilms),
+			day("2026-10-26", empty),
+			day("2026-10-27", withFilms),
+		];
+		assert.equal(weekDays(days).length, 3);
+	});
+
+	it("always keeps today", () => {
+		assert.deepEqual(
+			weekDays([day("2026-10-25", empty), day("2026-10-26", empty)]).map(
+				(entry) => entry.date,
+			),
+			["2026-10-25"],
+		);
+	});
+});
+
+describe("weekFilms", () => {
+	const days = [
+		day("2026-10-25", [
+			listing("a", [film("Heat")]),
+			listing("b", [film("Heat")]),
+		]),
+		day("2026-10-26", [
+			listing("a", [film("Ran")]),
+			listing("b", []),
+			listing("c", []),
+		]),
+	];
+
+	it("groups each day's films and marks a thin day as partial, never today", () => {
+		const week = weekFilms(days, "");
+		assert.deepEqual(
+			week.map((entry) => [entry.date, entry.partial, entry.films.length]),
+			[
+				["2026-10-25", false, 1],
+				["2026-10-26", true, 1],
+			],
+		);
+	});
+
+	it("keeps an empty day when not searching", () => {
+		const week = weekFilms([day("2026-10-25", [listing("a", [])])], "");
+		assert.equal(week.length, 1);
+		assert.equal(week[0]?.films.length, 0);
+	});
+
+	it("keeps only matching films and drops days without one when searching", () => {
+		const week = weekFilms(days, "ran");
+		assert.deepEqual(
+			week.map((entry) => entry.date),
+			["2026-10-26"],
+		);
+		assert.equal(week[0]?.films[0]?.title, "Ran");
 	});
 });

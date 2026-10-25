@@ -2,9 +2,11 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
 	dateInRome,
+	dayOfMonth,
 	daysBetween,
 	shortWeekdayAndDay,
 	weekdayAndDay,
+	weekdayShort,
 } from "#/lib/time";
 
 describe("dateInRome", () => {
@@ -41,5 +43,13 @@ describe("weekdayAndDay", () => {
 describe("shortWeekdayAndDay", () => {
 	it("abbreviates the weekday", () => {
 		assert.equal(shortWeekdayAndDay("2026-10-26"), "lun 26");
+	});
+});
+
+describe("weekdayShort and dayOfMonth", () => {
+	it("split a date for the day label", () => {
+		assert.equal(weekdayShort("2026-10-26"), "lun");
+		assert.equal(dayOfMonth("2026-10-26"), 26);
+		assert.equal(dayOfMonth("2026-11-02"), 2);
 	});
 });

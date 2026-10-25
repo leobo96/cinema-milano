@@ -8,9 +8,8 @@ type NoProperties = Record<string, never>;
 export type AnalyticsEvents = {
 	cinema_website_opened: {
 		cinema_id: string;
-		entry_point: "cinema_heading" | "unavailable_programme";
+		entry_point: "unavailable_programme";
 	};
-	ticket_link_opened: { cinema_id: string };
 	film_opened: { film_key: string; cinema_count: number };
 	booking_link_opened: {
 		cinema_id: string;
