@@ -3,6 +3,7 @@ import { REFRESH_DAYS_AHEAD } from "#/lib/cinemas/internal/core/constants/progra
 import { ProgrammeLoader } from "#/lib/cinemas/internal/core/loaders/programme.loader";
 import { GetProgrammeQueryHandler } from "#/lib/cinemas/internal/core/queries/get-programme/get-programme.qh";
 import { ProgrammeRedisRepo } from "#/lib/cinemas/internal/implementations/programme.redisRepo";
+import { ProgrammeArchiveRedisRepo } from "#/lib/cinemas/internal/implementations/programme-archive.redisRepo";
 import { cinemaSources } from "#/lib/cinemas/internal/implementations/sources/cinema-sources";
 import { addDays, todayInRome } from "#/lib/time";
 import type { CinemasModule } from "./cinemas.module";
@@ -12,6 +13,7 @@ export function createCinemasModule(): CinemasModule {
 	const loader = new ProgrammeLoader({
 		sources: cinemaSources,
 		clock: Date.now,
+		archive: new ProgrammeArchiveRedisRepo(),
 	});
 	const getProgramme = new GetProgrammeQueryHandler({
 		repo,
