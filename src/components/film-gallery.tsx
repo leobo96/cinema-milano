@@ -28,6 +28,7 @@ export function FilmGallery({
 	onOpen,
 	unavailable,
 	now,
+	today,
 	onClose,
 	install,
 	feature,
@@ -41,6 +42,7 @@ export function FilmGallery({
 	onOpen: (key: string) => void;
 	unavailable: string[];
 	now: string | null;
+	today: string;
 	onClose: () => void;
 	install: ReactNode;
 	feature: ReactNode;
@@ -132,6 +134,7 @@ export function FilmGallery({
 			<FilmDetail
 				film={open}
 				now={now}
+				today={today}
 				horizon={horizon}
 				coming={coming}
 				weekStatus={weekStatus}

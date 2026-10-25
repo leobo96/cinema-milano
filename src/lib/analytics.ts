@@ -1,4 +1,5 @@
 import posthog from "posthog-js";
+import type { CalendarMethod } from "#/lib/calendar";
 import type { SupportTicketFailure } from "#/lib/support";
 
 type HomeScreenMethod = "prompt" | "ios";
@@ -15,6 +16,11 @@ export type AnalyticsEvents = {
 		cinema_id: string;
 		film_key: string;
 		scope: "film" | "cinema";
+	};
+	calendar_added: {
+		cinema_id: string;
+		film_key: string;
+		method: CalendarMethod;
 	};
 	home_screen_prompt_viewed: { method: HomeScreenMethod };
 	home_screen_prompt_dismissed: { method: HomeScreenMethod };
