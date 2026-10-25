@@ -53,6 +53,28 @@ export const filmSections = (
 		}));
 };
 
+type CinemaFilm = ListingSnapshot["films"][number];
+
+export type CinemaDay = { date: string; films: CinemaFilm[] };
+
+/** A cinema's coming days; `notice` is a source limit (it publishes only today) that stands in for them. */
+export type CinemaWeek = { days: CinemaDay[]; notice: string | null };
+
+export const cinemaWeek = (cinemaId: string, days: WeekDay[]): CinemaWeek => {
+	const listings = days.flatMap((day) => {
+		const listing = day.cinemas.find((cinema) => cinema.id === cinemaId);
+		return listing == null ? [] : [{ date: day.date, listing }];
+	});
+	return {
+		days: listings
+			.filter(({ listing }) => listing.films.length > 0)
+			.map(({ date, listing }) => ({ date, films: listing.films })),
+		notice:
+			listings.find(({ listing }) => listing.notice != null)?.listing.notice ??
+			null,
+	};
+};
+
 /** Partial: fewer than half of the cinemas that answered have films that day. */
 export const isPartialDay = (cinemas: ListingSnapshot[]): boolean => {
 	const answered = cinemas.filter(

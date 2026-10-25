@@ -1,21 +1,14 @@
 import { CalendarPlus, Check, ChevronRight } from "lucide-react";
-import type { PickedShow } from "#/hooks/use-calendar-pick";
+import type { CalendarPicker } from "#/hooks/use-calendar-pick";
 import { capture } from "#/lib/analytics";
 import { m } from "#/paraglide/messages";
 
 /** The primary action once a time is picked: calendar first, booking beside it when the cinema sells online. */
-export function CalendarBar({
-	pick,
-	when,
-	opened,
-	onOpen,
-}: {
-	pick: PickedShow;
-	/** "oggi, 21:30" or "lun 26, 21:30". */
-	when: string;
-	opened: boolean;
-	onOpen: () => void;
-}) {
+export function CalendarBar({ picker }: { picker: CalendarPicker }) {
+	const { pick } = picker;
+	if (pick == null) return null;
+	const when = picker.when(pick);
+	const opened = picker.isOpened(pick);
 	const withTickets = pick.ticketUrl != null;
 
 	return (
@@ -46,7 +39,7 @@ export function CalendarBar({
 			)}
 			<button
 				type="button"
-				onClick={onOpen}
+				onClick={picker.openPicked}
 				className="bg-primary text-primary-foreground flex min-h-14 min-w-0 flex-1 items-center justify-center gap-2 rounded-full px-3 text-[17px] font-semibold shadow-[0_8px_24px_rgba(0,0,0,0.16)]"
 			>
 				{opened ? (

@@ -1,6 +1,6 @@
-import { ParaglideMessage } from "@inlang/paraglide-js-react";
 import { cn } from "cn";
-import { AlertCircle, ArrowUpRight, Info } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { CinemaNotice } from "#/components/cinema-notice";
 import { Poster } from "#/components/poster";
 import { ShowTime } from "#/components/show-time";
 import { Card } from "#/components/ui/card";
@@ -21,6 +21,7 @@ export function CinemaSection({
 	isToday: boolean;
 }) {
 	const headingId = `${cinema.id}-title`;
+	const hasFilms = !cinema.error && !cinema.notice && cinema.films.length > 0;
 	const captureCinemaWebsiteOpen = (
 		entryPoint: AnalyticsEvents["cinema_website_opened"]["entry_point"],
 	) => {
@@ -80,43 +81,7 @@ export function CinemaSection({
 				)}
 			</div>
 			<Card className="gap-0 overflow-hidden rounded-2xl border-0 py-0 shadow-none">
-				{cinema.error ? (
-					<p className="flex items-start gap-3 px-4 py-3.5 text-[15px]">
-						<AlertCircle
-							aria-hidden
-							className="text-destructive mt-0.5 size-5 flex-none"
-						/>
-						<span>
-							<ParaglideMessage
-								message={m.cinema_unavailable}
-								markup={{
-									link: ({ children }) => (
-										<a
-											href={cinema.url}
-											onClick={() =>
-												captureCinemaWebsiteOpen("unavailable_programme")
-											}
-											target="_blank"
-											rel="noreferrer"
-											className="text-primary-ink font-medium underline underline-offset-4"
-										>
-											{children}
-										</a>
-									),
-								}}
-							/>
-						</span>
-					</p>
-				) : cinema.notice ? (
-					<p className="text-muted-foreground flex items-start gap-3 px-4 py-3.5 text-[15px]">
-						<Info aria-hidden className="mt-0.5 size-5 flex-none" />
-						<span className="min-w-0 break-words">{cinema.notice}</span>
-					</p>
-				) : cinema.films.length === 0 ? (
-					<p className="text-muted-foreground px-4 py-3.5 text-[15px]">
-						{isToday ? m.cinema_no_shows_today() : m.cinema_no_shows_on_date()}
-					</p>
-				) : (
+				{hasFilms ? (
 					<ul>
 						{upcomingFirst(cinema.films, now).map((film) => (
 							<FilmItem
@@ -126,6 +91,8 @@ export function CinemaSection({
 							/>
 						))}
 					</ul>
+				) : (
+					<CinemaNotice cinema={cinema} isToday={isToday} />
 				)}
 			</Card>
 		</section>
