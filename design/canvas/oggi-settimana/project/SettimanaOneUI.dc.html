@@ -16,11 +16,11 @@ a{color:#a65300}a:hover{color:#7a3d00}
 </style>
 </helmet>
 <div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #f2f2f7; color: #111114; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
-<header style="position: absolute; left: 0; right: 0; top: 0; height: {{displayHeight}}; box-sizing: border-box; padding: 40px 24px 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 8px; opacity: {{displayOpacity}}; visibility: {{displayVisibility}}; transition: opacity 200ms ease-out, visibility 200ms">
+<header style="position: absolute; left: 0; right: 0; top: 0; height: {{displayHeight}}; box-sizing: border-box; padding: 40px 24px 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 8px; opacity: {{displayOpacity}}; transition: opacity 200ms ease-out">
 <h1 style="margin: 0; font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.025em">Settimana</h1>
 <div style="position: relative; display: flex; align-items: center; gap: 2px">
 <p style="margin: 0; font-size: 17px; line-height: 22px; color: #6e6e73">Pubblicato fino a {{horizon}}</p>
-<button type="button" onClick="{{onInfo}}" aria-expanded="{{infoExpanded}}" aria-label="Quando esce la nuova settimana" style="appearance: none; border: 0; cursor: pointer; background: transparent; width: 44px; height: 44px; margin: -11px -11px -11px 0; padding: 0; display: flex; align-items: center; justify-content: center; color: #6e6e73"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></svg></button>
+<button type="button" onClick="{{onInfo}}" aria-expanded="{{infoExpanded}}" tabindex="{{infoTab}}" aria-hidden="{{infoHidden}}" aria-label="Quando esce la nuova settimana" style="appearance: none; border: 0; cursor: pointer; background: transparent; width: 44px; height: 44px; margin: -11px -11px -11px 0; padding: 0; display: flex; align-items: center; justify-content: center; color: #6e6e73"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></svg></button>
 <sc-if value="{{info}}" hint-placeholder-val="{{false}}">
 <div role="status" style="position: absolute; top: calc(100% + 12px); right: -24px; width: 240px; box-sizing: border-box; padding: 10px 14px; border-radius: 16px; background: #ffffff; box-shadow: 0 0 0 1px #e3e3e8, 0 8px 24px rgba(0, 0, 0, 0.12); font-size: 15px; line-height: 20px; color: #111114; text-align: left; z-index: 4">
 <span aria-hidden="true" style="position: absolute; top: -6px; right: 31px; width: 12px; height: 12px; background: #ffffff; transform: rotate(45deg); box-shadow: -1px -1px 0 #e3e3e8"></span>
@@ -37,7 +37,7 @@ I cinema pubblicano la nuova settimana di solito il giovedì.
 <div onScroll="{{onScroll}}" style="position: absolute; left: 0; right: 0; bottom: 0; top: {{panelTop}}; overflow-y: auto; transition: top 350ms cubic-bezier(0.22, 1, 0.36, 1); padding: 4px 16px {{listPad}}; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
 <sc-for list="{{days}}" as="day" hint-placeholder-count="3">
 <section aria-label="{{day.label}}" style="display: flex; gap: 12px; align-items: flex-start; flex-shrink: 0">
-<div style="width: 44px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding-top: 10px">
+<div style="position: sticky; top: 0; width: 44px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding-top: 10px">
 <span style="font-size: 12px; line-height: 14px; font-weight: 600; letter-spacing: 0.04em; color: {{day.wdColor}}">{{day.wd}}</span>
 <span style="font-size: 22px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums">{{day.n}}</span>
 </div>
@@ -90,8 +90,8 @@ I cinema pubblicano la nuova settimana di solito il giovedì.
 <div style="position: absolute; left: 16px; right: 16px; bottom: 28px; display: flex; gap: 10px; align-items: center; z-index: 3">
 <sc-if value="{{browsing}}" hint-placeholder-val="{{true}}">
 <div style="display: contents">
-<a href="EsploraCinema.dc.html" aria-label="Esplora cinema" style="width: 48px; height: 48px; flex-shrink: 0; box-sizing: border-box; border-radius: 9999px; background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(255, 255, 255, 0.7); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); color: #111114; display: flex; align-items: center; justify-content: center">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/><path d="M3 21h18"/></svg>
+<a href="EsploraCinema.dc.html" aria-label="Esplora cinema" style="height: 48px; padding: 0 16px; flex-shrink: 0; font-size: 15px; font-weight: 600; text-decoration: none; box-sizing: border-box; border-radius: 9999px; background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(255, 255, 255, 0.7); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); color: #111114; display: flex; align-items: center; justify-content: center">
+Cinema
 </a>
 <nav aria-label="Vista" style="flex-grow: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; border-radius: 9999px; background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(255, 255, 255, 0.7); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%)">
 <a href="SettimanaOneUI.dc.html" aria-current="page" style="min-height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 9999px; background: #f28b00; color: #1f1300; font-size: 15px; font-weight: 600; text-decoration: none">Settimana</a>
@@ -170,7 +170,8 @@ expanded,
 displayHeight: DISPLAY_HEIGHT + "px",
 panelTop: (expanded ? COMPACT_HEIGHT : DISPLAY_HEIGHT) + "px",
 displayOpacity: expanded ? 0 : 1,
-displayVisibility: expanded ? "hidden" : "visible",
+infoTab: expanded ? "-1" : "0",
+infoHidden: expanded ? "true" : "false",
 onScroll: (event) => {
 const y = event.currentTarget.scrollTop;
 if (!scrolledPast && y > DISPLAY_HEIGHT * 0.5) this.setState({ expanded: true });
