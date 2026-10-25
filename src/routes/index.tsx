@@ -3,34 +3,37 @@ import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { cn } from "cn";
 import { ChevronRight } from "lucide-react";
-import { Fragment, useEffect, useRef, useState } from "react";
-import { CinemaSection } from "#/components/cinema-section";
+import { useEffect, useRef, useState } from "react";
+import { CalendarBar } from "#/components/calendar-bar";
 import { CompactTitleBar } from "#/components/compact-title-bar";
 import { FeedbackPrompt } from "#/components/feedback/feedback-prompt";
+import { FilmDetail } from "#/components/film-detail";
 import { FilmGallery } from "#/components/film-gallery";
+import { InfoPopover } from "#/components/info-popover";
 import { InstallPrompt } from "#/components/install-prompt";
 import { LoadError } from "#/components/load-error";
 import { NewsletterInterest } from "#/components/newsletter-interest";
 import { ViewBar } from "#/components/view-bar";
+import { WeekView } from "#/components/week-view";
+import { useCalendarPick } from "#/hooks/use-calendar-pick";
 import { useNow } from "#/hooks/use-now";
 import { useScrolledPast } from "#/hooks/use-scrolled-past";
-import { useViewPreference, type View } from "#/hooks/use-view-preference";
+import { useViewPreference } from "#/hooks/use-view-preference";
 import {
-	bySoonestShow,
 	filmDays,
 	filmFromDays,
 	groupFilms,
 	publishedUntil,
 	unavailableCinemas,
+	weekDays,
 } from "#/lib/cinemas";
 import { showtimesQuery, upcomingQuery } from "#/lib/showtimes-query";
-import { isIsoDate, prettyDate } from "#/lib/time";
+import { isIsoDate, prettyDate, weekdayAndDay } from "#/lib/time";
 import { updatedMessage } from "#/lib/updated-message";
 import { m } from "#/paraglide/messages";
 
 type Search = { date?: string; film?: string };
 
-const INSTALL_PROMPT_AFTER_CINEMAS = 3;
 const withFilm = (previous: Search, key: string | undefined): Search => ({
 	...(previous.date != null && { date: previous.date }),
 	...(key != null && { film: key }),
@@ -67,41 +70,51 @@ export const Route = createFileRoute("/")({
 	errorComponent: LoadError,
 });
 
+const weekHintSeenKey = "week-hint-seen";
+
 function Home() {
 	const { date } = Route.useLoaderDeps();
 	const { data } = useSuspenseQuery(showtimesQuery(date));
 	const clock = useNow(data.now, data.isToday);
 	// Nothing has started yet on a day other than today.
 	const now = data.isToday ? clock : null;
-	// Ordered by the load-time clock so sections don't jump while reading.
-	const cinemas = bySoonestShow(data.cinemas, data.isToday ? data.now : null);
 	const films = groupFilms(data.cinemas);
 	const unavailable = unavailableCinemas(data.cinemas);
 	const { film: filmParam } = Route.useSearch();
 	const navigate = Route.useNavigate();
 	const router = useRouter();
 	const [preferred, setPreferred] = useViewPreference();
-	const [visitView, setVisitView] = useState<View | null>(null);
 	const [query, setQuery] = useState("");
+	const [searching, setSearching] = useState(false);
+	const [infoOpen, setInfoOpen] = useState(false);
 	const displayEnd = useRef<HTMLSpanElement>(null);
 	const pastDisplay = useScrolledPast(displayEnd);
+	const picker = useCalendarPick(data.date);
 	const upcoming = useQuery({ ...upcomingQuery, enabled: data.isToday });
 	const week = upcoming.data ?? null;
+	const view = data.isToday ? preferred : "oggi";
 	const openFilm =
 		!data.isToday || filmParam == null
 			? null
 			: (films.find((film) => film.key === filmParam) ??
 				(week == null ? null : filmFromDays(filmParam, week)));
 	const openKey = openFilm?.key;
-	const horizon =
-		week == null
+	const allDays = [{ date: data.date, cinemas: data.cinemas }, ...(week ?? [])];
+	const horizon = week == null ? null : publishedUntil(allDays);
+	const tomorrow = week?.[0];
+	const tomorrowFilms =
+		tomorrow == null
 			? null
-			: publishedUntil([{ date: data.date, cinemas: data.cinemas }, ...week]);
-	const view = !data.isToday
-		? "cinema"
-		: openKey != null
-			? "film"
-			: (visitView ?? preferred);
+			: { date: tomorrow.date, films: groupFilms(tomorrow.cinemas) };
+
+	useEffect(() => {
+		if (view !== "settimana") return;
+		try {
+			if (localStorage.getItem(weekHintSeenKey) != null) return;
+			localStorage.setItem(weekHintSeenKey, "1");
+			setInfoOpen(true);
+		} catch {}
+	}, [view]);
 
 	const setFilm = (key: string | undefined) =>
 		navigate({
@@ -120,43 +133,60 @@ function Home() {
 	}, [filmParam, openKey, upcoming.isPending, navigate]);
 
 	const closeFilm = () => {
-		setVisitView("film");
 		if (router.history.canGoBack()) router.history.back();
 		else setFilm(undefined);
 	};
 
-	const changeView = (next: View) => {
-		setVisitView(null);
-		setQuery("");
-		setPreferred(next);
-	};
-
-	const changeQuery = (next: string) => {
-		setQuery(next);
-		if (next !== "") setVisitView("film");
-	};
+	const title = !data.isToday
+		? m.page_heading()
+		: view === "settimana"
+			? m.week_title()
+			: m.page_heading_oggi();
+	const collapsed = searching && data.isToday;
 
 	return (
 		<>
-			{data.isToday && view === "film" && (
-				<CompactTitleBar title={m.page_heading_oggi()} visible={pastDisplay} />
+			{data.isToday && (
+				<CompactTitleBar title={title} visible={pastDisplay || collapsed} />
 			)}
-			<header className="relative mx-auto flex min-h-[200px] max-w-5xl flex-col items-center justify-center px-5 pt-[env(safe-area-inset-top)] text-center sm:min-h-0 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-x-6 sm:gap-y-4 sm:pt-[max(env(safe-area-inset-top),2.5rem)] sm:pb-4 sm:text-left">
+			<header
+				className={cn(
+					"relative mx-auto flex min-h-[200px] max-w-5xl flex-col items-center justify-center px-5 pt-[env(safe-area-inset-top)] text-center sm:min-h-0 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-x-6 sm:gap-y-4 sm:pt-[max(env(safe-area-inset-top),2.5rem)] sm:pb-4 sm:text-left",
+					collapsed && "max-sm:min-h-24",
+				)}
+			>
 				<span
 					ref={displayEnd}
 					aria-hidden
 					className="absolute top-[100px] h-px w-px sm:hidden"
 				/>
-				<div>
-					<h1 className={cn(largeTitle, "text-balance")}>
-						{data.isToday ? m.page_heading_oggi() : m.page_heading()}
-					</h1>
+				<div className={cn(collapsed && "max-sm:sr-only")}>
+					<h1 className={cn(largeTitle, "text-balance")}>{title}</h1>
 					<p className="text-muted-foreground mt-1 text-[17px] first-letter:uppercase">
-						<time dateTime={data.date}>{prettyDate(data.date)}</time>
-						{now != null && (
+						{view === "settimana" ? (
+							horizon != null && (
+								<span className="inline-flex items-center gap-0.5">
+									{m.film_detail_published_until({
+										day: weekdayAndDay(horizon),
+									})}
+									<InfoPopover
+										label={m.week_hint_label()}
+										open={infoOpen}
+										onOpenChange={setInfoOpen}
+									>
+										{m.week_hint()}
+									</InfoPopover>
+								</span>
+							)
+						) : (
 							<>
-								{" · "}
-								<time className="tabular-nums">{now}</time>
+								<time dateTime={data.date}>{prettyDate(data.date)}</time>
+								{now != null && (
+									<>
+										{" · "}
+										<time className="tabular-nums">{now}</time>
+									</>
+								)}
 							</>
 						)}
 					</p>
@@ -164,52 +194,30 @@ function Home() {
 				{data.isToday && (
 					<ViewBar
 						view={view}
-						onViewChange={changeView}
+						onViewChange={setPreferred}
 						query={query}
-						onQueryChange={changeQuery}
+						onQueryChange={setQuery}
+						searching={searching}
+						onSearchingChange={setSearching}
 					/>
 				)}
 			</header>
 
-			{view === "cinema" && (
-				<nav
-					aria-label={m.page_nav_label()}
-					className="bg-background/85 sticky top-0 z-10 backdrop-blur-xl backdrop-saturate-150 sm:static sm:bg-transparent sm:backdrop-blur-none"
-				>
-					<ul className="relative mx-auto flex max-w-2xl gap-2 overflow-x-auto px-5 py-2 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible">
-						{cinemas.map((cinema) => (
-							<li key={cinema.id} className="flex-none">
-								<a
-									href={`#${cinema.id}`}
-									className={cn(
-										"bg-card hover:bg-accent inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-[15px] font-medium transition-colors",
-										cinema.films.length === 0 && "text-muted-foreground",
-									)}
-								>
-									{cinema.name}
-									<span className="text-muted-foreground tabular-nums">
-										<ParaglideMessage
-											message={m.page_nav_film_count}
-											inputs={{ count: cinema.films.length }}
-											markup={{
-												hidden: ({ children }) => (
-													<span className="sr-only">{children}</span>
-												),
-											}}
-										/>
-									</span>
-								</a>
-							</li>
-						))}
-					</ul>
-				</nav>
-			)}
-
 			<main className="mx-auto max-w-5xl px-4 pt-4 pb-6">
-				<div
-					className={cn("space-y-7", view === "cinema" && "mx-auto max-w-2xl")}
-				>
-					{view === "film" ? (
+				<div className="space-y-7">
+					{view === "settimana" ? (
+						<div className="mx-auto max-w-2xl">
+							<WeekView
+								days={weekDays(allDays)}
+								today={data.date}
+								now={now}
+								query={query}
+								weekStatus={upcoming.status}
+								onOpenFilm={setFilm}
+								picker={picker}
+							/>
+						</div>
+					) : (
 						<FilmGallery
 							films={films}
 							query={query}
@@ -226,22 +234,24 @@ function Home() {
 							onClose={closeFilm}
 							install={<InstallPrompt />}
 							feature={<NewsletterInterest />}
+							tomorrow={tomorrowFilms}
+							onOpenWeek={() => setPreferred("settimana")}
 						/>
-					) : (
-						cinemas.map((cinema, index) => (
-							<Fragment key={cinema.id}>
-								<CinemaSection
-									cinema={cinema}
-									now={now}
-									isToday={data.isToday}
-								/>
-								{index ===
-									Math.min(INSTALL_PROMPT_AFTER_CINEMAS, cinemas.length) -
-										1 && <InstallPrompt />}
-							</Fragment>
-						))
 					)}
-					{view === "film" && (
+					{view === "settimana" && openFilm != null && (
+						<FilmDetail
+							film={openFilm}
+							now={now}
+							today={data.date}
+							horizon={horizon}
+							coming={
+								week == null || openKey == null ? [] : filmDays(openKey, week)
+							}
+							weekStatus={upcoming.status}
+							onClose={closeFilm}
+						/>
+					)}
+					{view === "oggi" && data.isToday && (
 						<Link
 							to="/cinema"
 							className="bg-card flex min-h-14 items-center gap-3 rounded-2xl px-4 py-2.5"
@@ -260,10 +270,17 @@ function Home() {
 							/>
 						</Link>
 					)}
-					{view === "cinema" && <NewsletterInterest />}
 					<FeedbackPrompt />
 				</div>
 			</main>
+
+			{view === "settimana" && picker.pick != null && (
+				<div className="fixed inset-x-0 bottom-[calc(84px+env(safe-area-inset-bottom))] z-20 sm:bottom-0">
+					<div className="mx-auto max-w-2xl">
+						<CalendarBar picker={picker} />
+					</div>
+				</div>
+			)}
 
 			<footer
 				className={cn(
@@ -278,7 +295,6 @@ function Home() {
 					updatedOn={data.updatedOn}
 					daysAgo={data.updatedDaysAgo}
 				/>
-				{now != null && view === "cinema" && <> {m.page_footer_started()}</>}
 			</footer>
 		</>
 	);

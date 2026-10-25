@@ -71,7 +71,7 @@ export function CinemaCard({
 						))}
 					</ul>
 				) : (
-					<CinemaNotice cinema={cinema} isToday />
+					<CinemaNotice cinema={cinema} />
 				)}
 			</div>
 		</section>

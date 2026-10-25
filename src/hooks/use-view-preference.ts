@@ -1,16 +1,17 @@
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 
-export type View = "cinema" | "film";
+export type View = "oggi" | "settimana";
 
 const storageKey = "view";
 
 const isView = (value: string | null): value is View =>
-	value === "cinema" || value === "film";
+	value === "oggi" || value === "settimana";
 
+/** The view used last; Oggi on a first visit and for any other stored value. */
 export const useViewPreference = (): [View, (view: View) => void] => {
-	const [view, setView] = useState<View>("film");
+	const [view, setView] = useState<View>("oggi");
 
-	useEffect(() => {
+	useLayoutEffect(() => {
 		try {
 			const stored = localStorage.getItem(storageKey);
 			if (isView(stored)) setView(stored);

@@ -1,17 +1,14 @@
 import type { ReactNode } from "react";
 import { FilmDetail } from "#/components/film-detail";
-import { Poster } from "#/components/poster";
-import { VersionTag } from "#/components/version-tag";
+import { FilmTile } from "#/components/film-tile";
 import { useMediaQuery } from "#/hooks/use-media-query";
-import { shortCinemaName } from "#/lib/cinema-names";
 import {
 	allOver,
 	type FilmDay,
 	type FilmGroup,
-	filmPlace,
-	filmTags,
 	matchesQuery,
 } from "#/lib/cinemas";
+import { weekdayAndDay } from "#/lib/time";
 import { m } from "#/paraglide/messages";
 
 const emptyState =
@@ -32,6 +29,8 @@ export function FilmGallery({
 	onClose,
 	install,
 	feature,
+	tomorrow,
+	onOpenWeek,
 }: {
 	films: FilmGroup[];
 	query: string;
@@ -46,6 +45,9 @@ export function FilmGallery({
 	onClose: () => void;
 	install: ReactNode;
 	feature: ReactNode;
+	/** The next day's films, shown once today's shows are over. */
+	tomorrow: { date: string; films: FilmGroup[] } | null;
+	onOpenWeek: () => void;
 }) {
 	const isLarge = useMediaQuery("(min-width: 1024px)");
 	const isWide = useMediaQuery("(min-width: 640px)");
@@ -65,65 +67,49 @@ export function FilmGallery({
 		shown.slice(lastRowAt),
 	];
 
-	const tile = (film: FilmGroup) => {
-		const place = filmPlace(film, now);
-		return (
-			<li key={film.key}>
-				<button
-					type="button"
-					data-film-key={film.key}
-					onClick={() => onOpen(film.key)}
-					className="block w-full rounded-[10px] text-left"
-				>
-					<Poster
-						cover={film.cover}
-						iconClassName="size-8"
-						className="aspect-[2/3] rounded-[10px] outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10"
-					/>
-					<span className="mt-2 flex items-start gap-1.5 text-[15px] leading-5 font-semibold">
-						<span className="line-clamp-2 text-pretty break-words">
-							{film.title}
-						</span>
-						{filmTags(film).map((tag) => (
-							<VersionTag key={tag} tag={tag} />
-						))}
-					</span>
-					{place != null && (
-						<span className="text-muted-foreground block text-[13px] leading-[18px]">
-							{place.time != null && (
-								<>
-									<span className="tabular-nums">{place.time}</span>
-									{" · "}
-								</>
-							)}
-							{shortCinemaName(
-								place.screening.cinemaId,
-								place.screening.cinemaName,
-							)}
-							{place.others > 0 && ` +${place.others}`}
-						</span>
-					)}
-				</button>
-			</li>
+	const tiles = (row: FilmGroup[], rowNow: string | null) =>
+		row.length > 0 && (
+			<ul className={grid}>
+				{row.map((film) => (
+					<FilmTile key={film.key} film={film} now={rowNow} onOpen={onOpen} />
+				))}
+			</ul>
 		);
-	};
-
-	const tiles = (row: FilmGroup[]) =>
-		row.length > 0 && <ul className={grid}>{row.map(tile)}</ul>;
 
 	return (
 		<section>
 			{finished ? (
-				<output className={emptyState}>{m.gallery_over()}</output>
+				<div className="flex flex-col gap-5">
+					<div className="flex flex-col items-center pt-10 text-center">
+						<output className="text-muted-foreground block px-6 text-[15px] leading-5">
+							{m.gallery_over()}
+						</output>
+						<button
+							type="button"
+							onClick={onOpenWeek}
+							className="text-primary-ink flex min-h-11 items-center text-[15px] font-semibold"
+						>
+							{m.gallery_open_week()}
+						</button>
+					</div>
+					{tomorrow != null && tomorrow.films.length > 0 && (
+						<section className="flex flex-col gap-2.5">
+							<h2 className="text-muted-foreground pl-1 text-[13px] leading-[18px] font-semibold tracking-[0.02em] uppercase">
+								{m.gallery_tomorrow({ day: weekdayAndDay(tomorrow.date) })}
+							</h2>
+							{tiles(tomorrow.films, null)}
+						</section>
+					)}
+				</div>
 			) : shown.length === 0 ? (
 				<output className={emptyState}>{m.gallery_none_found()}</output>
 			) : (
 				<div className="flex flex-col gap-5">
-					{tiles(segments[0])}
+					{tiles(segments[0], now)}
 					{!searching && install}
-					{tiles(segments[1])}
+					{tiles(segments[1], now)}
 					{!searching && feature}
-					{tiles(segments[2])}
+					{tiles(segments[2], now)}
 				</div>
 			)}
 			{unavailable.length > 0 && (
