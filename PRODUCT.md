@@ -39,7 +39,7 @@ The same data has two entry points. They must stay two views of one snapshot, no
 - The data is scraped server-side from each cinema's public website and cached in Redis per date for 45 minutes. A scheduled job refreshes today and a few days ahead every 30 minutes between 07:00 and 22:00 UTC; the page scrapes on a cache miss, so a cold visit can take several seconds. Nothing is entered by hand.
 - Cinemas currently covered: Cineteatro Stella, Centro Asteria, Noise Cinemino, Orfeo Multisala, Cinema Mexico, Cinema Ducale, Cinema Eliseo, Cineteca Milano Arlecchino, Multisala Centrale. Fondazione Prada was dropped because its site blocks automated access.
 - Booking pages exist for seven of the nine. Cinema Mexico and Cinema Eliseo publish no online booking page. The booking systems in use are Webtic, 18tickets, Cinebot and cinemas' own pages.
-- An optional `?date=YYYY-MM-DD` parameter shows another day. Many sources publish only today or a short window, so other days are often thin or empty (Orfeo publishes only today; on a sample of the next two days, about half of the cinemas returned nothing). Cinema Ducale and Cinema Eliseo are slow and sometimes time out.
+- An optional `?date=YYYY-MM-DD` parameter shows another day. Many sources publish only today or a short window, so other days are often thin or empty (Orfeo publishes only today; most others publish a Thursday-to-Wednesday week, so coverage drops on Thursday until the next week is published; see Evidence on Hand). Cinema Ducale and Cinema Eliseo are slow and sometimes time out.
 - Analytics: PostHog (pageviews, feedback, booking-link clicks) and Vercel Web Analytics. Under EU rules, avoid persistent identifiers or add consent.
 
 ## Capabilities and Constraints
@@ -51,7 +51,9 @@ The same data has two entry points. They must stay two views of one snapshot, no
 - Stack: TanStack Start + TanStack Router, shadcn/ui, Tailwind v4, Paraglide (Italian base), Upstash Redis, deployed on Vercel.
 - **Undecided:**
   - Neighbourhood labels, and whether distance or a map is ever worth it.
-  - Navigation to other days.
+  - Navigation to other days. One visitor asked to plan the week ahead (2026-10-25). Leading option: a day picker for today plus the next three days on `?date=`, today still the default. A full week is not honest with current sources (see Evidence on Hand).
+  - Earlier days of the cinema week (owner idea, 2026-10-25): show Thursday to yesterday, dimmed like screenings that have started. Needs a stored archive of past programmes first, and nothing shown can be booked, which works against "Today first". Revisit once an archive holds a full week.
+  - A "most films in a week" challenge (owner idea, 2026-10-25): visitors mark films as watched. Needs per-visitor state (browser storage only, to avoid EU consent) and moves the product toward a film diary. Parked until traffic is real.
   - The criteria for adding cinemas.
   - Any permission or attribution arrangement with the cinemas for public use of their programme data.
   - A custom domain.
@@ -71,6 +73,7 @@ The same data has two entry points. They must stay two views of one snapshot, no
 - Real, live programme data from the cinemas' own sites, including their poster images.
 - On 2026-10-18, PostHog showed one or two visitors a day over the previous 14 days, almost all on mobile and probably including the author. There are no testimonials, user numbers, press or partnerships. Do not fabricate them.
 - On the same day, 24 distinct films ran across 35 listings. Six films screened at more than one cinema (Naza at four) and covered 17 of the 35 listings, so a film view is shorter than the cinema view. Matching missed three real duplicates, which the grouping key above fixes.
+- On Sunday 2026-10-25, scraping all nine cinemas for seven days gave: today 8 of 9 cinemas (32 listings), Monday 6 (30), Tuesday 7 (29), Wednesday 7 (22), Thursday to Saturday 3–4 (3–5). Mexico, Eliseo and Centrale stopped exactly at Wednesday. One sample only; when the next week appears (Tuesday or Wednesday?) is unchecked.
 
 ## Product Principles
 
