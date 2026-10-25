@@ -1,6 +1,13 @@
 import { cn } from "cn";
-import { XIcon } from "lucide-react";
-import { type PointerEvent, useEffect, useRef, useState } from "react";
+import { CalendarPlus, XIcon } from "lucide-react";
+import {
+	Fragment,
+	type PointerEvent,
+	useEffect,
+	useRef,
+	useState,
+} from "react";
+import { CalendarBar } from "#/components/calendar-bar";
 import { Poster } from "#/components/poster";
 import { ScreeningRow } from "#/components/screening-row";
 import {
@@ -9,6 +16,7 @@ import {
 	SheetContent,
 	SheetTitle,
 } from "#/components/ui/sheet";
+import { useCalendarPick } from "#/hooks/use-calendar-pick";
 import { useMediaQuery } from "#/hooks/use-media-query";
 import { capture } from "#/lib/analytics";
 import {
@@ -17,7 +25,8 @@ import {
 	type FilmGroup,
 	filmSections,
 } from "#/lib/cinemas";
-import { weekdayAndDay } from "#/lib/time";
+import { openInCalendar } from "#/lib/open-in-calendar";
+import { shortWeekdayAndDay, weekdayAndDay } from "#/lib/time";
 import { m } from "#/paraglide/messages";
 
 const DISMISS_DISTANCE_PX = 90;
@@ -31,6 +40,7 @@ type Drag = { startY: number; lastY: number; lastTime: number; speed: number };
 export function FilmDetail({
 	film,
 	now,
+	today,
 	horizon,
 	coming,
 	weekStatus,
@@ -38,6 +48,8 @@ export function FilmDetail({
 }: {
 	film: FilmGroup | null;
 	now: string | null;
+	/** Today, YYYY-MM-DD. */
+	today: string;
 	/** The last published day (YYYY-MM-DD), once the week has loaded. */
 	horizon: string | null;
 	/** The film's coming days, once the week has loaded. */
@@ -47,9 +59,11 @@ export function FilmDetail({
 }) {
 	const [shown, setShown] = useState(film);
 	const [expanded, setExpanded] = useState(false);
+	const picker = useCalendarPick();
 	if (film != null && film !== shown) {
 		setShown(film);
 		setExpanded(false);
+		picker.reset();
 	}
 	const isWide = useMediaQuery("(min-width: 640px)");
 	const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
@@ -115,6 +129,22 @@ export function FilmDetail({
 	};
 
 	const sections = shown == null ? [] : filmSections(shown.screenings, coming);
+	const { pick } = picker;
+	const whenOf = (date: string, time: string) =>
+		m.calendar_when({
+			day: date === today ? m.calendar_today() : shortWeekdayAndDay(date),
+			time,
+		});
+	const openPick = () => {
+		if (pick == null) return;
+		const method = openInCalendar(pick);
+		capture("calendar_added", {
+			cinema_id: pick.cinemaId,
+			film_key: pick.filmKey,
+			method,
+		});
+		picker.markOpened(pick);
+	};
 
 	return (
 		<Sheet open={film != null} onOpenChange={(open) => !open && onClose()}>
@@ -193,31 +223,52 @@ export function FilmDetail({
 							onScroll={(event) =>
 								setExpanded(event.currentTarget.scrollTop > 0)
 							}
-							className="min-h-0 overflow-y-auto px-4 pb-[max(env(safe-area-inset-bottom),1rem)]"
+							className={cn(
+								"min-h-0 overflow-y-auto px-4",
+								pick == null
+									? "pb-[max(env(safe-area-inset-bottom),1rem)]"
+									: "pb-2",
+							)}
 						>
-							{sections.map((section) => {
+							{sections.map((section, index) => {
+								const date = section.date ?? today;
 								const label =
 									section.date == null
 										? m.film_detail_today()
 										: weekdayAndDay(section.date);
 								return (
-									<section key={section.date ?? "today"} aria-label={label}>
-										<h3 className="text-muted-foreground px-4 pt-4 pb-2 text-[13px] leading-[18px] font-semibold tracking-[0.02em] uppercase first:pt-0">
-											{label}
-										</h3>
-										<ul className="bg-card divide-border divide-y overflow-hidden rounded-2xl">
-											{section.screenings.map(({ first, ...screening }) => (
-												<ScreeningRow
-													key={`${screening.cinemaId}|${screening.tags.join()}|${screening.times.join()}`}
-													screening={screening}
-													filmKey={shown.key}
-													title={shown.title}
-													now={section.date == null ? now : null}
-													first={first}
-												/>
-											))}
-										</ul>
-									</section>
+									<Fragment key={section.date ?? "today"}>
+										<section aria-label={label}>
+											<h3 className="text-muted-foreground px-4 pt-6 pb-2 text-[13px] leading-[18px] font-semibold tracking-[0.02em] uppercase first:pt-0">
+												{label}
+											</h3>
+											<ul className="bg-card divide-border divide-y overflow-hidden rounded-2xl">
+												{section.screenings.map(({ first, ...screening }) => (
+													<ScreeningRow
+														key={`${screening.cinemaId}|${screening.tags.join()}|${screening.times.join()}`}
+														screening={screening}
+														filmKey={shown.key}
+														title={shown.title}
+														date={date}
+														dayLabel={
+															section.date == null
+																? m.calendar_today()
+																: weekdayAndDay(section.date)
+														}
+														now={section.date == null ? now : null}
+														first={first}
+														picker={picker}
+													/>
+												))}
+											</ul>
+										</section>
+										{index === 0 && (
+											<p className="text-muted-foreground flex items-center gap-1.5 pl-4 text-[13px] leading-[18px]">
+												<CalendarPlus aria-hidden className="size-3.5" />
+												{m.calendar_hint()}
+											</p>
+										)}
+									</Fragment>
 								);
 							})}
 							{weekStatus === "pending" && (
@@ -232,6 +283,14 @@ export function FilmDetail({
 								</output>
 							)}
 						</div>
+						{pick != null && (
+							<CalendarBar
+								pick={pick}
+								when={whenOf(pick.date, pick.time)}
+								opened={picker.isOpened(pick)}
+								onOpen={openPick}
+							/>
+						)}
 					</>
 				)}
 			</SheetContent>

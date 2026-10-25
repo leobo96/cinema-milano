@@ -1,4 +1,4 @@
-const romeTimeZone = "Europe/Rome";
+export const romeTimeZone = "Europe/Rome";
 
 /** The date in Milan at `epochMs`, as YYYY-MM-DD. */
 export function dateInRome(epochMs: number): string {
@@ -36,6 +36,15 @@ export function prettyDate(iso: string): string {
 export function weekdayAndDay(iso: string): string {
 	return new Intl.DateTimeFormat("it-IT", {
 		weekday: "long",
+		day: "numeric",
+		timeZone: "UTC",
+	}).format(new Date(`${iso}T00:00:00Z`));
+}
+
+/** "lun 26" for a YYYY-MM-DD date. */
+export function shortWeekdayAndDay(iso: string): string {
+	return new Intl.DateTimeFormat("it-IT", {
+		weekday: "short",
 		day: "numeric",
 		timeZone: "UTC",
 	}).format(new Date(`${iso}T00:00:00Z`));

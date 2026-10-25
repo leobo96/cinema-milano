@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { dateInRome, daysBetween, weekdayAndDay } from "#/lib/time";
+import {
+	dateInRome,
+	daysBetween,
+	shortWeekdayAndDay,
+	weekdayAndDay,
+} from "#/lib/time";
 
 describe("dateInRome", () => {
 	it("is the same day at 23:30 in Milan", () => {
@@ -30,5 +35,11 @@ describe("daysBetween", () => {
 describe("weekdayAndDay", () => {
 	it("writes the weekday and the day of the month", () => {
 		assert.equal(weekdayAndDay("2026-10-26"), "lunedì 26");
+	});
+});
+
+describe("shortWeekdayAndDay", () => {
+	it("abbreviates the weekday", () => {
+		assert.equal(shortWeekdayAndDay("2026-10-26"), "lun 26");
 	});
 });

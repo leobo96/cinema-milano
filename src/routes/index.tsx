@@ -240,6 +240,7 @@ function Home() {
 							onOpen={setFilm}
 							unavailable={unavailable}
 							now={now}
+							today={data.date}
 							onClose={closeFilm}
 							install={<InstallPrompt />}
 							feature={<NewsletterInterest />}
