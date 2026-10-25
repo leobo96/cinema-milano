@@ -1,5 +1,8 @@
-/** How long a stored programme counts as fresh. Outlasts the 30-min refresh plus GitHub schedule lag. */
-export const PROGRAMME_TTL_MS = 45 * 60 * 1000;
+/** How long a stored programme counts as fresh; older ones are served while a background refresh runs. */
+export const PROGRAMME_FRESH_MS = 45 * 60 * 1000;
+
+/** How long Redis keeps a programme: past the 2 days ahead it is first scraped, plus the day itself. */
+export const PROGRAMME_KEEP_MS = 3 * 24 * 60 * 60 * 1000;
 
 /** The scheduled refresh covers today plus this many following days. */
 export const REFRESH_DAYS_AHEAD = 2;

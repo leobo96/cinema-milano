@@ -33,7 +33,8 @@ export function createCinemasModule(): CinemasModule {
 	const refreshProgramme = new RefreshProgrammeCommand({ repo, loader });
 
 	return {
-		getProgramme: (date) => getProgramme.handle(date),
+		getProgramme: (date, runInBackground) =>
+			getProgramme.handle(date, runInBackground),
 		refreshUpcomingProgrammes: () => {
 			const today = todayInRome();
 			const dates = Array.from(

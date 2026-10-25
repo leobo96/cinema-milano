@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { dateInRome } from "#/lib/time";
+import { dateInRome, daysBetween } from "#/lib/time";
 
 describe("dateInRome", () => {
 	it("is the same day at 23:30 in Milan", () => {
@@ -9,5 +9,20 @@ describe("dateInRome", () => {
 
 	it("rolls over at midnight in Milan, not UTC", () => {
 		assert.equal(dateInRome(Date.UTC(2026, 9, 25, 23, 30)), "2026-10-26");
+	});
+});
+
+describe("daysBetween", () => {
+	it("is 0 on the same day", () => {
+		assert.equal(daysBetween("2026-10-25", "2026-10-25"), 0);
+	});
+
+	it("counts whole days", () => {
+		assert.equal(daysBetween("2026-10-24", "2026-10-25"), 1);
+		assert.equal(daysBetween("2026-10-23", "2026-10-25"), 2);
+	});
+
+	it("is not thrown off by the DST change", () => {
+		assert.equal(daysBetween("2026-10-24", "2026-10-26"), 2);
 	});
 });

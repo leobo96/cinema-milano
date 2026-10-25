@@ -1,5 +1,5 @@
 import type { Redis } from "@upstash/redis";
-import { PROGRAMME_TTL_MS } from "#/lib/cinemas/internal/core/constants/programme.constants";
+import { PROGRAMME_KEEP_MS } from "#/lib/cinemas/internal/core/constants/programme.constants";
 import type { Programme } from "#/lib/cinemas/internal/core/domain/programme.aggregate";
 import type { ProgrammeRow } from "#/lib/cinemas/internal/core/domain/programme.model";
 import type { IProgrammeRepository } from "#/lib/cinemas/internal/core/repos/programme.repo";
@@ -21,6 +21,6 @@ export class ProgrammeRedisRepo implements IProgrammeRepository {
 
 	async save(programme: Programme): Promise<void> {
 		const row = programmeToRow(programme);
-		await this.redis.set(keyFor(row.date), row, { px: PROGRAMME_TTL_MS });
+		await this.redis.set(keyFor(row.date), row, { px: PROGRAMME_KEEP_MS });
 	}
 }
