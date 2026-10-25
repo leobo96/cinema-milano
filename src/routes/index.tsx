@@ -249,17 +249,55 @@ function Home() {
 						: "pb-[max(env(safe-area-inset-bottom),2.5rem)]",
 				)}
 			>
-				<ParaglideMessage
-					message={m.page_footer_source}
-					inputs={{ updatedAt: data.updatedAt }}
-					markup={{
-						time: ({ children }) => (
-							<time className="tabular-nums">{children}</time>
-						),
-					}}
+				<UpdatedNote
+					updatedAt={data.updatedAt}
+					updatedOn={data.updatedOn}
+					daysAgo={data.updatedDaysAgo}
 				/>
 				{now != null && <> {m.page_footer_started()}</>}
 			</footer>
 		</>
+	);
+}
+
+const updatedTime = {
+	time: ({ children }: { children?: React.ReactNode }) => (
+		<time className="tabular-nums">{children}</time>
+	),
+};
+
+function UpdatedNote({
+	updatedAt,
+	updatedOn,
+	daysAgo,
+}: {
+	updatedAt: string;
+	updatedOn: string;
+	daysAgo: number;
+}) {
+	if (daysAgo === 0) {
+		return (
+			<ParaglideMessage
+				message={m.page_footer_source}
+				inputs={{ updatedAt }}
+				markup={updatedTime}
+			/>
+		);
+	}
+	if (daysAgo === 1) {
+		return (
+			<ParaglideMessage
+				message={m.page_footer_source_yesterday}
+				inputs={{ updatedAt }}
+				markup={updatedTime}
+			/>
+		);
+	}
+	return (
+		<ParaglideMessage
+			message={m.page_footer_source_on_date}
+			inputs={{ updatedAt, date: prettyDate(updatedOn) }}
+			markup={updatedTime}
+		/>
 	);
 }

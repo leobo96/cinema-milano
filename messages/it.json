@@ -45,6 +45,8 @@
 	"page_nav_label": "Vai al cinema",
 	"page_nav_film_count": "{count}{#hidden} film{/hidden}",
 	"page_footer_source": "Orari presi dai siti dei cinema, aggiornati alle {#time}{updatedAt}{/time}.",
+	"page_footer_source_yesterday": "Orari presi dai siti dei cinema, aggiornati ieri alle {#time}{updatedAt}{/time}.",
+	"page_footer_source_on_date": "Orari presi dai siti dei cinema, aggiornati {date} alle {#time}{updatedAt}{/time}.",
 	"page_footer_started": "Gli orari barrati sono già iniziati.",
 	"cinema_tickets": "Biglietti",
 	"cinema_new_tab": "(si apre in una nuova scheda)",
