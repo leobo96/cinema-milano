@@ -76,9 +76,9 @@ describe("ProgrammeLoader archive", () => {
 		assert.equal(savedDay(save).cinemas[0].attempts, 2);
 	});
 
-	it("skips dates outside today…today+2", async () => {
+	it("skips dates outside today…today+6", async () => {
 		const { loader, findById, save } = loaderWith();
-		await loader.load("2026-10-28");
+		await loader.load("2026-11-01");
 		await loader.load("2026-10-24");
 		assert.equal(findById.mock.callCount(), 0);
 		assert.equal(save.mock.callCount(), 0);

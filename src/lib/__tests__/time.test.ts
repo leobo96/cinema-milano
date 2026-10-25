@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { dateInRome, daysBetween } from "#/lib/time";
+import { dateInRome, daysBetween, weekdayAndDay } from "#/lib/time";
 
 describe("dateInRome", () => {
 	it("is the same day at 23:30 in Milan", () => {
@@ -24,5 +24,11 @@ describe("daysBetween", () => {
 
 	it("is not thrown off by the DST change", () => {
 		assert.equal(daysBetween("2026-10-24", "2026-10-26"), 2);
+	});
+});
+
+describe("weekdayAndDay", () => {
+	it("writes the weekday and the day of the month", () => {
+		assert.equal(weekdayAndDay("2026-10-26"), "lunedì 26");
 	});
 });

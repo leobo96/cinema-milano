@@ -71,26 +71,12 @@
 	"film_original_version": "Original version",
 	"film_original_version_hint": "(original version)",
 	"film_times_label": "Times for {title}",
-	"film_next_show": ", next",
 	"film_started": ", already started",
-	"film_starts_in": "in {minutes} min",
-	"film_detail_cinemas_today": [
-		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
-			"match": {
-				"countPlural=one": "{count} cinema today",
-				"countPlural=other": "{count} cinemas today"
-			}
-		}
-	],
 	"film_detail_no_booking": "No online booking",
 	"film_detail_close": "Close",
+	"film_detail_today": "Today",
+	"film_detail_published_until": "Published until {day}",
+	"film_detail_week_unavailable": "The other days aren’t available right now.",
 	"view_by_cinema": "By cinema",
 	"view_by_film": "By film",
 	"search_placeholder": "Search a film",

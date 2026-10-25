@@ -18,6 +18,14 @@ const noArchive: IProgrammeArchive = {
 export const archiveFor = (vercelEnv: string | undefined): IProgrammeArchive =>
 	vercelEnv === "production" ? new ProgrammeArchiveRedisRepo() : noArchive;
 
+/** Today plus the refresh range, starting `from` days after today. */
+const datesAhead = (from: number): string[] => {
+	const today = todayInRome();
+	return Array.from({ length: REFRESH_DAYS_AHEAD + 1 - from }, (_, index) =>
+		addDays(today, from + index),
+	);
+};
+
 export function createCinemasModule(): CinemasModule {
 	const repo = new ProgrammeRedisRepo();
 	const loader = new ProgrammeLoader({
@@ -35,13 +43,15 @@ export function createCinemasModule(): CinemasModule {
 	return {
 		getProgramme: (date, runInBackground) =>
 			getProgramme.handle(date, runInBackground),
-		refreshUpcomingProgrammes: () => {
-			const today = todayInRome();
-			const dates = Array.from(
-				{ length: REFRESH_DAYS_AHEAD + 1 },
-				(_, offset) => addDays(today, offset),
+		getUpcomingProgrammes: async (runInBackground) => {
+			const settled = await Promise.allSettled(
+				datesAhead(1).map((date) => getProgramme.handle(date, runInBackground)),
 			);
-			return refreshProgramme.execute({ dates });
+			return settled.flatMap((result) =>
+				result.status === "fulfilled" ? [result.value] : [],
+			);
 		},
+		refreshUpcomingProgrammes: () =>
+			refreshProgramme.execute({ dates: datesAhead(0) }),
 	};
 }

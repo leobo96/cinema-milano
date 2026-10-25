@@ -6,12 +6,7 @@ import { ShowTime } from "#/components/show-time";
 import { Card } from "#/components/ui/card";
 import { VersionTag } from "#/components/version-tag";
 import { type AnalyticsEvents, capture } from "#/lib/analytics";
-import {
-	isOver,
-	type ListingSnapshot,
-	nextScreening,
-	upcomingFirst,
-} from "#/lib/cinemas";
+import { isOver, type ListingSnapshot, upcomingFirst } from "#/lib/cinemas";
 import { m } from "#/paraglide/messages";
 
 type ShownFilm = ListingSnapshot["films"][number];
@@ -26,7 +21,6 @@ export function CinemaSection({
 	isToday: boolean;
 }) {
 	const headingId = `${cinema.id}-title`;
-	const soonest = nextScreening(cinema.films, now);
 	const captureCinemaWebsiteOpen = (
 		entryPoint: AnalyticsEvents["cinema_website_opened"]["entry_point"],
 	) => {
@@ -129,7 +123,6 @@ export function CinemaSection({
 								key={`${film.title}|${film.tags.join()}|${film.times.join()}`}
 								film={film}
 								now={now}
-								next={soonest?.film === film ? soonest.time : null}
 							/>
 						))}
 					</ul>
@@ -139,15 +132,7 @@ export function CinemaSection({
 	);
 }
 
-function FilmItem({
-	film,
-	now,
-	next,
-}: {
-	film: ShownFilm;
-	now: string | null;
-	next: string | null;
-}) {
+function FilmItem({ film, now }: { film: ShownFilm; now: string | null }) {
 	const over = isOver(film, now);
 
 	return (
@@ -177,10 +162,10 @@ function FilmItem({
 
 				<ul
 					aria-label={m.film_times_label({ title: film.title })}
-					className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5"
+					className="mt-2 flex flex-wrap items-center gap-2"
 				>
 					{film.times.map((time) => (
-						<ShowTime key={time} time={time} now={now} next={next} />
+						<ShowTime key={time} time={time} now={now} />
 					))}
 				</ul>
 			</div>
