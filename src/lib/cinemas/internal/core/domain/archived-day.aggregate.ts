@@ -21,6 +21,7 @@ const emptyCinema = (id: string): ArchivedCinema => ({
 
 const mergeFilm = (
 	stored: ArchivedFilm | undefined,
+	title: string,
 	facts: FilmFacts,
 	onTheDay: boolean,
 ): ArchivedFilm => {
@@ -28,7 +29,7 @@ const mergeFilm = (
 	const announced = onTheDay ? [] : facts.times;
 	const times = normaliseTimes([...(stored?.times ?? []), ...seen]);
 	return {
-		title: stored?.title ?? facts.title.trim(),
+		title,
 		cover: stored?.cover ?? facts.cover,
 		times,
 		announcedTimes: normaliseTimes([
@@ -47,7 +48,7 @@ const mergeFilms = (
 		.reduce(
 			(acc, facts) => {
 				const title = facts.title.trim();
-				acc.set(title, mergeFilm(acc.get(title), facts, onTheDay));
+				acc.set(title, mergeFilm(acc.get(title), title, facts, onTheDay));
 				return acc;
 			},
 			new Map(stored.map((film) => [film.title, film])),

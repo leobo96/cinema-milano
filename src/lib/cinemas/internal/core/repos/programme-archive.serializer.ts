@@ -1,5 +1,25 @@
 import { ArchivedDay } from "#/lib/cinemas/internal/core/domain/archived-day.aggregate";
-import type { ArchivedDayRow } from "#/lib/cinemas/internal/core/domain/archived-day.model";
+import type {
+	ArchivedDayRow,
+	ArchivedDaySnapshot,
+} from "#/lib/cinemas/internal/core/domain/archived-day.model";
+
+const copyCinemas = (
+	cinemas: ArchivedDaySnapshot["cinemas"] | ArchivedDayRow["cinemas"],
+) =>
+	cinemas.map((cinema) => ({
+		id: cinema.id,
+		attempts: cinema.attempts,
+		successes: cinema.successes,
+		notice: cinema.notice,
+		lastError: cinema.lastError,
+		films: cinema.films.map((film) => ({
+			title: film.title,
+			cover: film.cover,
+			times: film.times,
+			announcedTimes: film.announcedTimes,
+		})),
+	}));
 
 export const archivedDayToRow = (day: ArchivedDay): ArchivedDayRow => {
 	const { date, firstScrapedAt, lastScrapedAt, cinemas } = day.snapshot;
@@ -7,19 +27,7 @@ export const archivedDayToRow = (day: ArchivedDay): ArchivedDayRow => {
 		date,
 		firstScrapedAt,
 		lastScrapedAt,
-		cinemas: cinemas.map((cinema) => ({
-			id: cinema.id,
-			attempts: cinema.attempts,
-			successes: cinema.successes,
-			notice: cinema.notice,
-			lastError: cinema.lastError,
-			films: cinema.films.map((film) => ({
-				title: film.title,
-				cover: film.cover,
-				times: film.times,
-				announcedTimes: film.announcedTimes,
-			})),
-		})),
+		cinemas: copyCinemas(cinemas),
 	};
 };
 
@@ -28,17 +36,5 @@ export const archivedDayFromRow = (row: ArchivedDayRow): ArchivedDay =>
 		date: row.date,
 		firstScrapedAt: row.firstScrapedAt,
 		lastScrapedAt: row.lastScrapedAt,
-		cinemas: row.cinemas.map((cinema) => ({
-			id: cinema.id,
-			attempts: cinema.attempts,
-			successes: cinema.successes,
-			notice: cinema.notice,
-			lastError: cinema.lastError,
-			films: cinema.films.map((film) => ({
-				title: film.title,
-				cover: film.cover,
-				times: film.times,
-				announcedTimes: film.announcedTimes,
-			})),
-		})),
+		cinemas: copyCinemas(row.cinemas),
 	});
