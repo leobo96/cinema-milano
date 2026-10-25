@@ -14,16 +14,23 @@ export {
 	unavailableCinemas,
 } from "./internal/core/domain/film-group";
 export type {
+	FilmDay,
+	FilmSection,
+	WeekDay,
+} from "./internal/core/domain/film-week";
+export {
+	filmDays,
+	filmFromDays,
+	filmSections,
+	publishedUntil,
+} from "./internal/core/domain/film-week";
+export type {
 	ListingSnapshot,
 	ProgrammeSnapshot,
 } from "./internal/core/domain/programme.model";
-export type { ShowStatus } from "./internal/core/domain/showtime";
 export {
 	bySoonestShow,
-	countdown,
 	hasStarted,
 	isOver,
-	nextScreening,
-	showStatus,
 	upcomingFirst,
 } from "./internal/core/domain/showtime";

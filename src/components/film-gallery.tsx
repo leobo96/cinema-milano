@@ -6,6 +6,7 @@ import { useMediaQuery } from "#/hooks/use-media-query";
 import { shortCinemaName } from "#/lib/cinema-names";
 import {
 	allOver,
+	type FilmDay,
 	type FilmGroup,
 	filmPlace,
 	filmTags,
@@ -20,7 +21,10 @@ const grid = "grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-5";
 export function FilmGallery({
 	films,
 	query,
-	openKey,
+	open,
+	horizon,
+	coming,
+	weekStatus,
 	onOpen,
 	unavailable,
 	now,
@@ -30,7 +34,10 @@ export function FilmGallery({
 }: {
 	films: FilmGroup[];
 	query: string;
-	openKey: string | undefined;
+	open: FilmGroup | null;
+	horizon: string | null;
+	coming: FilmDay[];
+	weekStatus: "pending" | "error" | "success";
 	onOpen: (key: string) => void;
 	unavailable: string[];
 	now: string | null;
@@ -42,7 +49,6 @@ export function FilmGallery({
 	const isWide = useMediaQuery("(min-width: 640px)");
 	const columns = isLarge ? 5 : isWide ? 3 : 2;
 	const shown = films.filter((film) => matchesQuery(film, query));
-	const open = films.find((film) => film.key === openKey) ?? null;
 	const searching = query !== "";
 	const finished = !searching && allOver(films, now);
 
@@ -123,7 +129,14 @@ export function FilmGallery({
 					{m.gallery_unavailable({ names: unavailable.join(", ") })}
 				</p>
 			)}
-			<FilmDetail film={open} now={now} onClose={onClose} />
+			<FilmDetail
+				film={open}
+				now={now}
+				horizon={horizon}
+				coming={coming}
+				weekStatus={weekStatus}
+				onClose={onClose}
+			/>
 		</section>
 	);
 }

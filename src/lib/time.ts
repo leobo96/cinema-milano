@@ -32,6 +32,15 @@ export function prettyDate(iso: string): string {
 	}).format(new Date(`${iso}T00:00:00Z`));
 }
 
+/** "lunedì 26" for a YYYY-MM-DD date. */
+export function weekdayAndDay(iso: string): string {
+	return new Intl.DateTimeFormat("it-IT", {
+		weekday: "long",
+		day: "numeric",
+		timeZone: "UTC",
+	}).format(new Date(`${iso}T00:00:00Z`));
+}
+
 /** True for a real calendar day written as YYYY-MM-DD. */
 export function isIsoDate(value: string): boolean {
 	if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;

@@ -1,5 +1,5 @@
 import { ParaglideMessage } from "@inlang/paraglide-js-react";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { cn } from "cn";
 import { Fragment, useEffect, useRef, useState } from "react";
@@ -12,8 +12,15 @@ import { ViewBar } from "#/components/view-bar";
 import { useNow } from "#/hooks/use-now";
 import { useScrolledPast } from "#/hooks/use-scrolled-past";
 import { useViewPreference, type View } from "#/hooks/use-view-preference";
-import { bySoonestShow, groupFilms, unavailableCinemas } from "#/lib/cinemas";
-import { showtimesQuery } from "#/lib/showtimes-query";
+import {
+	bySoonestShow,
+	filmDays,
+	filmFromDays,
+	groupFilms,
+	publishedUntil,
+	unavailableCinemas,
+} from "#/lib/cinemas";
+import { showtimesQuery, upcomingQuery } from "#/lib/showtimes-query";
 import { isIsoDate, prettyDate } from "#/lib/time";
 import { updatedMessage } from "#/lib/updated-message";
 import { m } from "#/paraglide/messages";
@@ -88,10 +95,18 @@ function Home() {
 	const [query, setQuery] = useState("");
 	const displayEnd = useRef<HTMLSpanElement>(null);
 	const pastDisplay = useScrolledPast(displayEnd);
-	const openKey =
-		data.isToday && films.some((film) => film.key === filmParam)
-			? filmParam
-			: undefined;
+	const upcoming = useQuery({ ...upcomingQuery, enabled: data.isToday });
+	const week = upcoming.data ?? null;
+	const openFilm =
+		!data.isToday || filmParam == null
+			? null
+			: (films.find((film) => film.key === filmParam) ??
+				(week == null ? null : filmFromDays(filmParam, week)));
+	const openKey = openFilm?.key;
+	const horizon =
+		week == null
+			? null
+			: publishedUntil([{ date: data.date, cinemas: data.cinemas }, ...week]);
 	const view = !data.isToday
 		? "cinema"
 		: openKey != null
@@ -106,13 +121,13 @@ function Home() {
 		});
 
 	useEffect(() => {
-		if (filmParam != null && openKey == null) {
+		if (filmParam != null && openKey == null && !upcoming.isPending) {
 			navigate({
 				search: (previous) => withFilm(previous, undefined),
 				replace: true,
 			});
 		}
-	}, [filmParam, openKey, navigate]);
+	}, [filmParam, openKey, upcoming.isPending, navigate]);
 
 	const closeFilm = () => {
 		setVisitView("film");
@@ -216,7 +231,12 @@ function Home() {
 						<FilmGallery
 							films={films}
 							query={query}
-							openKey={openKey}
+							open={openFilm}
+							horizon={horizon}
+							coming={
+								week == null || openKey == null ? [] : filmDays(openKey, week)
+							}
+							weekStatus={upcoming.status}
 							onOpen={setFilm}
 							unavailable={unavailable}
 							now={now}

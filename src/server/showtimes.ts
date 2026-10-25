@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
+import type { ProgrammeSnapshot } from "#/lib/cinemas";
 import {
 	dateInRome,
 	daysBetween,
@@ -9,6 +10,11 @@ import {
 } from "#/lib/time";
 import { cinemas } from "#/server/cinemas";
 import { runInBackground } from "#/server/run-in-background";
+
+const toDay = (programme: ProgrammeSnapshot) => ({
+	date: programme.date,
+	cinemas: programme.listings,
+});
 
 export const getShowtimes = createServerFn({ method: "GET" })
 	.validator((input: { date?: string }) => {
@@ -37,3 +43,12 @@ export const getShowtimes = createServerFn({ method: "GET" })
 			cinemas: programme.listings,
 		};
 	});
+
+export const getUpcoming = createServerFn({ method: "GET" }).handler(
+	async () => {
+		const programmes = await cinemas.getUpcomingProgrammes(
+			runInBackground(getRequest()),
+		);
+		return programmes.map(toDay);
+	},
+);

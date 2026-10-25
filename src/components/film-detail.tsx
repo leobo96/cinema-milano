@@ -1,18 +1,23 @@
 import { cn } from "cn";
-import { ArrowUpRight, XIcon } from "lucide-react";
+import { XIcon } from "lucide-react";
 import { type PointerEvent, useEffect, useRef, useState } from "react";
 import { Poster } from "#/components/poster";
-import { ShowTime } from "#/components/show-time";
+import { ScreeningRow } from "#/components/screening-row";
 import {
 	Sheet,
 	SheetClose,
 	SheetContent,
 	SheetTitle,
 } from "#/components/ui/sheet";
-import { VersionTag } from "#/components/version-tag";
 import { useMediaQuery } from "#/hooks/use-media-query";
 import { capture } from "#/lib/analytics";
-import { cinemaCount, type FilmGroup, nextScreening } from "#/lib/cinemas";
+import {
+	cinemaCount,
+	type FilmDay,
+	type FilmGroup,
+	filmSections,
+} from "#/lib/cinemas";
+import { weekdayAndDay } from "#/lib/time";
 import { m } from "#/paraglide/messages";
 
 const DISMISS_DISTANCE_PX = 90;
@@ -26,14 +31,26 @@ type Drag = { startY: number; lastY: number; lastTime: number; speed: number };
 export function FilmDetail({
 	film,
 	now,
+	horizon,
+	coming,
+	weekStatus,
 	onClose,
 }: {
 	film: FilmGroup | null;
 	now: string | null;
+	/** The last published day (YYYY-MM-DD), once the week has loaded. */
+	horizon: string | null;
+	/** The film's coming days, once the week has loaded. */
+	coming: FilmDay[];
+	weekStatus: "pending" | "error" | "success";
 	onClose: () => void;
 }) {
 	const [shown, setShown] = useState(film);
-	if (film != null && film !== shown) setShown(film);
+	const [expanded, setExpanded] = useState(false);
+	if (film != null && film !== shown) {
+		setShown(film);
+		setExpanded(false);
+	}
 	const isWide = useMediaQuery("(min-width: 640px)");
 	const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
 	const sheetRef = useRef<HTMLDivElement>(null);
@@ -97,7 +114,7 @@ export function FilmDetail({
 		}, DISMISS_MS);
 	};
 
-	const soonest = shown == null ? null : nextScreening(shown.screenings, now);
+	const sections = shown == null ? [] : filmSections(shown.screenings, coming);
 
 	return (
 		<Sheet open={film != null} onOpenChange={(open) => !open && onClose()}>
@@ -118,7 +135,14 @@ export function FilmDetail({
 				className={cn(
 					"gap-0 border-white/70 bg-[rgba(242,242,247,0.86)] shadow-[0_-8px_40px_rgba(0,0,0,0.12)] backdrop-blur-[28px] backdrop-saturate-[180%] data-[state=closed]:duration-300 data-[state=open]:duration-300 dark:border-white/15 dark:bg-[rgba(28,28,30,0.86)]",
 					"motion-reduce:data-[state=closed]:fade-out-0 motion-reduce:data-[state=closed]:slide-out-to-bottom-0 motion-reduce:data-[state=closed]:slide-out-to-right-0 motion-reduce:data-[state=open]:fade-in-0 motion-reduce:data-[state=open]:slide-in-from-bottom-0 motion-reduce:data-[state=open]:slide-in-from-right-0",
-					isWide ? "w-[420px] sm:max-w-none" : "max-h-[88dvh] rounded-t-[22px]",
+					isWide
+						? "w-[420px] sm:max-w-none"
+						: cn(
+								"rounded-t-[22px] transition-[max-height] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+								expanded
+									? "max-h-[calc(100dvh-72px)]"
+									: "max-h-[calc(100dvh-184px)]",
+							),
 				)}
 			>
 				{!isWide && (
@@ -146,83 +170,68 @@ export function FilmDetail({
 							<Poster
 								cover={shown.cover}
 								lazy={false}
-								className="h-[72px] w-12 rounded-lg outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10"
+								className="h-24 w-16 rounded-[10px] outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10"
 							/>
 							<div className="min-w-0 flex-1">
 								<SheetTitle className="text-[22px] leading-7 font-bold tracking-tight text-pretty break-words">
 									{shown.title}
 								</SheetTitle>
-								<p className="text-muted-foreground text-[15px] leading-5">
-									{m.film_detail_cinemas_today({ count: shownCinemas })}
-								</p>
+								{horizon != null && (
+									<p className="text-muted-foreground text-[15px] leading-5">
+										{m.film_detail_published_until({
+											day: weekdayAndDay(horizon),
+										})}
+									</p>
+								)}
 							</div>
-							<SheetClose className="bg-secondary text-muted-foreground hover:text-foreground flex size-11 flex-none items-center justify-center rounded-full transition-colors">
+							<SheetClose className="bg-secondary text-muted-foreground hover:text-foreground flex size-11 flex-none items-center justify-center self-start rounded-full transition-colors">
 								<XIcon aria-hidden className="size-5" />
 								<span className="sr-only">{m.film_detail_close()}</span>
 							</SheetClose>
 						</header>
-						<ul className="bg-card mx-4 mb-[max(env(safe-area-inset-bottom),1rem)] min-h-0 divide-y divide-border overflow-y-auto rounded-[14px]">
-							{shown.screenings.map((screening) => {
-								const next = soonest?.film === screening ? soonest.time : null;
+						<div
+							onScroll={(event) =>
+								setExpanded(event.currentTarget.scrollTop > 0)
+							}
+							className="min-h-0 overflow-y-auto px-4 pb-[max(env(safe-area-inset-bottom),1rem)]"
+						>
+							{sections.map((section) => {
+								const label =
+									section.date == null
+										? m.film_detail_today()
+										: weekdayAndDay(section.date);
 								return (
-									<li
-										key={`${screening.cinemaId}|${screening.tags.join()}|${screening.times.join()}`}
-										className="px-4 pt-3"
-									>
-										<div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-											<h3 className="min-w-0 text-[17px] leading-[22px] font-semibold text-pretty break-words">
-												{screening.cinemaName}
-											</h3>
-											{screening.neighbourhood !== "" && (
-												<span className="text-muted-foreground text-[13px]">
-													{screening.neighbourhood}
-												</span>
-											)}
-											{screening.tags.map((tag) => (
-												<VersionTag key={tag} tag={tag} />
-											))}
-										</div>
-										<ul
-											aria-label={m.film_times_label({ title: shown.title })}
-											className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-2"
-										>
-											{screening.times.map((time) => (
-												<ShowTime
-													key={time}
-													time={time}
-													now={now}
-													next={next}
-													pill
+									<section key={section.date ?? "today"} aria-label={label}>
+										<h3 className="text-muted-foreground px-4 pt-4 pb-2 text-[13px] leading-[18px] font-semibold tracking-[0.02em] uppercase first:pt-0">
+											{label}
+										</h3>
+										<ul className="bg-card divide-border divide-y overflow-hidden rounded-2xl">
+											{section.screenings.map(({ first, ...screening }) => (
+												<ScreeningRow
+													key={`${screening.cinemaId}|${screening.tags.join()}|${screening.times.join()}`}
+													screening={screening}
+													filmKey={shown.key}
+													title={shown.title}
+													now={section.date == null ? now : null}
+													first={first}
 												/>
 											))}
 										</ul>
-										{screening.ticketUrl != null ? (
-											<a
-												href={screening.ticketUrl}
-												onClick={() =>
-													capture("booking_link_opened", {
-														cinema_id: screening.cinemaId,
-														film_key: shown.key,
-														scope: screening.scope,
-													})
-												}
-												target="_blank"
-												rel="noreferrer"
-												className="text-primary-ink inline-flex min-h-11 items-center gap-1 text-[15px] font-semibold"
-											>
-												{m.cinema_tickets()}
-												<ArrowUpRight aria-hidden className="size-4" />
-												<span className="sr-only">{m.cinema_new_tab()}</span>
-											</a>
-										) : (
-											<p className="text-muted-foreground flex min-h-11 items-center text-[13px]">
-												{m.film_detail_no_booking()}
-											</p>
-										)}
-									</li>
+									</section>
 								);
 							})}
-						</ul>
+							{weekStatus === "pending" && (
+								<div
+									aria-hidden
+									className="bg-card mt-4 h-[104px] animate-pulse rounded-2xl motion-reduce:animate-none"
+								/>
+							)}
+							{weekStatus === "error" && (
+								<output className="text-muted-foreground block px-6 pt-6 text-center text-[15px] leading-5">
+									{m.film_detail_week_unavailable()}
+								</output>
+							)}
+						</div>
 					</>
 				)}
 			</SheetContent>
