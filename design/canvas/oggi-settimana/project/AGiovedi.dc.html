@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Settimana, giovedì parziale</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#a65300}a:hover{color:#7a3d00}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #f2f2f7; color: #111114; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<div style="padding: 56px 16px 0">
+<h1 style="margin: 0; font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.025em">Settimana</h1>
+<h2 style="margin: 20px 0 4px; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.025em">Giovedì 29 ottobre</h2>
+<p style="margin: 0 0 12px; font-size: 13px; line-height: 18px; color: #6e6e73">Parziale: quasi tutti i cinema cambiano programma il giovedì.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 0 16px">
+<sc-for list="{{films}}" as="film" hint-placeholder-count="3">
+<div style="display: flex; gap: 12px; background: #ffffff; border-radius: 16px; padding: 14px 16px">
+<div style="width: 52px; height: 78px; flex-shrink: 0; border-radius: 10px; background: {{film.color}}"></div>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0; flex-grow: 1">
+<div style="font-size: 17px; line-height: 22px; font-weight: 600">{{film.title}}</div>
+<sc-for list="{{film.screenings}}" as="s" hint-placeholder-count="1">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; line-height: 18px; font-weight: 600; color: #6e6e73">{{s.cinema}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{s.times}}" as="t" hint-placeholder-count="1">
+<button type="button" style="appearance: none; border: 0; border-radius: 9999px; background: #ececf1; color: #111114; padding: 6px 11px; font-size: 15px; line-height: 20px; font-weight: 600; font-family: inherit; font-variant-numeric: tabular-nums">{{t}}</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+<nav aria-label="Giorni della settimana" style="position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 10px 8px 30px; background: rgba(242, 242, 247, 0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid #e3e3e8">
+<sc-for list="{{days}}" as="day" hint-placeholder-count="7">
+<button type="button" aria-label="{{day.label}}" style="appearance: none; border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; font-family: inherit; color: #111114; min-height: 64px">
+<span style="font-size: 12px; line-height: 14px; font-weight: 600; letter-spacing: 0.04em; color: #6e6e73">{{day.wd}}</span>
+<sc-if value="{{day.sel}}" hint-placeholder-val="{{false}}"><span style="width: 36px; height: 36px; border-radius: 9999px; background: #f28b00; color: #1f1300; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums">{{day.n}}</span></sc-if>
+<sc-if value="{{day.fullPlain}}" hint-placeholder-val="{{true}}"><span style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums">{{day.n}}</span></sc-if>
+<sc-if value="{{day.todayPlain}}" hint-placeholder-val="{{false}}"><span style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; color: #a65300; font-variant-numeric: tabular-nums">{{day.n}}</span></sc-if>
+<sc-if value="{{day.partPlain}}" hint-placeholder-val="{{false}}"><span style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 400; color: #6e6e73; font-variant-numeric: tabular-nums">{{day.n}}</span></sc-if>
+<sc-if value="{{day.full}}" hint-placeholder-val="{{true}}"><span style="width: 5px; height: 5px; border-radius: 9999px; background: #f28b00"></span></sc-if>
+<sc-if value="{{day.part}}" hint-placeholder-val="{{false}}"><span style="width: 5px; height: 5px; box-sizing: border-box; border-radius: 9999px; border: 1.5px solid #6e6e73"></span></sc-if>
+</button>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const selected = 29;
+const days = [
+["DOM", 25, "Domenica 25 ottobre, oggi", true, true],
+["LUN", 26, "Lunedì 26 ottobre", false, true],
+["MAR", 27, "Martedì 27 ottobre", false, true],
+["MER", 28, "Mercoledì 28 ottobre", false, true],
+["GIO", 29, "Giovedì 29 ottobre, programmazione parziale", false, false],
+["VEN", 30, "Venerdì 30 ottobre, programmazione parziale", false, false],
+["SAB", 31, "Sabato 31 ottobre, programmazione parziale", false, false]
+].map(([wd, n, label, today, full]) => {
+const sel = n === selected;
+return { wd, n, label, sel, full, part: !full,
+todayPlain: !sel && today, fullPlain: !sel && !today && full, partPlain: !sel && !full };
+});
+return {
+days,
+films: [
+{ title: "The Invite – Il piacere è tutto nostro", color: "#b3b8a6", screenings: [
+{ cinema: "Stella", times: ["15:30", "21:00"] }
+] },
+{ title: "The Fog", color: "#a6aab3", screenings: [
+{ cinema: "Arlecchino", times: ["19:00"] }
+] },
+{ title: "Ozzy & Black Sabbath: Back to the Beginning", color: "#b0a6a6", screenings: [
+{ cinema: "Ducale", times: ["21:15"] }
+] }
+]
+};
+}
+}
+</script>
+</body>
+</html>

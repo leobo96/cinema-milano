@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Esplora cinema</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#a65300}a:hover{color:#7a3d00}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+.pill{position:relative}.pill::before{content:"";position:absolute;inset:-6px -3px}.hit{position:relative}.hit::before{content:"";position:absolute;inset:-7px}:focus-visible{outline:2px solid #111114;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #f2f2f7; color: #111114; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<header style="position: absolute; left: 0; right: 0; top: 0; height: {{displayHeight}}; box-sizing: border-box; padding: 40px 24px 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 8px; opacity: {{displayOpacity}}; transition: opacity 200ms ease-out">
+<h1 style="margin: 0; font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.025em">Esplora cinema</h1>
+<p style="margin: 0; font-size: 17px; line-height: 22px; color: #6e6e73">9 cinema, programma di oggi</p>
+</header>
+<a href="Oggi.dc.html" aria-label="Torna a Oggi" style="position: absolute; left: 8px; top: 50px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #111114; z-index: 3">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+</a>
+<sc-if value="{{expanded}}" hint-placeholder-val="{{false}}">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 96px; box-sizing: border-box; padding-bottom: 12px; display: flex; align-items: flex-end; justify-content: center; background: rgba(242, 242, 247, 0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid #e3e3e8; z-index: 2">
+<span style="font-size: 17px; line-height: 22px; font-weight: 600">Esplora cinema</span>
+</div>
+</sc-if>
+<div onScroll="{{onScroll}}" style="position: absolute; left: 0; right: 0; bottom: 0; top: {{panelTop}}; overflow-y: auto; transition: top 350ms cubic-bezier(0.22, 1, 0.36, 1); padding: 4px 16px 120px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{cinemas}}" as="c" hint-placeholder-count="3">
+<section aria-label="{{c.name}}" style="flex-shrink: 0; background: #ffffff; border-radius: 16px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 8px; padding: 12px 16px">
+<a href="CinemaSettimana.dc.html" style="flex-grow: 1; min-width: 0; display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; min-height: 44px">
+<span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 9999px; background: #ececf1; color: #6e6e73; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600">{{c.initial}}</span>
+<span style="display: flex; flex-direction: column; min-width: 0">
+<span style="font-size: 17px; line-height: 22px; font-weight: 600">{{c.name}}</span>
+<span style="font-size: 13px; line-height: 18px; color: #6e6e73">{{c.areaLine}}</span>
+</span>
+<span aria-hidden="true" style="margin-left: auto; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6e6e73" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 1px; background: #e3e3e8; border-top: 1px solid #e3e3e8">
+<sc-for list="{{c.films}}" as="f" hint-placeholder-count="2">
+<div style="background: #ffffff; padding: 12px 16px; display: flex; gap: 12px; align-items: flex-start">
+<img src="{{f.cover}}" alt="" style="width: 32px; height: 48px; flex-shrink: 0; object-fit: cover; border-radius: 5px; background: #e3e3e8">
+<div style="display: flex; flex-direction: column; gap: 8px; flex-grow: 1; min-width: 0">
+<span style="font-size: 15px; line-height: 20px; font-weight: 600">{{f.title}}<sc-if value="{{f.vo}}" hint-placeholder-val="{{false}}"><span title="Versione originale" style="margin-left: 6px; font-size: 12px; line-height: 18px; font-weight: 600; color: #111114; background: #ececf1; border-radius: 5px; padding: 0 6px; vertical-align: 1px">V.O.<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)"> (versione originale)</span></span></sc-if></span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{f.times}}" as="t" hint-placeholder-count="2">
+<button type="button" class="pill" onClick="{{t.onTap}}" aria-pressed="{{t.pressed}}" aria-label="{{t.aria}}" style="appearance: none; border: 0; cursor: pointer; border-radius: 9999px; background: {{t.bg}}; color: {{t.fg}}; padding: 6px 11px; font-family: inherit; font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; transition: background 150ms ease-out, color 150ms ease-out">{{t.label}}<sc-if value="{{t.added}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left: 4px; vertical-align: -1px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if></button>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+<sc-if value="{{c.first}}" hint-placeholder-val="{{false}}">
+<p style="margin: 12px 0; padding-left: 16px; display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: #6e6e73; flex-shrink: 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Tocca un orario per aggiungerlo al calendario</p>
+</sc-if>
+</sc-for>
+</div>
+<span role="status" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{liveMsg}}</span>
+<sc-if value="{{calendarOnly}}" hint-placeholder-val="{{false}}">
+<button type="button" onClick="{{onAdd}}" style="appearance: none; border: 0; cursor: pointer; font-family: inherit; position: absolute; left: 16px; right: 16px; bottom: 28px; min-height: 56px; padding: 0 16px; border-radius: 9999px; background: #f28b00; color: #1f1300; font-weight: 600; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16); z-index: 4"><sc-if value="{{added}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if><sc-if value="{{notAdded}}" hint-placeholder-val="{{true}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg></sc-if><span style="display: flex; flex-direction: column; align-items: flex-start; min-width: 0; line-height: 1.2"><span style="white-space: nowrap">{{ctaLabel}}</span><span style="display: flex; max-width: 100%; font-size: 13px; font-weight: 500; opacity: 0.85; white-space: nowrap"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis">{{ctaFilm}}</span><span style="flex-shrink: 0">&nbsp;· {{ctaWhen}}</span></span></span></button>
+</sc-if>
+<sc-if value="{{withTickets}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; left: 16px; right: 16px; bottom: 28px; display: flex; gap: 10px; z-index: 4">
+<a href="#" target="_blank" rel="noopener" style="flex-shrink: 0; min-height: 56px; box-sizing: border-box; padding: 0 12px 0 18px; border-radius: 9999px; background: #ffffff; color: #111114; border: 1px solid #e3e3e8; display: flex; align-items: center; gap: 4px; font-size: 17px; font-weight: 600; text-decoration: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12)">Biglietti<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">(si apre in una nuova scheda)</span></a>
+<button type="button" onClick="{{onAdd}}" style="appearance: none; border: 0; cursor: pointer; font-family: inherit; flex-grow: 1; min-width: 0; min-height: 56px; box-sizing: border-box; padding: 0 12px; border-radius: 9999px; background: #f28b00; color: #1f1300; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; font-weight: 600; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16)"><sc-if value="{{added}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if><span style="display: flex; flex-direction: column; align-items: flex-start; min-width: 0; line-height: 1.2"><span style="white-space: nowrap">{{ctaLabel}}</span><span style="display: flex; max-width: 100%; font-size: 13px; font-weight: 500; opacity: 0.85; white-space: nowrap"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis">{{ctaFilm}}</span><span style="flex-shrink: 0">&nbsp;· {{ctaWhen}}</span></span></span></button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"expanded":{"editor":"boolean","default":false},"pick":{"editor":"text","default":""},"$preview":{"width":390,"height":844}}'>
+const covers = {"Fatherland": "/_blob/597fc27da817c26cd2811de64adade96", "Ragione e sentimento": "/_blob/9139dbc38ce245748deca731c6a95180", "Je so' pazzo": "/_blob/8251d2b981f0e142c7e996a1c3a22d19", "Naza": "/_blob/b71c44f42a8d3b8ac0e0e3a0521e95a9", "Digger": "/_blob/3c0cebc36b60f023265f920d792ad054", "L'estranea": "/_blob/9ac0df51b70ceaee0429f6113e87a939", "Caro mondo crudele": "/_blob/e141adc0dee2fdab714f32ec8a71e07a", "Zustissia": "/_blob/6ad8f98afb051e1bf9aa34edf7d8190b", "Klara e il sole": "/_blob/9663d80e2cd68ddc688b274e2e35c5f0", "Ritorno a Buenos Aires": "/_blob/2ffd54139ad599830ef41f9a185e7826"};
+const originalVersion = new Set(["Fatherland"]);
+const withCovers = (x) => Array.isArray(x) ? x.map(withCovers) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([key, value]) => [key, withCovers(value)]).concat(typeof x.title === "string" ? [["cover", covers[x.title] || ""], ["vo", originalVersion.has(x.title)]] : [])) : x;
+class Component extends DCLogic {
+renderVals() {
+return withCovers(this.renderBase());
+}
+renderBase() {
+const DISPLAY_HEIGHT = 320;
+const COMPACT_HEIGHT = 96;
+const expanded = (this.state && this.state.expanded) ?? this.props.expanded ?? false;
+const pick = (this.state && this.state.pick) ?? this.props.pick ?? "";
+const addedKeys = (this.state && this.state.added) ?? [];
+const pill = (key, label, next) => {
+const on = key === pick;
+return { label, added: addedKeys.includes(key), aria: key.split("|").reverse().join(", ") + (addedKeys.includes(key) ? ", aperto nel calendario" : ""), pressed: on ? "true" : "false", bg: on ? "#f28b00" : "#ececf1", fg: on ? "#1f1300" : "#111114", onTap: () => this.setState({ pick: on ? "" : key }) };
+};
+const withPills = (cinemas) => cinemas.map((c, index) => {
+const next = c.films.flatMap((f) => f.times).sort()[0];
+return { ...c, first: index === 0, areaLine: c.area + (c.booking ? "" : " · Nessuna prenotazione online"), films: c.films.map((f) => ({ ...f, times: f.times.map((t) => pill(c.name + "|" + f.title + "|" + t, t, t === next)) })) };
+});
+const dayShort = (label) => (/^oggi/i.test(label) ? "oggi" : label.slice(0, 3).toLowerCase() + " " + (label.match(/\d+/) || [""])[0]);
+const [p0, p1, p2, p3] = pick.split("|");
+const ctaFilm = pick ? p1 : "";
+const ctaWhen = pick ? "oggi, " + p2 : "";
+const pickAdded = pick !== "" && addedKeys.includes(pick);
+const pickBookable = pick !== "" && new Set(["Cinema Ducale"]).has(p0);
+
+return {
+hasPick: pick !== "",
+calendarOnly: pick !== "" && !pickBookable,
+withTickets: pickBookable,
+ctaFilm,
+ctaWhen,
+added: pickAdded,
+notAdded: !pickAdded,
+ctaLabel: pickAdded ? "Aperto nel calendario" : "Aggiungi al calendario",
+liveMsg: pickAdded ? "Aperto nel calendario: " + ctaFilm + ", " + ctaWhen : "",
+onAdd: () => this.setState({ added: pickAdded ? addedKeys : [...addedKeys, pick], opened: ((this.state && this.state.opened) ?? 0) + 1 }),
+expanded,
+displayHeight: DISPLAY_HEIGHT + "px",
+panelTop: (expanded ? COMPACT_HEIGHT : DISPLAY_HEIGHT) + "px",
+displayOpacity: expanded ? 0 : 1,
+onScroll: (event) => {
+const y = event.currentTarget.scrollTop;
+if (!expanded && y > DISPLAY_HEIGHT * 0.5) this.setState({ expanded: true });
+if (expanded && y <= 0) this.setState({ expanded: false });
+},
+cinemas: withPills([
+{ name: "Cinema Eliseo", initial: "El", area: "Porta Romana", booking: false, films: [
+{ title: "Fatherland", times: ["19:25", "21:30"] },
+{ title: "Ragione e sentimento", times: ["19:05", "21:30"] },
+{ title: "Je so' pazzo", times: ["19:25", "21:30"] }
+] },
+{ name: "Cinema Ducale", initial: "Du", area: "Sempione", booking: true, films: [
+{ title: "L'estranea", times: ["19:20", "21:30"] },
+{ title: "Je so' pazzo", times: ["19:25", "21:40"] }
+] },
+{ name: "Cinema Mexico", initial: "Me", area: "Navigli", booking: false, films: [
+{ title: "Caro mondo crudele", times: ["19:00"] },
+{ title: "Zustissia", times: ["21:00"] }
+] }
+])
+};
+}
+}
+</script>
+</body>
+</html>

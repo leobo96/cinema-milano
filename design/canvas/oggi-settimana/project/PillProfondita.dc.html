@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Orari con profondità</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+:focus-visible{outline:2px solid #111114;outline-offset:2px}
+.pill{appearance:none;border:0;cursor:pointer;position:relative;border-radius:9999px;padding:6px 11px;font-family:inherit;font-size:15px;line-height:20px;font-weight:600;font-variant-numeric:tabular-nums;color:#111114;transition:transform 120ms ease-out,box-shadow 120ms ease-out,background 150ms ease-out}
+.pill::before{content:"";position:absolute;inset:-6px -3px}
+.pill[aria-pressed="true"]{color:#1f1300}
+.flat .pill{background:#ececf1}
+.flat .pill[aria-pressed="true"]{background:#f28b00}
+.soft .pill{background:#ffffff;box-shadow:0 0 0 1px #e3e3e8,0 1px 2px rgba(0,0,0,0.06),0 3px 8px rgba(0,0,0,0.06)}
+.soft .pill:active{transform:scale(0.96);box-shadow:0 0 0 1px #e3e3e8}
+.soft .pill[aria-pressed="true"]{background:#f28b00;box-shadow:inset 0 1px 2px rgba(0,0,0,0.18)}
+.key .pill{background:#ececf1;box-shadow:0 2px 0 #c7c7cc}
+.key .pill:active{transform:translateY(2px);box-shadow:0 0 0 #c7c7cc}
+.key .pill[aria-pressed="true"]{background:#f28b00;transform:translateY(2px);box-shadow:0 0 0 #a65300}
+.hard .pill{background:#ffffff;box-shadow:0 0 0 1.5px #111114,2px 2px 0 #111114}
+.hard .pill:active{transform:translate(2px,2px);box-shadow:0 0 0 1.5px #111114}
+.hard .pill[aria-pressed="true"]{background:#f28b00;transform:translate(2px,2px);box-shadow:0 0 0 1.5px #111114}
+.glass .pill{background:linear-gradient(180deg,#ffffff 0%,#ececf1 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.9),0 0 0 0.5px rgba(0,0,0,0.1),0 1px 3px rgba(0,0,0,0.12)}
+.glass .pill:active{transform:scale(0.96);box-shadow:inset 0 1px 0 rgba(255,255,255,0.9),0 0 0 0.5px rgba(0,0,0,0.1)}
+.glass .pill[aria-pressed="true"]{background:linear-gradient(180deg,#ffa53a 0%,#f28b00 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 0 0 0.5px rgba(0,0,0,0.12),0 1px 3px rgba(0,0,0,0.18)}
+.started{padding:6px 11px;font-size:15px;line-height:20px;color:#6e6e73;text-decoration:line-through;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion: reduce){.pill{transition:none}}
+</style>
+</helmet>
+<div style="width: 2190px; height: 1010px; box-sizing: border-box; padding: 40px; background: #ffffff; color: #111114; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; display: grid; grid-template-columns: repeat(5, 390px); gap: 40px">
+<sc-for list="{{variants}}" as="v" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-height: 62px">
+<span style="font-size: 17px; line-height: 22px; font-weight: 600">{{v.name}}</span>
+<span style="font-size: 13px; line-height: 18px; color: #6e6e73">{{v.note}}</span>
+</div>
+<div class="{{v.cls}}" style="width: 390px; height: 430px; box-sizing: border-box; border-radius: 16px; border: 1px solid #e3e3e8; background: #f2f2f7; padding: 20px 16px; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{v.days}}" as="day" hint-placeholder-count="2">
+<h3 style="margin: 10px 0 0; padding-left: 16px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: #6e6e73">{{day.label}}</h3>
+<div style="display: flex; flex-direction: column; gap: 1px; background: #e3e3e8; border-radius: 16px; overflow: hidden">
+<sc-for list="{{day.rows}}" as="r" hint-placeholder-count="2">
+<div style="background: #ffffff; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 9999px; background: #ececf1; color: #6e6e73; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">{{r.initial}}</span><span style="font-size: 15px; line-height: 20px; font-weight: 600">{{r.cinema}}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{r.started}}" as="t" hint-placeholder-count="0"><span class="started">{{t}}</span></sc-for>
+<sc-for list="{{r.times}}" as="t" hint-placeholder-count="2"><button type="button" class="pill" onClick="{{t.onTap}}" aria-pressed="{{t.pressed}}" aria-label="{{t.aria}}">{{t.label}}</button></sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{v.ref}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<img src="{{v.ref}}" alt="{{v.refAlt}}" style="width: 180px; height: 390px; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid #e3e3e8; box-sizing: border-box">
+<span style="font-size: 13px; line-height: 18px; color: #6e6e73">{{v.refAlt}}</span>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2190,"height":1010}}'>
+class Component extends DCLogic {
+renderVals() {
+const picks = (this.state && this.state.picks) || {};
+const days = (cls) => {
+const pick = picks[cls] ?? "Lunedì 26|Eliseo|21:30";
+const pill = (key, label) => {
+const on = key === pick;
+return { label, aria: key.split("|").reverse().join(", "), pressed: on ? "true" : "false", onTap: () => this.setState({ picks: { ...picks, [cls]: on ? "" : key } }) };
+};
+return [
+{ label: "Oggi", rows: [
+{ cinema: "Cinema Eliseo", short: "Eliseo", initial: "El", started: ["15:00", "17:25"], times: ["19:25", "21:30"] },
+{ cinema: "Cinema Mexico", short: "Mexico", initial: "Me", started: [], times: ["21:00"] }
+] },
+{ label: "Lunedì 26", rows: [
+{ cinema: "Cinema Eliseo", short: "Eliseo", initial: "El", started: [], times: ["15:00", "17:25", "19:25", "21:30"] },
+{ cinema: "Noise Cinemino", short: "Cinemino", initial: "Ci", started: [], times: ["15:00"] }
+] }
+].map((day) => ({ ...day, rows: day.rows.map((row) => ({ ...row, times: row.times.map((t) => pill(day.label + "|" + row.short + "|" + t, t)) })) }));
+};
+const variant = (cls, name, note, ref, refAlt) => ({ cls, name, note, ref, refAlt, days: days(cls) });
+return {
+variants: [
+variant("flat", "0 · Oggi: piatto", "Grigio pieno, nessuna ombra. Si distingue dagli orari iniziati solo per il fondo", "", ""),
+variant("soft", "1 · Rilievo morbido", "Pill bianca con bordo sottile e ombra corta: sembra appoggiata sulla riga. Premuta si abbassa", "/_blob/a866ebc877398159822bdca803529b0f", "IMDb: orari bianchi in rilievo leggero"),
+variant("key", "2 · Tasto", "Grigio con un bordo inferiore di 2px, come un tasto. Premuto scende e perde il bordo", "/_blob/9d6d48bcdb4361da594e3a1bdfaede30", "Swiggy: fasce orarie come tessere sollevate"),
+variant("hard", "3 · Ombra netta", "Bordo e ombra Ink sfalsata: molto tattile, ma più rumoroso del resto dell'app", "/_blob/c5ad8c379dd0b3800b4621a4c478f2f0", "Vocabulary: pill con ombra piena sfalsata"),
+variant("glass", "4 · Vetro", "Sfumatura dall'alto, riflesso interno e ombra breve, come i controlli iOS. Premuta si stringe", "/_blob/16e434dd835f2ad59cc16f4ae4cee11b", "Places: pill chiare con ombra morbida")
+]
+};
+}
+}
+</script>
+</body>
+</html>

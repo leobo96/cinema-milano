@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Settimana nel film</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#a65300}a:hover{color:#7a3d00}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #f2f2f7; color: #111114; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<div aria-hidden="true" style="padding: 56px 16px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="height: 250px; border-radius: 10px; background: #e3e3e8"></div>
+<div style="height: 250px; border-radius: 10px; background: #e3e3e8"></div>
+<div style="height: 250px; border-radius: 10px; background: #e3e3e8"></div>
+<div style="height: 250px; border-radius: 10px; background: #e3e3e8"></div>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0, 0, 0, 0.32)"></div>
+<section role="dialog" aria-label="Fatherland" style="position: absolute; left: 0; right: 0; bottom: 0; top: 96px; background: #f2f2f7; border-radius: 16px 16px 0 0; padding: 8px 16px 34px; display: flex; flex-direction: column; gap: 16px">
+<div style="width: 36px; height: 5px; border-radius: 9999px; background: #c7c7cc; align-self: center"></div>
+<div style="display: flex; gap: 12px; align-items: flex-end">
+<div style="width: 64px; height: 96px; flex-shrink: 0; border-radius: 10px; background: #e3e3e8"></div>
+<div style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1">
+<h2 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.025em">Fatherland</h2>
+<div style="font-size: 13px; line-height: 18px; color: #6e6e73">Programmazione fino a mercoledì 28</div>
+</div>
+<button type="button" aria-label="Chiudi" style="appearance: none; border: 0; width: 30px; height: 30px; border-radius: 9999px; background: #e3e3e8; color: #6e6e73; display: flex; align-items: center; justify-content: center; padding: 0; align-self: flex-start">
+<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg>
+</button>
+</div>
+<sc-for list="{{days}}" as="day" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; padding-left: 16px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: #6e6e73">{{day.label}}</h3>
+<div style="display: flex; flex-direction: column; gap: 1px; background: #e3e3e8; border-radius: 16px; overflow: hidden">
+<sc-for list="{{day.screenings}}" as="s" hint-placeholder-count="3">
+<div style="background: #ffffff; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: baseline; gap: 6px">
+<span style="font-size: 15px; line-height: 20px; font-weight: 600">{{s.cinema}}</span>
+<span style="font-size: 13px; line-height: 18px; color: #6e6e73">{{s.area}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{s.times}}" as="t" hint-placeholder-count="2">
+<button type="button" style="appearance: none; border: 0; border-radius: 9999px; background: #ececf1; color: #111114; padding: 6px 11px; font-size: 15px; line-height: 20px; font-weight: 600; font-family: inherit; font-variant-numeric: tabular-nums">{{t}}</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+days: [
+{ label: "Lunedì 26", screenings: [
+{ cinema: "Cinema Eliseo", area: "Porta Romana", times: ["15:00", "17:25", "19:25", "21:30"] },
+{ cinema: "Cinema Mexico", area: "Navigli", times: ["17:15"] },
+{ cinema: "Noise Cinemino", area: "Isola", times: ["15:00"] },
+{ cinema: "Arlecchino", area: "Duomo", times: ["15:00"] }
+] },
+{ label: "Martedì 27", screenings: [
+{ cinema: "Cinema Eliseo", area: "Porta Romana", times: ["15:00", "17:25", "19:25", "21:30"] },
+{ cinema: "Cinema Mexico", area: "Navigli", times: ["17:15"] },
+{ cinema: "Noise Cinemino", area: "Isola", times: ["17:00"] }
+] }
+]
+};
+}
+}
+</script>
+</body>
+</html>

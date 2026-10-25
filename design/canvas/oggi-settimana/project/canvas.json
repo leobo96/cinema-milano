@@ -1,0 +1,339 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-10-25T16:00:00Z"
+  },
+  "title": "Pianifica la settimana",
+  "launch": {
+    "view": "canvas",
+    "page": "design"
+  },
+  "pages": [
+    {
+      "id": "design",
+      "name": "Design"
+    },
+    {
+      "id": "esplorazione",
+      "name": "Archivio"
+    }
+  ],
+  "boards": {
+    "Oggi.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Oggi (default) · display compatto",
+      "page": "design",
+      "is_interactive": true
+    },
+    "Settimana.dc.html": {
+      "x": 0,
+      "y": 2200,
+      "w": 390,
+      "h": 844,
+      "title": "Settimana · prima versione",
+      "page": "esplorazione",
+      "is_interactive": true
+    },
+    "FilmSettimana.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Film: i prossimi giorni",
+      "page": "design",
+      "is_interactive": true
+    },
+    "Calendario.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Film · orario scelto, pulsante calendario",
+      "page": "design",
+      "is_interactive": true
+    },
+    "EsploraCinema.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Esplora cinema",
+      "page": "design",
+      "is_interactive": true
+    },
+    "CinemaSettimana.dc.html": {
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Cinema: la settimana",
+      "page": "design",
+      "is_interactive": true
+    },
+    "MenuAperto.dc.html": {
+      "x": 2300,
+      "y": 5600,
+      "w": 390,
+      "h": 844,
+      "title": "Menu (superato: Esplora cinema è un pulsante diretto)",
+      "page": "esplorazione",
+      "is_interactive": true
+    },
+    "SettimanaOneUI.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Settimana",
+      "page": "design",
+      "is_interactive": true
+    },
+    "BigliettiVarianti.dc.html": {
+      "x": 470,
+      "y": 2200,
+      "w": 1640,
+      "h": 880,
+      "title": "Biglietti · 4 varianti con riferimenti",
+      "page": "esplorazione"
+    },
+    "DisplayVarianti.dc.html": {
+      "x": 0,
+      "y": 3400,
+      "w": 1760,
+      "h": 1060,
+      "title": "Display di Settimana · 4 varianti con riferimenti",
+      "page": "esplorazione"
+    },
+    "SettimanaOneUIEspansa.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Settimana · lista a tutta altezza dopo lo scroll",
+      "page": "design"
+    },
+    "Main.dc.html": {
+      "x": 0,
+      "y": 1040,
+      "w": 390,
+      "h": 844,
+      "title": "A · Lunedì",
+      "page": "esplorazione"
+    },
+    "AGiovedi.dc.html": {
+      "x": 470,
+      "y": 1040,
+      "w": 390,
+      "h": 844,
+      "title": "A · Giovedì, settimana parziale",
+      "page": "esplorazione"
+    },
+    "ACalendario.dc.html": {
+      "x": 940,
+      "y": 1040,
+      "w": 390,
+      "h": 844,
+      "title": "A · Aggiungi al calendario",
+      "page": "esplorazione"
+    },
+    "B.dc.html": {
+      "x": 1410,
+      "y": 1040,
+      "w": 390,
+      "h": 844,
+      "title": "B · Tutta la settimana in una lista",
+      "page": "esplorazione"
+    },
+    "C.dc.html": {
+      "x": 1880,
+      "y": 1040,
+      "w": 390,
+      "h": 844,
+      "title": "C · La settimana dentro il film",
+      "page": "esplorazione"
+    },
+    "Riferimenti.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1764,
+      "h": 620,
+      "title": "Riferimenti (Refero, Mobbin)",
+      "page": "esplorazione"
+    },
+    "ProporzioniDisplay.dc.html": {
+      "x": 1840,
+      "y": 3400,
+      "w": 1720,
+      "h": 940,
+      "title": "Display di Settimana · 4 proporzioni (scorri ogni lista)",
+      "page": "esplorazione"
+    },
+    "CalendarioMinimo.dc.html": {
+      "x": 2350,
+      "y": 1040,
+      "w": 390,
+      "h": 844,
+      "title": "Calendario · dialogo minimo (superato)",
+      "page": "esplorazione",
+      "is_interactive": true
+    },
+    "PillVarianti.dc.html": {
+      "x": 2190,
+      "y": 2200,
+      "w": 1400,
+      "h": 980,
+      "title": "Orari · 3 varianti per aggiungere al calendario",
+      "page": "esplorazione"
+    },
+    "CalendarioDialog.dc.html": {
+      "x": 2820,
+      "y": 1040,
+      "w": 390,
+      "h": 844,
+      "title": "Calendario · dialogo (superato)",
+      "page": "esplorazione"
+    },
+    "HintVarianti.dc.html": {
+      "x": 0,
+      "y": 4700,
+      "w": 1840,
+      "h": 720,
+      "title": "Suggerimento calendario · 4 varianti",
+      "page": "esplorazione"
+    },
+    "StatiErrore.dc.html": {
+      "x": 0,
+      "y": 1360,
+      "w": 1800,
+      "h": 1010,
+      "title": "Errori e stati vuoti · 4 casi",
+      "page": "design"
+    },
+    "SettimanaRicerca.dc.html": {
+      "x": 3760,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Settimana · ricerca nella barra",
+      "page": "design",
+      "is_interactive": true
+    },
+    "SettimanaPrimaVisita.dc.html": {
+      "x": 4230,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Settimana · prima visita, suggerimento",
+      "page": "design",
+      "is_interactive": true
+    },
+    "ElementiApp.dc.html": {
+      "x": 0,
+      "y": 2760,
+      "w": 2690,
+      "h": 1010,
+      "title": "Elementi dell’app attuale · 6 casi",
+      "page": "design"
+    },
+    "PillProfondita.dc.html": {
+      "x": 0,
+      "y": 5600,
+      "w": 2190,
+      "h": 1010,
+      "title": "Orari · profondità per suggerire il tocco (4 varianti + attuale)",
+      "page": "esplorazione",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "AGiovedi.dc.html",
+    "ACalendario.dc.html",
+    "B.dc.html",
+    "C.dc.html",
+    "Riferimenti.dc.html",
+    "Oggi.dc.html",
+    "Settimana.dc.html",
+    "FilmSettimana.dc.html",
+    "Calendario.dc.html",
+    "EsploraCinema.dc.html",
+    "CinemaSettimana.dc.html",
+    "MenuAperto.dc.html",
+    "SettimanaOneUI.dc.html",
+    "SettimanaOneUIEspansa.dc.html",
+    "BigliettiVarianti.dc.html",
+    "DisplayVarianti.dc.html",
+    "ProporzioniDisplay.dc.html",
+    "CalendarioMinimo.dc.html",
+    "PillVarianti.dc.html",
+    "CalendarioDialog.dc.html",
+    "HintVarianti.dc.html",
+    "StatiErrore.dc.html",
+    "SettimanaRicerca.dc.html",
+    "SettimanaPrimaVisita.dc.html",
+    "ElementiApp.dc.html",
+    "PillProfondita.dc.html"
+  ],
+  "notes": {
+    "design": {
+      "x": 0,
+      "y": -300,
+      "text": "Oggi · Settimana · design finale",
+      "kind": "title1",
+      "maxW": 4620,
+      "page": "design"
+    },
+    "refs": {
+      "x": 0,
+      "y": -300,
+      "text": "Riferimenti",
+      "kind": "title1",
+      "maxW": 1764,
+      "page": "esplorazione"
+    },
+    "opzioni": {
+      "x": 0,
+      "y": 780,
+      "text": "Pianifica la settimana: tre opzioni",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "esplorazione"
+    },
+    "varianti": {
+      "x": 0,
+      "y": 1940,
+      "text": "Varianti esplorate",
+      "kind": "title1",
+      "maxW": 3590,
+      "page": "esplorazione"
+    },
+    "stati": {
+      "x": 0,
+      "y": 1100,
+      "text": "Errori e stati vuoti",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "design"
+    },
+    "attuale": {
+      "x": 0,
+      "y": 2500,
+      "text": "Elementi dell’app attuale",
+      "kind": "title1",
+      "maxW": 2690,
+      "page": "design"
+    },
+    "scommessa": {
+      "x": 1880,
+      "y": 900,
+      "w": 390,
+      "page": "design",
+      "text": "Scommessa: le persone usano l’app soprattutto per pianificare. Aggiungere al calendario è la prima azione; comprare il biglietto sul sito del cinema viene dopo.\n\nCi sbagliamo se i tocchi su Biglietti superano nettamente gli eventi aggiunti al calendario."
+    }
+  },
+  "designSystems": []
+}

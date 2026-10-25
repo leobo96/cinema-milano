@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Riferimenti</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#a65300}a:hover{color:#7a3d00}
+</style>
+</helmet>
+<div style="width: 1764px; height: 620px; box-sizing: border-box; padding: 40px; background: #ffffff; color: #111114; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 24px">
+<sc-for list="{{refs}}" as="ref" hint-placeholder-count="7">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<img src="{{ref.src}}" alt="{{ref.alt}}" style="width: 100%; height: 470px; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid #e3e3e8; box-sizing: border-box">
+<figcaption style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; line-height: 20px; font-weight: 600">{{ref.name}}</span>
+<span style="font-size: 13px; line-height: 18px; color: #6e6e73">{{ref.note}}</span>
+</figcaption>
+</figure>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1764,"height":620}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+refs: [
+{ name: "Givingli", note: "Un punto sotto i giorni con eventi (A)", src: "/_blob/fc452cc592fd22ab8f83a11731f759d3", alt: "Givingli: riga dei giorni con un punto sotto i giorni che hanno eventi" },
+{ name: "Joi", note: "Titolo grande, giorni passati sbiaditi (A)", src: "/_blob/24df0f3a09a2310114c94507d69fc8f5", alt: "Joi: titolo del giorno grande sopra una riga di sette giorni" },
+{ name: "MUBI GO", note: "Giorni in alto, cinema e orari sotto (A)", src: "/_blob/ec256a2ed065b8ca9516f49a48b0796f", alt: "MUBI GO: schede dei giorni sopra un elenco di cinema e orari" },
+{ name: "Pinterest TV", note: "Oggi · Domani · data; azione a destra", src: "/_blob/31fef35ae6c37586308d5dc74269f008", alt: "Pinterest TV: schede Oggi, Domani e date, con un pulsante per ogni riga" },
+{ name: "Fresha", note: "Foglio: riepilogo e due calendari", src: "/_blob/02df498a21f6955485249c9aa6ec9048", alt: "Fresha: foglio Aggiungi al calendario con Google e altro calendario" },
+{ name: "Days", note: "Aggiungi con un tocco, senza foglio", src: "/_blob/04e11663483c0c91d9b8f8c2a8f33281", alt: "Days: elenco di eventi con un pulsante Aggiungi su ogni riga" },
+{ name: "Luma", note: "Data a sinistra, un'unica lista (B)", src: "/_blob/a76ff036fbafdf85e4b2136998828143", alt: "Luma: elenco di eventi con la data in un riquadro a sinistra" }
+]
+};
+}
+}
+</script>
+</body>
+</html>

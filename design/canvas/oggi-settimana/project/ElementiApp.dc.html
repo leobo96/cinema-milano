@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Elementi dell'app attuale</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#a65300}a:hover{color:#7a3d00}
+:focus-visible{outline:2px solid #111114;outline-offset:2px}
+.frame{width:390px;height:844px;position:relative;overflow:hidden;border-radius:16px;border:1px solid #e3e3e8;box-sizing:border-box;background:#f2f2f7}
+.label{display:flex;flex-direction:column;gap:2px;min-height:62px}
+.label b{font-size:17px;line-height:22px;font-weight:600}
+.label span{font-size:13px;line-height:18px;color:#6e6e73}
+.compact{position:absolute;left:0;right:0;top:0;height:96px;box-sizing:border-box;padding-bottom:12px;display:flex;align-items:flex-end;justify-content:center;background:rgba(242,242,247,0.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid #e3e3e8;z-index:2;font-size:17px;line-height:22px;font-weight:600}
+.list{position:absolute;left:0;right:0;top:96px;bottom:0;padding:0 16px 120px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px;overflow:hidden}
+.card{background:#ffffff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.card h2{margin:0;font-size:17px;line-height:22px;font-weight:600}
+.card p{margin:0;font-size:15px;line-height:20px;color:#6e6e73}
+.card p strong{color:#111114;font-weight:500}
+.actions{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-top:10px}
+.ink{appearance:none;border:0;cursor:pointer;position:relative;min-height:32px;padding:0 14px;border-radius:9999px;background:#111114;color:#ffffff;font-family:inherit;font-size:15px;font-weight:600}
+.ink::before{content:"";position:absolute;inset:-6px -3px}
+.tertiary{appearance:none;border:0;cursor:pointer;background:transparent;padding:0;min-height:44px;font-family:inherit;font-size:15px;line-height:20px;font-weight:600;color:#a65300}
+.icon{width:56px;height:56px;flex-shrink:0;border-radius:10px;background:#f28b00;color:#1f1300;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;letter-spacing:-0.02em;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.05)}
+.footer{margin:0;padding:0 4px;font-size:13px;line-height:18px;color:#6e6e73}
+.nav{position:absolute;left:16px;right:16px;bottom:28px;display:flex;gap:10px;align-items:center;z-index:3}
+.glass{box-sizing:border-box;border-radius:9999px;background:rgba(255,255,255,0.72);border:1px solid rgba(255,255,255,0.7);box-shadow:0 8px 24px rgba(0,0,0,0.12);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
+.round{width:48px;height:48px;flex-shrink:0;color:#111114;display:flex;align-items:center;justify-content:center}
+.switch{flex-grow:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px}
+.switch span{min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:9999px;font-size:15px;font-weight:600}
+.switch .on{background:#f28b00;color:#1f1300}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,0.32)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#f2f2f7;border-radius:16px 16px 0 0;padding:8px 16px 34px;display:flex;flex-direction:column;gap:12px}
+.grabber{width:36px;height:5px;border-radius:9999px;background:#c7c7cc;align-self:center}
+.heading{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;min-height:44px}
+.heading h2{margin:0;text-align:center;font-size:17px;line-height:22px;font-weight:600}
+.close{width:30px;height:30px;justify-self:end;border-radius:9999px;background:#e3e3e8;color:#6e6e73;display:flex;align-items:center;justify-content:center}
+.back{width:30px;height:30px;color:#111114;display:flex;align-items:center;justify-content:flex-start}
+.group{display:flex;flex-direction:column;gap:1px;background:#e3e3e8;border-radius:16px;overflow:hidden}
+.topic{background:#ffffff;min-height:52px;padding:8px 16px;display:flex;align-items:center;gap:12px}
+.topic span{display:flex;flex-direction:column;flex-grow:1;font-size:15px;line-height:20px;font-weight:500}
+.topic small{font-size:13px;line-height:18px;color:#6e6e73;font-weight:400}
+.note{margin:0 4px;font-size:13px;line-height:18px;color:#6e6e73}
+.field-label{margin:0 4px 6px;font-size:13px;line-height:18px;font-weight:600;color:#6e6e73}
+.field{background:#ffffff;border-radius:10px;padding:12px 14px;font-size:17px;line-height:22px;color:#6e6e73}
+.wide{min-height:56px;border-radius:9999px;font-family:inherit;font-size:17px;font-weight:600;border:0;width:100%}
+.pill{border-radius:9999px;background:#ececf1;color:#111114;padding:6px 11px;font-size:15px;line-height:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.pill.next{background:#f28b00;color:#1f1300}
+.started{padding:6px 11px;font-size:15px;line-height:20px;color:#6e6e73;text-decoration:line-through;font-variant-numeric:tabular-nums}
+.vo{font-size:12px;line-height:18px;font-weight:600;color:#111114;background:#ececf1;border-radius:5px;padding:0 6px}
+</style>
+</helmet>
+<div style="width: 2690px; height: 1010px; box-sizing: border-box; padding: 40px; background: #ffffff; color: #111114; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; display: grid; grid-template-columns: repeat(6, 390px); gap: 53px">
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="label"><b>1 · Oggi, in fondo alla lista</b><span>La “feature idea” (oggi la newsletter) prima dell’ultima fila di poster; poi la riga “Esplora cinema”, “Manca qualcosa?” e la nota sulla fonte. Pulsanti a destra, il primario più a destra</span></div>
+<div class="frame">
+<div class="compact" aria-hidden="true">Oggi</div>
+<div class="list">
+<aside class="card"><h2>Il programma nella tua email</h2><p>Ogni mattina, nei giorni che scegli. Non c’è ancora: ci interessa sapere se ti serve.</p><div class="actions"><button type="button" class="ink">Mi interessa</button></div></aside>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 8px"><img src="/_blob/6ad8f98afb051e1bf9aa34edf7d8190b" alt="" style="display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; background: #e3e3e8"><span style="font-size: 15px; line-height: 20px; font-weight: 600">Zustissia</span><span style="font-size: 13px; line-height: 18px; color: #6e6e73">Mexico +1 · dalle 19:00</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><img src="/_blob/e141adc0dee2fdab714f32ec8a71e07a" alt="" style="display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; background: #e3e3e8"><span style="font-size: 15px; line-height: 20px; font-weight: 600">Caro mondo crudele</span><span style="font-size: 13px; line-height: 18px; color: #6e6e73">Mexico · dalle 19:00</span></div>
+</div>
+<a href="EsploraCinema.dc.html" style="background: #ffffff; border-radius: 16px; min-height: 56px; padding: 10px 16px; display: flex; align-items: center; gap: 12px; color: #111114; text-decoration: none"><span style="display: flex; flex-direction: column; flex-grow: 1"><span style="font-size: 17px; line-height: 22px; font-weight: 600">Esplora cinema</span><span style="font-size: 13px; line-height: 18px; color: #6e6e73">9 cinema, programma di oggi</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6e6e73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<aside class="card"><h2>Manca qualcosa?</h2><p>Un cinema che vorresti, qualcosa che non va, un’idea. Leggiamo tutto.</p><div class="actions"><button type="button" class="ink">Scrivici</button></div></aside>
+<p class="footer">Orari presi dai siti dei cinema, aggiornati alle <span style="font-variant-numeric: tabular-nums">18:30</span>.</p>
+</div>
+<div class="nav"><span class="glass round" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/><path d="M3 21h18"/></svg></span><span class="glass switch"><span>Settimana</span><span class="on">Oggi</span></span><span class="glass round" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="label"><b>2 · Su iPhone, e la feature idea dopo “Mi interessa”</b><span>In mezzo a Oggi come altrove; Safari non ha “Installa”, quindi i due passi con le icone di sistema. La feature idea ringrazia al posto del pulsante</span></div>
+<div class="frame">
+<div class="compact" aria-hidden="true">Oggi</div>
+<div class="list" style="padding-top: 16px">
+<aside class="card" style="flex-direction: row; gap: 14px; align-items: flex-start" aria-label="Aggiungi alla Home">
+<span class="icon" aria-hidden="true">oggi</span>
+<div style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1">
+<h2>Aggiungi alla Home</h2>
+<p>Tocca <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111114" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: -2px"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> <strong>Condividi</strong>, poi <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111114" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align: -2px"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg> <strong>Aggiungi alla schermata Home</strong>.</p>
+<div class="actions" style="margin-top: 2px"><button type="button" class="tertiary">Non ora</button></div>
+</div>
+</aside>
+<aside class="card"><h2>Grazie, ci aiuta</h2><p>La email non è ancora attiva. Se l’interesse c’è, la facciamo.</p></aside>
+<aside class="card"><h2>Manca qualcosa?</h2><p>Un cinema che vorresti, qualcosa che non va, un’idea. Leggiamo tutto.</p><div class="actions"><button type="button" class="ink">Scrivici</button></div></aside>
+<p class="footer">Orari presi dai siti dei cinema, aggiornati ieri alle <span style="font-variant-numeric: tabular-nums">23:30</span>.</p>
+</div>
+<div class="nav"><span class="glass round" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/><path d="M3 21h18"/></svg></span><span class="glass switch"><span>Settimana</span><span class="on">Oggi</span></span><span class="glass round" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="label"><b>3 · Scrivici: argomento</b><span>Da “Scrivici” nella scheda o nel menu, lo stesso foglio. Chiudi in alto a destra. Anche qui la navigazione resta sotto il foglio</span></div>
+<div class="frame">
+<div style="position: absolute; inset: 0; z-index: 0"><dc-import name="Oggi" hint-size="390px,844px"></dc-import></div>
+<div class="dim" aria-hidden="true"></div>
+<section class="sheet" role="dialog" aria-modal="true" aria-label="Cosa vuoi dirci?">
+<div class="grabber" aria-hidden="true"></div>
+<div class="heading"><span></span><h2>Cosa vuoi dirci?</h2><span class="close" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg></span></div>
+<div class="group">
+<div class="topic"><span>Un cinema che vorresti qui<small>Dicci quale</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6e6e73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div>
+<div class="topic"><span>La pagina non funziona<small>Non carica, si vede male</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6e6e73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div>
+<div class="topic"><span>Un’idea per migliorare<small>Cosa ti servirebbe?</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6e6e73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div>
+</div>
+<p class="note">Ogni messaggio lo legge una persona.</p>
+</section>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="label"><b>4 · Scrivici: messaggio</b><span>Indietro in alto a sinistra, chiudi a destra. “Invia” è il pulsante largo, sotto il pollice</span></div>
+<div class="frame">
+<div style="position: absolute; inset: 0; z-index: 0"><dc-import name="Oggi" hint-size="390px,844px"></dc-import></div>
+<div class="dim" aria-hidden="true"></div>
+<section class="sheet" role="dialog" aria-modal="true" aria-label="Un cinema che vorresti qui">
+<div class="grabber" aria-hidden="true"></div>
+<div class="heading"><span class="back" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span><h2>Un cinema che vorresti qui</h2><span class="close" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg></span></div>
+<div><p class="field-label">Quale cinema?</p><div class="field" style="min-height: 96px">Es. Anteo, Beltrade…</div></div>
+<div><p class="field-label">Email, se vuoi una risposta</p><div class="field">nome@esempio.it</div><p class="note" style="margin-top: 6px">Facoltativa. La usiamo solo per risponderti.</p></div>
+<button type="button" class="wide" style="background: #111114; color: #ffffff; margin-top: 4px">Invia</button>
+</section>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="label"><b>5 · Scrivici: inviato</b><span>Conferma breve; “Chiudi” secondario, largo</span></div>
+<div class="frame">
+<div style="position: absolute; inset: 0; z-index: 0"><dc-import name="Oggi" hint-size="390px,844px"></dc-import></div>
+<div class="dim" aria-hidden="true"></div>
+<section class="sheet" role="dialog" aria-modal="true" aria-label="Ricevuto, grazie">
+<div class="grabber" aria-hidden="true"></div>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 16px 8px 8px">
+<span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 9999px; background: #ececf1; color: #a65300; display: flex; align-items: center; justify-content: center; margin-bottom: 8px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+<p style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 600">Ricevuto, grazie</p>
+<p style="margin: 0; font-size: 15px; line-height: 20px; color: #6e6e73">Se hai lasciato l’email ti rispondiamo lì.</p>
+</div>
+<button type="button" class="wide" style="background: #e3e3e8; color: #111114">Chiudi</button>
+</section>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="label"><b>6 · Versione originale</b><span>Tag “V.O.” accanto al titolo, ovunque il film compare. Nessun orario evidenziato: l’arancione è solo per la selezione. Il drawer copre la barra: la navigazione resta sotto e torna alla chiusura</span></div>
+<div class="frame">
+<div style="position: absolute; inset: 0; z-index: 0"><dc-import name="Oggi" hint-size="390px,844px"></dc-import></div>
+<div class="dim" aria-hidden="true"></div>
+<section role="dialog" aria-modal="true" aria-label="Fatherland" style="position: absolute; left: 0; right: 0; bottom: 0; top: 184px; background: #f2f2f7; border-radius: 16px 16px 0 0; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 8px 16px 12px; display: flex; flex-direction: column; gap: 16px">
+<div class="grabber" aria-hidden="true"></div>
+<div style="display: flex; gap: 12px; align-items: center">
+<img src="/_blob/597fc27da817c26cd2811de64adade96" alt="" style="width: 64px; height: 96px; flex-shrink: 0; object-fit: cover; border-radius: 10px; background: #e3e3e8">
+<div style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1">
+<h2 style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.025em">Fatherland <span class="vo" title="Versione originale">V.O.<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)"> (versione originale)</span></span></h2>
+<div style="font-size: 13px; line-height: 18px; color: #6e6e73">Pubblicato fino a mercoledì 28</div>
+</div>
+<span class="close" aria-hidden="true" style="align-self: flex-start"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg></span>
+</div>
+</div>
+<div style="padding: 4px 16px 0; display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; padding-left: 16px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: #6e6e73">Oggi</h3>
+<div class="group">
+<div style="background: #ffffff; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 9999px; background: #ececf1; color: #6e6e73; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">El</span><span style="display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 20px; font-weight: 600">Cinema Eliseo</span><span style="font-size: 13px; line-height: 18px; color: #6e6e73">Porta Romana · Nessuna prenotazione online</span></span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span class="started">15:00<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)"> (già iniziato)</span></span><span class="started">17:25<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)"> (già iniziato)</span></span><span class="pill">19:25</span><span class="pill">21:30</span></div>
+</div>
+<div style="background: #ffffff; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 9999px; background: #ececf1; color: #6e6e73; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">Me</span><span style="display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 20px; font-weight: 600">Cinema Mexico</span><span style="font-size: 13px; line-height: 18px; color: #6e6e73">Navigli · Nessuna prenotazione online</span></span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span class="pill">21:00</span></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2690,"height":1010}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

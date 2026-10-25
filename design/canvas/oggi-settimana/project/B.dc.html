@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Settimana in una lista</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#a65300}a:hover{color:#7a3d00}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #f2f2f7; color: #111114; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<div style="padding: 56px 16px 16px">
+<h1 style="margin: 0; font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.025em">Settimana</h1>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 0 16px">
+<sc-for list="{{days}}" as="day" hint-placeholder-count="3">
+<section aria-label="{{day.label}}" style="display: flex; gap: 12px; align-items: flex-start">
+<div style="width: 44px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding-top: 10px">
+<span style="font-size: 12px; line-height: 14px; font-weight: 600; letter-spacing: 0.04em; color: #6e6e73">{{day.wd}}</span>
+<span style="font-size: 22px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums">{{day.n}}</span>
+</div>
+<div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; background: #e3e3e8; border-radius: 16px; overflow: hidden">
+<sc-if value="{{day.partial}}" hint-placeholder-val="{{false}}">
+<div style="background: #ffffff; padding: 10px 14px; font-size: 13px; line-height: 18px; color: #6e6e73">Parziale: quasi tutti i cinema cambiano programma il giovedì.</div>
+</sc-if>
+<sc-for list="{{day.films}}" as="film" hint-placeholder-count="2">
+<div style="background: #ffffff; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 17px; line-height: 22px; font-weight: 600">{{film.title}}</div>
+<sc-for list="{{film.screenings}}" as="s" hint-placeholder-count="2">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+<span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #6e6e73; margin-right: 2px">{{s.cinema}}</span>
+<sc-for list="{{s.times}}" as="t" hint-placeholder-count="2">
+<button type="button" style="appearance: none; border: 0; border-radius: 9999px; background: #ececf1; color: #111114; padding: 4px 9px; font-size: 13px; line-height: 18px; font-weight: 600; font-family: inherit; font-variant-numeric: tabular-nums">{{t}}</button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+days: [
+{ wd: "LUN", n: 26, label: "Lunedì 26 ottobre", partial: false, films: [
+{ title: "Fatherland", screenings: [
+{ cinema: "Eliseo", times: ["15:00", "17:25", "19:25", "21:30"] },
+{ cinema: "Mexico", times: ["17:15"] },
+{ cinema: "Cinemino", times: ["15:00"] },
+{ cinema: "Arlecchino", times: ["15:00"] }
+] },
+{ title: "Ragione e sentimento", screenings: [
+{ cinema: "Eliseo", times: ["14:50", "16:50", "19:05", "21:30"] },
+{ cinema: "Ducale", times: ["15:00", "21:30"] }
+] },
+{ title: "Je so' pazzo", screenings: [
+{ cinema: "Eliseo", times: ["15:15", "17:20", "19:25", "21:30"] },
+{ cinema: "Ducale", times: ["15:00", "21:40"] }
+] }
+] },
+{ wd: "MAR", n: 27, label: "Martedì 27 ottobre", partial: false, films: [
+{ title: "Fatherland", screenings: [
+{ cinema: "Eliseo", times: ["15:00", "17:25", "19:25", "21:30"] },
+{ cinema: "Mexico", times: ["17:15"] },
+{ cinema: "Cinemino", times: ["17:00"] }
+] },
+{ title: "Digger", screenings: [
+{ cinema: "Eliseo", times: ["16:50", "21:30"] },
+{ cinema: "Cinemino", times: ["14:30"] }
+] }
+] },
+{ wd: "GIO", n: 29, label: "Giovedì 29 ottobre, parziale", partial: true, films: [
+{ title: "The Invite – Il piacere è tutto nostro", screenings: [
+{ cinema: "Stella", times: ["15:30", "21:00"] }
+] }
+] }
+]
+};
+}
+}
+</script>
+</body>
+</html>

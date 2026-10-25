@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Settimana</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#a65300}a:hover{color:#7a3d00}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #f2f2f7; color: #111114; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<header style="padding: 56px 16px 16px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<h1 style="margin: 0; font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.025em">Settimana</h1>
+</header>
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 0 16px">
+<sc-for list="{{days}}" as="day" hint-placeholder-count="3">
+<section aria-label="{{day.label}}" style="display: flex; gap: 12px; align-items: flex-start">
+<div style="width: 44px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding-top: 10px">
+<span style="font-size: 12px; line-height: 14px; font-weight: 600; letter-spacing: 0.04em; color: {{day.wdColor}}">{{day.wd}}</span>
+<span style="font-size: 22px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums">{{day.n}}</span>
+</div>
+<div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; background: #e3e3e8; border-radius: 16px; overflow: hidden">
+<sc-if value="{{day.partial}}" hint-placeholder-val="{{false}}">
+<div style="background: #ffffff; padding: 10px 14px; font-size: 13px; line-height: 18px; color: #6e6e73">Parziale: i cinema non hanno ancora pubblicato la nuova settimana.</div>
+</sc-if>
+<sc-for list="{{day.films}}" as="film" hint-placeholder-count="2">
+<a href="FilmSettimana.dc.html" style="background: #ffffff; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; color: inherit; text-decoration: none">
+<span style="display: flex; align-items: center; gap: 12px; font-size: 17px; line-height: 22px; font-weight: 600"><span aria-hidden="true" style="width: 32px; height: 48px; flex-shrink: 0; border-radius: 5px; background: #e3e3e8"></span><span>{{film.title}}</span></span>
+<sc-for list="{{film.screenings}}" as="s" hint-placeholder-count="2">
+<div style="display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 8px; align-items: start">
+<span style="display: flex; align-items: center; gap: 6px; min-height: 26px; min-width: 0"><span aria-hidden="true" style="width: 20px; height: 20px; flex-shrink: 0; border-radius: 9999px; background: #ececf1; color: #6e6e73; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">{{s.initial}}</span><span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #6e6e73; white-space: nowrap">{{s.cinema}}</span></span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{s.times}}" as="t" hint-placeholder-count="2">
+<span style="border-radius: 9999px; background: #ececf1; padding: 4px 9px; font-size: 13px; line-height: 18px; font-weight: 600; font-variant-numeric: tabular-nums">{{t}}</span>
+</sc-for>
+</span>
+</div>
+</sc-for>
+</a>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 28px; display: flex; gap: 10px; align-items: center">
+<a href="MenuAperto.dc.html" aria-label="Menu" style="width: 48px; height: 48px; flex-shrink: 0; box-sizing: border-box; border-radius: 9999px; background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(255, 255, 255, 0.7); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); color: #111114; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+</a>
+<div role="tablist" aria-label="Vista" style="flex-grow: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; border-radius: 9999px; background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(255, 255, 255, 0.7); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%)">
+<a href="Settimana.dc.html" role="tab" aria-selected="true" style="min-height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 9999px; background: #111114; color: #ffffff; font-size: 15px; font-weight: 600; text-decoration: none">Settimana</a>
+<a href="Oggi.dc.html" role="tab" aria-selected="false" style="min-height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 9999px; color: #111114; font-size: 15px; font-weight: 600; text-decoration: none">Oggi</a>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const muted = "#6e6e73";
+const withInitials = (days) => days.map((day) => ({ ...day, films: day.films.map((film) => ({ ...film, screenings: film.screenings.map((sc) => ({ ...sc, initial: sc.cinema.charAt(0) })) })) }));
+return {
+days: withInitials([
+{ wd: "OGGI", n: 25, wdColor: "#a65300", label: "Oggi, domenica 25 ottobre", partial: false, films: [
+{ title: "Fatherland", screenings: [
+{ cinema: "Eliseo", times: ["19:25", "21:30"] },
+{ cinema: "Mexico", times: ["21:00"] }
+] }
+] },
+{ wd: "LUN", n: 26, wdColor: muted, label: "Lunedì 26 ottobre", partial: false, films: [
+{ title: "Fatherland", screenings: [
+{ cinema: "Eliseo", times: ["15:00", "17:25", "19:25", "21:30"] },
+{ cinema: "Mexico", times: ["17:15"] },
+{ cinema: "Cinemino", times: ["15:00"] },
+{ cinema: "Arlecchino", times: ["15:00"] }
+] },
+{ title: "Ragione e sentimento", screenings: [
+{ cinema: "Eliseo", times: ["14:50", "16:50", "19:05", "21:30"] },
+{ cinema: "Ducale", times: ["15:00", "21:30"] }
+] }
+] },
+{ wd: "MAR", n: 27, wdColor: muted, label: "Martedì 27 ottobre", partial: false, films: [
+{ title: "Fatherland", screenings: [
+{ cinema: "Eliseo", times: ["15:00", "17:25", "19:25", "21:30"] },
+{ cinema: "Mexico", times: ["17:15"] },
+{ cinema: "Cinemino", times: ["17:00"] }
+] }
+] },
+{ wd: "MER", n: 28, wdColor: muted, label: "Mercoledì 28 ottobre", partial: false, films: [
+{ title: "Strange Journey – The Story of Rocky Horror", screenings: [
+{ cinema: "Mexico", times: ["21:00"] }
+] }
+] },
+{ wd: "GIO", n: 29, wdColor: muted, label: "Giovedì 29 ottobre, parziale", partial: true, films: [
+{ title: "The Invite – Il piacere è tutto nostro", screenings: [
+{ cinema: "Stella", times: ["15:30", "21:00"] }
+] }
+] }
+])
+};
+}
+}
+</script>
+</body>
+</html>

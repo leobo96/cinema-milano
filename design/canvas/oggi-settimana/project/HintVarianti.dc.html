@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Suggerimento calendario, varianti</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1840px; height: 720px; box-sizing: border-box; padding: 40px; background: #ffffff; color: #111114; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; display: grid; grid-template-columns: repeat(4, 390px); gap: 53px">
+<sc-for list="{{variants}}" as="v" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-height: 62px">
+<span style="font-size: 17px; line-height: 22px; font-weight: 600">{{v.name}}</span>
+<span style="font-size: 13px; line-height: 18px; color: #6e6e73">{{v.note}}</span>
+</div>
+<div style="width: 390px; height: 560px; position: relative; overflow: hidden; border-radius: 16px; border: 1px solid #e3e3e8; background: #f2f2f7; box-sizing: border-box">
+<div style="padding: 8px 16px 12px; display: flex; flex-direction: column; gap: 16px">
+<div style="width: 36px; height: 5px; border-radius: 9999px; background: #c7c7cc; align-self: center"></div>
+<div style="display: flex; gap: 12px; align-items: center">
+<div style="width: 64px; height: 96px; flex-shrink: 0; border-radius: 10px; background: #e3e3e8"></div>
+<div style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1">
+<h2 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.025em">Fatherland</h2>
+<div style="font-size: 13px; line-height: 18px; color: #6e6e73">Programmazione fino a mercoledì 28</div>
+<sc-if value="{{v.header}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: #6e6e73"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Tocca un orario per il calendario</div>
+</sc-if>
+</div>
+<span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 9999px; background: #e3e3e8; display: flex; align-items: center; justify-content: center; align-self: flex-start"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#6e6e73" stroke-width="2" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg></span>
+</div>
+</div>
+<div style="padding: 4px 16px 0; display: flex; flex-direction: column; gap: 6px">
+<sc-if value="{{v.line}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0 0 10px; text-align: center; font-size: 13px; line-height: 18px; color: #6e6e73">Tocca un orario per aggiungerlo al calendario</p>
+</sc-if>
+<sc-if value="{{v.iconLine}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0 0 10px; padding-left: 16px; display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: #6e6e73"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Tocca un orario per aggiungerlo al calendario</p>
+</sc-if>
+<h3 style="margin: 0; padding-left: 16px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: #6e6e73">Lunedì 26</h3>
+<div style="position: relative; display: flex; flex-direction: column; gap: 1px; background: #e3e3e8; border-radius: 16px">
+<sc-for list="{{screenings}}" as="s" hint-placeholder-count="3">
+<div style="background: #ffffff; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; border-radius: {{s.radius}}">
+<div style="display: flex; align-items: baseline; gap: 6px">
+<span style="font-size: 15px; line-height: 20px; font-weight: 600">{{s.cinema}}</span>
+<span style="font-size: 13px; line-height: 18px; color: #6e6e73">{{s.area}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{s.times}}" as="t" hint-placeholder-count="2">
+<span style="border-radius: 9999px; background: #ececf1; padding: 6px 11px; font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums">{{t}}</span>
+</sc-for>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{v.tip}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; left: 14px; top: 92px; display: flex; flex-direction: column; align-items: flex-start; z-index: 2">
+<span style="width: 0; height: 0; margin-left: 22px; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 7px solid #111114"></span>
+<span style="background: #111114; color: #ffffff; border-radius: 10px; padding: 8px 12px; font-size: 13px; line-height: 18px; font-weight: 600; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16)">Tocca un orario per aggiungerlo al calendario</span>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1840,"height":720}}'>
+class Component extends DCLogic {
+renderVals() {
+const kinds = { line: false, iconLine: false, header: false, tip: false };
+return {
+screenings: [
+{ cinema: "Cinema Eliseo", area: "Porta Romana", times: ["15:00", "17:25", "19:25", "21:30"], radius: "16px 16px 0 0" },
+{ cinema: "Cinema Mexico", area: "Navigli", times: ["17:15"], radius: "0" },
+{ cinema: "Noise Cinemino", area: "Isola", times: ["15:00"], radius: "0 0 16px 16px" }
+],
+variants: [
+{ ...kinds, line: true, name: "1 · Riga sopra la lista", note: "Testo grigio centrato, nessun contenitore. Resta sempre" },
+{ ...kinds, iconLine: true, name: "2 · Riga con icona, allineata ai titoli", note: "Icona calendario + testo, come un'etichetta di sezione" },
+{ ...kinds, header: true, name: "3 · Nel display, sotto lo stato", note: "Seconda riga grigia sotto “Programmazione fino a…”: la lista resta pulita" },
+{ ...kinds, tip: true, name: "4 · Fumetto la prima volta", note: "Indica il primo orario; sparisce al primo tocco e non torna" }
+]
+};
+}
+}
+</script>
+</body>
+</html>
