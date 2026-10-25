@@ -1,11 +1,7 @@
 import { PROGRAMME_TTL_MS } from "#/lib/cinemas/internal/core/constants/programme.constants";
-import { cleanTitle, isShouting, titleKey } from "./film-title";
+import { normalCaseTitles } from "./film-title";
 import { Listing } from "./listing.entity";
-import type {
-	FilmFacts,
-	ListingFacts,
-	ProgrammeSnapshot,
-} from "./programme.model";
+import type { ListingFacts, ProgrammeSnapshot } from "./programme.model";
 
 type ProgrammeState = {
 	date: string;
@@ -19,16 +15,6 @@ type ProgrammeFacts = {
 	listings: ListingFacts[];
 };
 
-/** titleKey → a normal-case spelling, to re-case ALL-CAPS titles elsewhere. */
-const normalCaseTitles = (films: FilmFacts[]) =>
-	films.reduce((acc, film) => {
-		if (!isShouting(film.title)) {
-			const { title } = cleanTitle(film.title);
-			acc.set(titleKey(title), title);
-		}
-		return acc;
-	}, new Map<string, string>());
-
 /** Every cinema's programme for one date: the unit that is scraped and cached. */
 export class Programme {
 	constructor(private readonly state: ProgrammeState) {}
@@ -36,7 +22,7 @@ export class Programme {
 	static build(facts: ProgrammeFacts): Programme {
 		const knownTitles = normalCaseTitles(
 			facts.listings.flatMap(({ outcome }) =>
-				outcome.kind === "films" ? outcome.films : [],
+				outcome.kind === "films" ? outcome.films.map((film) => film.title) : [],
 			),
 		);
 		const listings = facts.listings

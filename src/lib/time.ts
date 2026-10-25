@@ -1,10 +1,15 @@
 const romeTimeZone = "Europe/Rome";
 
+/** The date in Milan at `epochMs`, as YYYY-MM-DD. */
+export function dateInRome(epochMs: number): string {
+	return new Intl.DateTimeFormat("en-CA", { timeZone: romeTimeZone }).format(
+		new Date(epochMs),
+	);
+}
+
 /** Today's date in Milan, as YYYY-MM-DD. */
 export function todayInRome(): string {
-	return new Intl.DateTimeFormat("en-CA", { timeZone: romeTimeZone }).format(
-		new Date(),
-	);
+	return dateInRome(Date.now());
 }
 
 /** A moment as HH:MM in Milan. */

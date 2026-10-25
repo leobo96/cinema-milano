@@ -72,3 +72,13 @@ export function cleanTitle(
 	if (isShouting(title)) title = known.get(titleKey(title)) ?? titleCase(title);
 	return { title, tags };
 }
+
+/** titleKey → a normal-case spelling, to re-case ALL-CAPS titles elsewhere. */
+export const normalCaseTitles = (rawTitles: string[]): Map<string, string> =>
+	rawTitles.reduce((acc, raw) => {
+		if (!isShouting(raw)) {
+			const { title } = cleanTitle(raw);
+			acc.set(titleKey(title), title);
+		}
+		return acc;
+	}, new Map<string, string>());
