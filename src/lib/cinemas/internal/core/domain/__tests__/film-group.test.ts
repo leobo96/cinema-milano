@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+	allOver,
 	cinemaCount,
 	filmGroupKey,
+	filmPlace,
+	filmTags,
 	groupFilms,
 	matchesQuery,
 	unavailableCinemas,
@@ -213,5 +216,88 @@ describe("unavailableCinemas", () => {
 			listing("c", [], { notice: "Solo oggi" }),
 		]);
 		assert.deepEqual(names, ["Cinema b", "Cinema c"]);
+	});
+});
+
+describe("filmPlace", () => {
+	const group = (...screenings: [string, string[]][]) =>
+		groupFilms(
+			screenings.map(([id, times]) => listing(id, [film("Heat", { times })])),
+		)[0];
+
+	it("names the cinema of the earliest show still to come, and counts the others", () => {
+		const place = filmPlace(
+			group(["a", ["21:30"]], ["b", ["19:25", "22:00"]], ["c", ["20:00"]]),
+			"18:00",
+		);
+		assert.equal(place?.screening.cinemaId, "b");
+		assert.equal(place?.time, "19:25");
+		assert.equal(place?.others, 2);
+	});
+
+	it("skips shows that have started", () => {
+		const place = filmPlace(
+			group(["a", ["15:00", "21:30"]], ["b", ["19:25"]]),
+			"19:00",
+		);
+		assert.equal(place?.screening.cinemaId, "b");
+		assert.equal(place?.time, "19:25");
+	});
+
+	it("has no others when one cinema shows it", () => {
+		const place = filmPlace(group(["a", ["19:25", "21:30"]]), "18:00");
+		assert.equal(place?.others, 0);
+	});
+
+	it("falls back to the first cinema with no time once everything has started", () => {
+		const place = filmPlace(group(["a", ["15:00"]], ["b", ["16:00"]]), "23:00");
+		assert.equal(place?.screening.cinemaId, "a");
+		assert.equal(place?.time, null);
+		assert.equal(place?.others, 1);
+	});
+
+	it("uses the earliest show of the day when it is not today", () => {
+		const place = filmPlace(group(["a", ["21:30"]], ["b", ["15:00"]]), null);
+		assert.equal(place?.screening.cinemaId, "b");
+		assert.equal(place?.time, "15:00");
+	});
+
+	it("orders after-midnight shows last", () => {
+		const place = filmPlace(group(["a", ["00:30"]], ["b", ["23:00"]]), "22:00");
+		assert.equal(place?.screening.cinemaId, "b");
+	});
+});
+
+describe("allOver", () => {
+	const films = groupFilms([
+		listing("a", [film("Heat", { times: ["15:00"] })]),
+		listing("b", [
+			film("Heat", { times: ["19:00"] }),
+			film("Ran", { times: ["16:00"] }),
+		]),
+	]);
+
+	it("is false while a show is still to come", () => {
+		assert.equal(allOver(films, "18:00"), false);
+	});
+
+	it("is true once every show has started", () => {
+		assert.equal(allOver(films, "19:30"), true);
+	});
+
+	it("is false on another day and for no films", () => {
+		assert.equal(allOver(films, null), false);
+		assert.equal(allOver([], "23:00"), false);
+	});
+});
+
+describe("filmTags", () => {
+	it("lists each version tag once across cinemas", () => {
+		const [group] = groupFilms([
+			listing("a", [film("Heat", { tags: ["V.O."] })]),
+			listing("b", [film("Heat", { tags: ["V.O."] })]),
+			listing("c", [film("Heat")]),
+		]);
+		assert.deepEqual(group ? filmTags(group) : null, ["V.O."]);
 	});
 });

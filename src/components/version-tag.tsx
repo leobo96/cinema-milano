@@ -5,7 +5,7 @@ export function VersionTag({ tag }: { tag: string }) {
 	return (
 		<Badge
 			variant="secondary"
-			className="text-muted-foreground flex-none rounded-[5px] px-1.5 py-0 text-xs font-semibold"
+			className="text-foreground flex-none rounded-[5px] px-1.5 py-0 text-xs font-semibold"
 			title={m.film_original_version()}
 		>
 			{tag}

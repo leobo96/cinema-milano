@@ -41,7 +41,7 @@ export function FeedbackPrompt() {
 				<Button
 					type="button"
 					onClick={() => onOpenChange(true)}
-					className="mt-2.5 self-start"
+					className="mt-2.5 self-end"
 				>
 					{m.feedback_prompt_open()}
 				</Button>

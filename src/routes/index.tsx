@@ -2,7 +2,7 @@ import { ParaglideMessage } from "@inlang/paraglide-js-react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { cn } from "cn";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { CinemaSection } from "#/components/cinema-section";
 import { FeedbackPrompt } from "#/components/feedback/feedback-prompt";
 import { FilmGallery } from "#/components/film-gallery";
@@ -10,6 +10,7 @@ import { InstallPrompt } from "#/components/install-prompt";
 import { NewsletterInterest } from "#/components/newsletter-interest";
 import { ViewBar } from "#/components/view-bar";
 import { useNow } from "#/hooks/use-now";
+import { useScrolledPast } from "#/hooks/use-scrolled-past";
 import { useViewPreference, type View } from "#/hooks/use-view-preference";
 import { bySoonestShow, groupFilms, unavailableCinemas } from "#/lib/cinemas";
 import { showtimesQuery } from "#/lib/showtimes-query";
@@ -54,23 +55,17 @@ export const Route = createFileRoute("/")({
 	}),
 	component: Home,
 	errorComponent: () => (
-		<main className="mx-auto max-w-2xl px-5 pt-12">
+		<main className="mx-auto flex min-h-[200px] max-w-2xl flex-col items-center justify-center px-5 pt-[env(safe-area-inset-top)] text-center">
 			<h1 className={largeTitle}>{m.page_heading()}</h1>
-			<p className="text-muted-foreground mt-3 text-[17px]">
-				<ParaglideMessage
-					message={m.page_load_error}
-					markup={{
-						retry: ({ children }) => (
-							<a
-								href="/"
-								className="text-primary-ink font-medium underline underline-offset-4"
-							>
-								{children}
-							</a>
-						),
-					}}
-				/>
+			<p className="text-muted-foreground mt-3 text-[15px] leading-5">
+				{m.page_load_error()}
 			</p>
+			<a
+				href="/"
+				className="text-primary-ink flex min-h-11 items-center text-[15px] font-semibold"
+			>
+				{m.page_retry()}
+			</a>
 		</main>
 	),
 });
@@ -91,6 +86,8 @@ function Home() {
 	const [preferred, setPreferred] = useViewPreference();
 	const [visitView, setVisitView] = useState<View | null>(null);
 	const [query, setQuery] = useState("");
+	const displayEnd = useRef<HTMLSpanElement>(null);
+	const pastDisplay = useScrolledPast(displayEnd);
 	const openKey =
 		data.isToday && films.some((film) => film.key === filmParam)
 			? filmParam
@@ -136,21 +133,26 @@ function Home() {
 
 	return (
 		<>
-			<header className="mx-auto flex max-w-5xl flex-wrap items-end justify-between gap-x-6 gap-y-4 px-5 pt-[max(env(safe-area-inset-top),2.5rem)] pb-4">
+			{data.isToday && view === "film" && (
+				<div
+					aria-hidden
+					className={cn(
+						"bg-background/85 border-border fixed inset-x-0 top-0 z-10 flex h-24 items-end justify-center border-b pb-3 text-[17px] font-semibold backdrop-blur-xl backdrop-saturate-150 transition-opacity duration-200 motion-reduce:transition-none sm:hidden",
+						pastDisplay ? "opacity-100" : "pointer-events-none opacity-0",
+					)}
+				>
+					{m.page_heading_oggi()}
+				</div>
+			)}
+			<header className="relative mx-auto flex min-h-[200px] max-w-5xl flex-col items-center justify-center px-5 pt-[env(safe-area-inset-top)] text-center sm:min-h-0 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-x-6 sm:gap-y-4 sm:pt-[max(env(safe-area-inset-top),2.5rem)] sm:pb-4 sm:text-left">
+				<span
+					ref={displayEnd}
+					aria-hidden
+					className="absolute top-[100px] h-px w-px sm:hidden"
+				/>
 				<div>
 					<h1 className={cn(largeTitle, "text-balance")}>
-						{data.isToday ? (
-							<ParaglideMessage
-								message={m.page_heading_today}
-								markup={{
-									accent: ({ children }) => (
-										<span className="text-primary-display">{children}</span>
-									),
-								}}
-							/>
-						) : (
-							m.page_heading()
-						)}
+						{data.isToday ? m.page_heading_oggi() : m.page_heading()}
 					</h1>
 					<p className="text-muted-foreground mt-1 text-[17px] first-letter:uppercase">
 						<time dateTime={data.date}>{prettyDate(data.date)}</time>
@@ -211,18 +213,17 @@ function Home() {
 					className={cn("space-y-7", view === "cinema" && "mx-auto max-w-2xl")}
 				>
 					{view === "film" ? (
-						<>
-							<FilmGallery
-								films={films}
-								query={query}
-								openKey={openKey}
-								onOpen={setFilm}
-								unavailable={unavailable}
-								now={now}
-								onClose={closeFilm}
-							/>
-							<InstallPrompt />
-						</>
+						<FilmGallery
+							films={films}
+							query={query}
+							openKey={openKey}
+							onOpen={setFilm}
+							unavailable={unavailable}
+							now={now}
+							onClose={closeFilm}
+							install={<InstallPrompt />}
+							feature={<NewsletterInterest />}
+						/>
 					) : (
 						cinemas.map((cinema, index) => (
 							<Fragment key={cinema.id}>
@@ -237,7 +238,7 @@ function Home() {
 							</Fragment>
 						))
 					)}
-					<NewsletterInterest />
+					{view === "cinema" && <NewsletterInterest />}
 					<FeedbackPrompt />
 				</div>
 			</main>
@@ -255,7 +256,7 @@ function Home() {
 					updatedOn={data.updatedOn}
 					daysAgo={data.updatedDaysAgo}
 				/>
-				{now != null && <> {m.page_footer_started()}</>}
+				{now != null && view === "cinema" && <> {m.page_footer_started()}</>}
 			</footer>
 		</>
 	);
