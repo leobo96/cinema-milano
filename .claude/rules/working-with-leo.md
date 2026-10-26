@@ -12,6 +12,7 @@ Preferences observed across sessions. Follow them without being asked.
 - Brainstorm, spec, plan, then code. Nothing is built before Leo approves a written design.
 - Mutation-check a guard by backing the file up (`cp`) and restoring from the copy, never `git checkout -- <file>`: it also wipes the uncommitted fix being tested.
 - Run `/simplify` on the branch diff before declaring a task done, and apply its fixes. Report what was fixed and what was skipped, with the reason. Do it before the commit that finishes the work, not after review comments.
+- After `gh pr merge`, check `git log origin/master` before believing an error: a merge can land while gh reports "Base branch was modified".
 
 ## Design taste
 
@@ -27,4 +28,5 @@ Preferences observed across sessions. Follow them without being asked.
 - Show options before building: Refero and Mobbin references, then boards on a design canvas. He wants to see reference screens beside the options.
 - Prototype early and visually. He reacts to something on screen better than to a description.
 - He answers in short fragments, sometimes mid-turn ("minimal", "just biglietti"). Read them as design preferences first and save them to `PRODUCT.md`. Ask only if the scope is truly unclear.
+- A canvas comment is a review request: apply it, publish, reply, then resolve the thread. The auto-reply is a promise, so post a correction when you did something different.
 - Keep chat replies short. Put detail in files.
