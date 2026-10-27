@@ -1,0 +1,406 @@
+{
+  "date": "2026-10-26",
+  "firstScrapedAt": 1792965562399,
+  "lastScrapedAt": 1793046990961,
+  "cinemas": [
+    {
+      "id": "stella",
+      "attempts": 10,
+      "successes": 10,
+      "notice": null,
+      "lastError": null,
+      "films": []
+    },
+    {
+      "id": "asteria",
+      "attempts": 10,
+      "successes": 10,
+      "notice": null,
+      "lastError": null,
+      "films": []
+    },
+    {
+      "id": "cinemino",
+      "attempts": 10,
+      "successes": 10,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "Fatherland",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/10/locandinapg1-2.jpg",
+          "times": [
+            "15:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Digger",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/10/IT_DIGGER_VERT_CAST_2764x4096_INTL.jpg",
+          "times": [
+            "17:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Rider",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/10/locandinapg1.jpg",
+          "times": [
+            "19:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "The Social: Il Prezzo della Verità",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/10/locandina-7.jpg",
+          "times": [
+            "21:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "orfeo",
+      "attempts": 10,
+      "successes": 9,
+      "notice": "Orfeo pubblica solo la programmazione di oggi.",
+      "lastError": null,
+      "films": [
+        {
+          "title": "Clayface",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/ClayFace-Poster_IT.jpg",
+          "times": [
+            "15:00",
+            "17:00",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Digger",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/08/first-official-poster-of-alejandro-g-inarritus-digger-v0-7jy020xyjz7g1.webp",
+          "times": [
+            "19:05"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "L’Estranea",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/135f4591-22ba-4ece-a5b1-ee712c462e58.jpg",
+          "times": [
+            "15:00",
+            "17:10",
+            "19:20",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Taddeo l’esploratore e La Lampada Magica",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/TADDEO-LESPLORATORE-scaled-1.jpg",
+          "times": [
+            "15:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Ragione e Sentimento",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/fb37e24c-91cc-4149-8fad-f543d4adfdee.jpg",
+          "times": [
+            "16:45",
+            "19:10"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Primetime",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/e13e1f35-be94-4e0b-b19a-d4bb8ea61c4f-scaled.jpg",
+          "times": [
+            "21:35"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "mexico",
+      "attempts": 10,
+      "successes": 10,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "Zustissia",
+          "cover": "https://www.progettolumiere.it/movie/zustissia/zustissialoc.jpg",
+          "times": [
+            "15:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Caro mondo crudele",
+          "cover": "https://www.progettolumiere.it/movie/caromondo/caromondoloc.jpg",
+          "times": [
+            "19:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Mexico e briciole - I film indipendenti al cinema",
+          "cover": "https://www.progettolumiere.it/movie/briciole/bricioleloc.jpg",
+          "times": [
+            "21:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Fatherland",
+          "cover": "https://www.progettolumiere.it/movie/father/fatherloc.jpg",
+          "times": [
+            "17:15"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "ducale",
+      "attempts": 10,
+      "successes": 10,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "WILDWOOD – i segreti del bosco proibito",
+          "cover": "http://cinenauta.it/wp-content/uploads/2026/10/postera3_wwod_bici_new_10_09-scaled-jpg.jpg",
+          "times": [
+            "17:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "RAGIONE E SENTIMENTO",
+          "cover": "http://cinenauta.it/wp-content/uploads/2026/10/rgb_sen_crt-1sheet-_crn-teaseronesheet_siz-27x40_ita-jpg.jpg",
+          "times": [
+            "15:00",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "L’assurda storia della Gialappa’s Band",
+          "cover": "http://cinenauta.it/wp-content/uploads/2026/10/gialappa_veltroni_vert_data-jpg.jpg",
+          "times": [
+            "17:20",
+            "19:20"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Je so’ pazzo",
+          "cover": "http://cinenauta.it/wp-content/uploads/2026/10/jesopazzo_verticale_data-jpg.jpg",
+          "times": [
+            "15:00",
+            "21:40"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "L’ESTRANEA",
+          "cover": "http://cinenauta.it/wp-content/uploads/2026/10/e5cae7ed-dcb9-4c52-b88a-18769eb5ed17.jpg",
+          "times": [
+            "15:00",
+            "17:00",
+            "19:20",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Matrix (restaurato in 4k) O.v. Sott. Ita.",
+          "cover": "http://cinenauta.it/wp-content/uploads/2026/09/The_Matrix_POSTER_ITA_100X140-scaled-1.jpg",
+          "times": [
+            "19:00",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "NAZA",
+          "cover": "http://cinenauta.it/wp-content/uploads/2026/09/809812572_1642484054557766_1476113349788022022_n.jpg",
+          "times": [
+            "18:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Carlo Acutis. Il giovane santo",
+          "cover": "http://cinenauta.it/wp-content/uploads/2026/07/Poster_CARLO-ACUTIS-70x100-digital-scaled-1.jpg",
+          "times": [
+            "15:00",
+            "17:00",
+            "20:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "eliseo",
+      "attempts": 10,
+      "successes": 9,
+      "notice": null,
+      "lastError": "Eliseo: programmazione section not found",
+      "films": [
+        {
+          "title": "DIGGER [2026]",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48062&type=446&ext=jpg",
+          "times": [
+            "16:50",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "FATHERLAND",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48881&type=446&ext=jpg",
+          "times": [
+            "15:00",
+            "17:25",
+            "19:25",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "JE SÒ PAZZO",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48645&type=446&ext=jpg",
+          "times": [
+            "15:15",
+            "17:20",
+            "19:25",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "KLARA E IL SOLE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48594&type=446&ext=jpg",
+          "times": [
+            "17:10",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "NAZA",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48682&type=446&ext=jpg",
+          "times": [
+            "15:15",
+            "19:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "RAGIONE E SENTIMENTO [2026]",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48723&type=446&ext=jpg",
+          "times": [
+            "14:50",
+            "16:50",
+            "19:05",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "ZUSTISSIA",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48746&type=446&ext=jpg",
+          "times": [
+            "15:00",
+            "19:20"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "arlecchino",
+      "attempts": 10,
+      "successes": 10,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "FATHERLAND",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/10/fatherland.jpg",
+          "times": [
+            "15:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "LA COSA",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/09/images.jpg",
+          "times": [
+            "17:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "BLOW-UP",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/08/Blow-Up.jpg",
+          "times": [
+            "21:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "centrale",
+      "attempts": 10,
+      "successes": 10,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "URCHIN",
+          "cover": "https://static.wixstatic.com/media/5dc42d_c7985b4f974148f5a4b9fc25e15e2f09~mv2.jpg/v1/fit/w_420,h_600,al_c,q_80/file.png",
+          "times": [
+            "16:45",
+            "21:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "I RACCONTI DEL GIARDINO INCANTATO",
+          "cover": "https://static.wixstatic.com/media/5dc42d_d9e274555354402ab10d47e4cd214d59~mv2.jpg/v1/fit/w_1000,h_1000,al_c,q_80/file.png",
+          "times": [
+            "14:30",
+            "18:45"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "PALESTINA 36",
+          "cover": "https://static.wixstatic.com/media/5dc42d_04042211e31f45f8a208cb6f081f23be~mv2.jpg/v1/fit/w_1000,h_1000,al_c,q_80/file.png",
+          "times": [
+            "14:30",
+            "18:45"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "RITORNO A BUENOS AIRES",
+          "cover": "https://static.wixstatic.com/media/5dc42d_0fc83cec80354156b4d67dc5951dc6b7~mv2.jpg/v1/fit/w_420,h_600,al_c,q_80/file.png",
+          "times": [
+            "16:45",
+            "21:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    }
+  ]
+}
