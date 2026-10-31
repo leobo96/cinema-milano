@@ -1,0 +1,339 @@
+{
+  "date": "2026-10-30",
+  "firstScrapedAt": 1792970972016,
+  "lastScrapedAt": 1793400889174,
+  "cinemas": [
+    {
+      "id": "stella",
+      "attempts": 24,
+      "successes": 24,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "The Invite - Il piacere &egrave; tutto nostro",
+          "cover": "https://www.cineteatrostella.it/wp-content/uploads/2026/10/IWP_THEINVITE_poster_web-scaled-1.jpg",
+          "times": [
+            "15:30",
+            "21:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "asteria",
+      "attempts": 24,
+      "successes": 24,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "Michael",
+          "cover": "https://www.centroasteria.it/wp-content/uploads/2026/10/Michael-locandina.jpg",
+          "times": [
+            "18:30",
+            "21:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "cinemino",
+      "attempts": 24,
+      "successes": 24,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "Cinéma de Femmes - YANKEE",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/10/poster-JANKEE-FINAL-print-2-scaled.jpg",
+          "times": [],
+          "announcedTimes": [
+            "19:00"
+          ]
+        },
+        {
+          "title": "Cinéma de Femmes - Stringimi forte",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/10/agarramefuerte-afiche-A3-ESP-digital-scaled.png",
+          "times": [
+            "21:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Primetime",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/10/locandinapg1-3.jpg",
+          "times": [
+            "14:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Digger",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/10/IT_DIGGER_VERT_CAST_2764x4096_INTL.jpg",
+          "times": [
+            "16:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Cinéma de Femmes - JANKEE",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/10/poster-JANKEE-FINAL-print-2-scaled.jpg",
+          "times": [
+            "19:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "orfeo",
+      "attempts": 24,
+      "successes": 4,
+      "notice": "Orfeo pubblica solo il programma di oggi.",
+      "lastError": null,
+      "films": [
+        {
+          "title": "Un Tranquillo Funerale Di Famiglia",
+          "cover": null,
+          "times": [
+            "17:20",
+            "19:25",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "L’Estranea",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/135f4591-22ba-4ece-a5b1-ee712c462e58.jpg",
+          "times": [
+            "15:00",
+            "17:10",
+            "19:20",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Clayface",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/ClayFace-Poster_IT.jpg",
+          "times": [
+            "17:10",
+            "21:40"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Ragione e Sentimento",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/fb37e24c-91cc-4149-8fad-f543d4adfdee.jpg",
+          "times": [
+            "14:45",
+            "19:15"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Dracula di Bram Stroker",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/DRACULA_2026_Bram_Stocker.large_.jpg",
+          "times": [
+            "21:30"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "mexico",
+      "attempts": 24,
+      "successes": 24,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "Minotaur",
+          "cover": "https://www.progettolumiere.it/movie/minotaur/minotaurloc.jpg",
+          "times": [
+            "17:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "The Rocky Horror Picture Show",
+          "cover": "https://www.progettolumiere.it/movie/rocky/rocky.jpg",
+          "times": [
+            "22:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Nel silenzio delle stanze",
+          "cover": "https://www.progettolumiere.it/movie/silenzio/silenzioloc.jpg",
+          "times": [
+            "15:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "ducale",
+      "attempts": 24,
+      "successes": 21,
+      "notice": null,
+      "lastError": "Ducale: programme section not found",
+      "films": []
+    },
+    {
+      "id": "eliseo",
+      "attempts": 24,
+      "successes": 23,
+      "notice": null,
+      "lastError": "Eliseo: programmazione section not found",
+      "films": [
+        {
+          "title": "DIO RIDE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48595&type=446&ext=jpg",
+          "times": [
+            "14:50",
+            "17:05",
+            "19:20",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "FATHERLAND",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48881&type=446&ext=jpg",
+          "times": [
+            "15:00",
+            "17:30",
+            "19:25",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "JE SÒ PAZZO",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48645&type=446&ext=jpg",
+          "times": [
+            "15:00",
+            "17:00",
+            "19:25",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "RAGIONE E SENTIMENTO [2026]",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48723&type=446&ext=jpg",
+          "times": [
+            "15:00",
+            "17:00",
+            "19:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "DRACULA DI BRAM STOKER | FILM IN INGLESE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49062&type=446&ext=jpg",
+          "times": [
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "MINOTAUR - NEL LABIRINTO DEL POTERE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49083&type=446&ext=jpg",
+          "times": [
+            "15:15",
+            "18:00",
+            "21:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "arlecchino",
+      "attempts": 24,
+      "successes": 24,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "CHRISTINE – LA MACCHINA INFERNALE",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/09/167149_ppl.jpg",
+          "times": [
+            "19:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "IL DESERTO ROSSO",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/08/35221.jpg",
+          "times": [
+            "10:45"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "FATHERLAND",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/10/fatherland.jpg",
+          "times": [
+            "13:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "LA MAISON DES FEMMES",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/10/foto-tre.jpeg",
+          "times": [
+            "17:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "MINOTAUR",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/10/minotaur_youtube.webp",
+          "times": [
+            "14:30",
+            "21:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "centrale",
+      "attempts": 24,
+      "successes": 24,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "LA CASA DELLE DONNE",
+          "cover": "https://static.wixstatic.com/media/5dc42d_0dee35ecac1f43fea1f7312aee2c3e9d~mv2.jpg/v1/fit/w_900,h_1000,al_c,q_80/file.png",
+          "times": [
+            "19:10",
+            "21:15"
+          ],
+          "announcedTimes": [
+            "16:30",
+            "21:00"
+          ]
+        },
+        {
+          "title": "NEL SILENZIO DELLE STANZE",
+          "cover": "https://static.wixstatic.com/media/5dc42d_8c81fa2df9504bc086fff03688978ed0~mv2.webp/v1/fit/w_1000,h_1000,al_c,q_80/file.png",
+          "times": [
+            "19:10",
+            "21:15"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    }
+  ]
+}
