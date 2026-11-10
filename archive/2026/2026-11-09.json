@@ -1,0 +1,349 @@
+{
+  "date": "2026-11-09",
+  "firstScrapedAt": 1793663238610,
+  "lastScrapedAt": 1794244263740,
+  "cinemas": [
+    {
+      "id": "stella",
+      "attempts": 29,
+      "successes": 29,
+      "notice": null,
+      "lastError": null,
+      "films": []
+    },
+    {
+      "id": "asteria",
+      "attempts": 29,
+      "successes": 28,
+      "notice": null,
+      "lastError": "The operation was aborted due to timeout",
+      "films": []
+    },
+    {
+      "id": "cinemino",
+      "attempts": 29,
+      "successes": 29,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "Je So' Pazzo",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/11/locandina-10.jpg",
+          "times": [
+            "15:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Caro Mondo Crudele",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/11/locandina-11.jpg",
+          "times": [
+            "17:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Minotaur",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/11/minotaur-poster_1-2.jpg",
+          "times": [
+            "19:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "L'impero dei sensi",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/11/Impero_Dei_Sensi_Poster_Standard.webp",
+          "times": [
+            "21:30"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "orfeo",
+      "attempts": 29,
+      "successes": 1,
+      "notice": "Orfeo pubblica solo il programma di oggi.",
+      "lastError": null,
+      "films": [
+        {
+          "title": "Un Tranquillo Funerale Di Famiglia",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/Un-tranquillo-funerale-di-famiglia.jpg",
+          "times": [
+            "15:15",
+            "17:15"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "George Michael – The Faith Tour",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/ClayFace-Poster_IT.jpg",
+          "times": [
+            "19:15"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Clayface",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/11/MV5BZDdhODczOGItNGRkYi00YTBkLTgzNDMtYWU1YTU1NmI4MzRiXkEyXkFqcGc@._V1_-scaled.jpg",
+          "times": [
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Wild Horse Nine",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/1861321e-456b-4a3f-b962-f650f79c844d.jpg",
+          "times": [
+            "15:00",
+            "17:15",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "L’Estranea",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/135f4591-22ba-4ece-a5b1-ee712c462e58.jpg",
+          "times": [
+            "19:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Se Domani Non Torno",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/5decbf14-03b3-4085-872e-1b9558472a88-scaled.jpg",
+          "times": [
+            "15:00",
+            "17:05",
+            "19:15",
+            "21:30"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "mexico",
+      "attempts": 29,
+      "successes": 29,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "Se domani non torno",
+          "cover": "https://www.progettolumiere.it/movie/domaninontorno/domaninontornoloc.jpg",
+          "times": [
+            "16:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Minotaur",
+          "cover": "https://www.progettolumiere.it/movie/minotaur/minotaurloc.jpg",
+          "times": [
+            "18:15"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Mexico e briciole - I film indipendenti al cinema",
+          "cover": "https://www.progettolumiere.it/movie/briciole/bricioleloc.jpg",
+          "times": [
+            "21:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "ducale",
+      "attempts": 29,
+      "successes": 0,
+      "notice": null,
+      "lastError": "Ducale: programme section not found",
+      "films": []
+    },
+    {
+      "id": "eliseo",
+      "attempts": 29,
+      "successes": 29,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "DIO RIDE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48595&type=446&ext=jpg",
+          "times": [
+            "14:50",
+            "17:05",
+            "19:20",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "FATHERLAND",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48881&type=446&ext=jpg",
+          "times": [
+            "17:20",
+            "21:30"
+          ],
+          "announcedTimes": [
+            "15:00",
+            "19:25"
+          ]
+        },
+        {
+          "title": "MINOTAUR - NEL LABIRINTO DEL POTERE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49083&type=446&ext=jpg",
+          "times": [
+            "15:15",
+            "18:00",
+            "21:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "RAGIONE E SENTIMENTO [2026]",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48723&type=446&ext=jpg",
+          "times": [
+            "14:50",
+            "19:00"
+          ],
+          "announcedTimes": [
+            "16:50",
+            "21:30"
+          ]
+        },
+        {
+          "title": "WILD HORSE NINE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48315&type=446&ext=jpg",
+          "times": [
+            "14:45",
+            "17:00",
+            "19:15"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "WILD HORSE NINE | FILM IN INGLESE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49109&type=446&ext=jpg",
+          "times": [
+            "21:30"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "arlecchino",
+      "attempts": 29,
+      "successes": 24,
+      "notice": null,
+      "lastError": "The operation was aborted due to timeout",
+      "films": [
+        {
+          "title": "OLIVIA Y EL TERREMOTO INVISIBLE",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/10/foto-2-Olivia-and-teh-invisible.png",
+          "times": [],
+          "announcedTimes": [
+            "09:00"
+          ]
+        },
+        {
+          "title": "WE ARE ALIENS",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/10/Still_We-Are-Aliens03_©️NOTHING-NEW-MIYU-PRODUCTIONS.png",
+          "times": [],
+          "announcedTimes": [
+            "11:00"
+          ]
+        },
+        {
+          "title": "THE EVIL DEAD",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/10/evil-dead.jpg",
+          "times": [],
+          "announcedTimes": [
+            "14:45"
+          ]
+        },
+        {
+          "title": "L’ESTRANEA",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/10/lestranea-recensione-film-paolo-strippoli_jpg_1280x720_crop_q85.jpg",
+          "times": [],
+          "announcedTimes": [
+            "16:30"
+          ]
+        },
+        {
+          "title": "LIGHT PILLAR",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/10/foto-4-Light-Pillar.png",
+          "times": [
+            "19:15"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "NYSFERATU: SYMPHONY OF A CENTURY",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/10/foto-2-Nysferatu.jpg",
+          "times": [
+            "21:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "centrale",
+      "attempts": 29,
+      "successes": 29,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "LA GUERRA DEI PREZZI",
+          "cover": "https://static.wixstatic.com/media/5dc42d_53e134d6c8f84e2aa22d6e5e1671b993~mv2.jpg/v1/fit/w_420,h_597,al_c,q_80/file.png",
+          "times": [
+            "16:45",
+            "21:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "NEL SILENZIO DELLE STANZE",
+          "cover": "https://static.wixstatic.com/media/5dc42d_8c81fa2df9504bc086fff03688978ed0~mv2.webp/v1/fit/w_1000,h_1000,al_c,q_80/file.png",
+          "times": [
+            "14:30",
+            "18:45"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "FERINE",
+          "cover": "https://static.wixstatic.com/media/5dc42d_5b064dddb0364501bf052a450c8ec825~mv2.jpg/v1/fit/w_420,h_600,al_c,q_80/file.png",
+          "times": [
+            "18:45"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "SERPENTI",
+          "cover": "https://static.wixstatic.com/media/5dc42d_c0f4f3545ef4496aa8d3e6720e985eac~mv2.jpg/v1/fit/w_420,h_600,al_c,q_80/file.png",
+          "times": [
+            "14:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "TRAINSPOTTING",
+          "cover": "https://static.wixstatic.com/media/5dc42d_f269e2bb99374e67aeabecc86e0a1a0e~mv2.jpg/v1/fit/w_420,h_622,al_c,q_80/file.png",
+          "times": [
+            "16:45",
+            "21:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    }
+  ]
+}
