@@ -1,0 +1,325 @@
+{
+  "date": "2026-11-11",
+  "firstScrapedAt": 1793842751032,
+  "lastScrapedAt": 1794433504255,
+  "cinemas": [
+    {
+      "id": "stella",
+      "attempts": 30,
+      "successes": 30,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "Heart of the Beast - Vo Eng Sub Ita",
+          "cover": "https://www.cineteatrostella.it/wp-content/uploads/2026/10/MV5BMDVlMTRhMjgtMjdmZi00NjJhLWExMmYtODExNWJkZGZjNjdhXkEyXkFqcGc@._V1_QL75_UX380_CR00380562_.jpg",
+          "times": [
+            "21:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "asteria",
+      "attempts": 30,
+      "successes": 30,
+      "notice": null,
+      "lastError": null,
+      "films": []
+    },
+    {
+      "id": "cinemino",
+      "attempts": 30,
+      "successes": 30,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "Je So' Pazzo",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/11/locandina-10.jpg",
+          "times": [
+            "15:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Caro Mondo Crudele",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/11/locandina-11.jpg",
+          "times": [
+            "17:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Digger",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/10/IT_DIGGER_VERT_CAST_2764x4096_INTL.jpg",
+          "times": [
+            "21:30"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "orfeo",
+      "attempts": 30,
+      "successes": 4,
+      "notice": "Orfeo pubblica solo il programma di oggi.",
+      "lastError": null,
+      "films": [
+        {
+          "title": "Un Tranquillo Funerale Di Famiglia",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/Un-tranquillo-funerale-di-famiglia.jpg",
+          "times": [
+            "15:15",
+            "17:15"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "George Michael – The Faith Tour",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/ClayFace-Poster_IT.jpg",
+          "times": [
+            "19:15"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Clayface",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/11/MV5BZDdhODczOGItNGRkYi00YTBkLTgzNDMtYWU1YTU1NmI4MzRiXkEyXkFqcGc@._V1_-scaled.jpg",
+          "times": [
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Wild Horse Nine",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/1861321e-456b-4a3f-b962-f650f79c844d.jpg",
+          "times": [
+            "15:00",
+            "17:15",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "L’Estranea",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/135f4591-22ba-4ece-a5b1-ee712c462e58.jpg",
+          "times": [
+            "19:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Se Domani Non Torno",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/5decbf14-03b3-4085-872e-1b9558472a88-scaled.jpg",
+          "times": [
+            "15:00",
+            "17:05",
+            "19:15",
+            "21:30"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "mexico",
+      "attempts": 30,
+      "successes": 30,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "Se domani non torno",
+          "cover": "https://www.progettolumiere.it/movie/domaninontorno/domaninontornoloc.jpg",
+          "times": [
+            "15:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "ducale",
+      "attempts": 30,
+      "successes": 0,
+      "notice": null,
+      "lastError": "Ducale: programme section not found",
+      "films": []
+    },
+    {
+      "id": "eliseo",
+      "attempts": 30,
+      "successes": 30,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "DIO RIDE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48595&type=446&ext=jpg",
+          "times": [
+            "14:40",
+            "16:50",
+            "19:25",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "FATHERLAND",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48881&type=446&ext=jpg",
+          "times": [
+            "15:00",
+            "17:00",
+            "19:00",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "MINOTAUR - NEL LABIRINTO DEL POTERE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49083&type=446&ext=jpg",
+          "times": [
+            "15:15",
+            "21:00"
+          ],
+          "announcedTimes": [
+            "18:00"
+          ]
+        },
+        {
+          "title": "RAGIONE E SENTIMENTO [2026]",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48723&type=446&ext=jpg",
+          "times": [
+            "14:40",
+            "17:00",
+            "19:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "WILD HORSE NINE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48315&type=446&ext=jpg",
+          "times": [
+            "14:45",
+            "17:00",
+            "19:15",
+            "21:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "WILD HORSE NINE | FILM IN INGLESE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49109&type=446&ext=jpg",
+          "times": [
+            "21:30"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "arlecchino",
+      "attempts": 30,
+      "successes": 26,
+      "notice": null,
+      "lastError": "The operation was aborted due to timeout",
+      "films": [
+        {
+          "title": "BLACK LIONS – ROMAN WOLVES DI HAILE GERIMA",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/10/HaileGerima_by_Melketsadek-0147-1.jpg",
+          "times": [
+            "19:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "IL CORSETTO",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/10/foto-3-le-corset.jpg",
+          "times": [
+            "09:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "ATLASUL UNIVERSULUI",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/10/foto-13-atlas-of-the-universe-3.jpg",
+          "times": [
+            "11:15"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "PLAYTIME",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/10/image-w1280-2.jpg",
+          "times": [
+            "14:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "POWIEDZ MI, CO CZUJESZ",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/10/foto-3-tell-me-what-you-feel.jpg",
+          "times": [
+            "17:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "centrale",
+      "attempts": 30,
+      "successes": 30,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "FERINE",
+          "cover": "https://static.wixstatic.com/media/5dc42d_5b064dddb0364501bf052a450c8ec825~mv2.jpg/v1/fit/w_420,h_600,al_c,q_80/file.png",
+          "times": [
+            "18:45"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "SERPENTI",
+          "cover": "https://static.wixstatic.com/media/5dc42d_c0f4f3545ef4496aa8d3e6720e985eac~mv2.jpg/v1/fit/w_420,h_600,al_c,q_80/file.png",
+          "times": [
+            "14:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "LA GUERRA DEI PREZZI",
+          "cover": "https://static.wixstatic.com/media/5dc42d_53e134d6c8f84e2aa22d6e5e1671b993~mv2.jpg/v1/fit/w_420,h_597,al_c,q_80/file.png",
+          "times": [
+            "16:45",
+            "21:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "TRAINSPOTTING",
+          "cover": "https://static.wixstatic.com/media/5dc42d_f269e2bb99374e67aeabecc86e0a1a0e~mv2.jpg/v1/fit/w_420,h_622,al_c,q_80/file.png",
+          "times": [
+            "16:45",
+            "21:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "NEL SILENZIO DELLE STANZE",
+          "cover": "https://static.wixstatic.com/media/5dc42d_8c81fa2df9504bc086fff03688978ed0~mv2.webp/v1/fit/w_1000,h_1000,al_c,q_80/file.png",
+          "times": [
+            "14:30",
+            "18:45"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    }
+  ]
+}
