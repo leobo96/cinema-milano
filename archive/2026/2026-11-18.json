@@ -1,0 +1,359 @@
+{
+  "date": "2026-11-18",
+  "firstScrapedAt": 1794451338894,
+  "lastScrapedAt": 1795042799610,
+  "cinemas": [
+    {
+      "id": "stella",
+      "attempts": 23,
+      "successes": 23,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "Digger Vo Eng Sub Ita",
+          "cover": "https://www.cineteatrostella.it/wp-content/uploads/2026/11/MV5BOWNiMjI1MzItMDkwNy00YzNjLWIwYjUtZTM5ZGIyYTVkZDhiXkEyXkFqcGc@._V1_QL75_UX380_CR00380562_-1.jpg",
+          "times": [
+            "21:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "asteria",
+      "attempts": 23,
+      "successes": 23,
+      "notice": null,
+      "lastError": null,
+      "films": []
+    },
+    {
+      "id": "cinemino",
+      "attempts": 23,
+      "successes": 23,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "Minotaur",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/11/minotaur-poster_1-2.jpg",
+          "times": [
+            "14:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Je So' Pazzo",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/11/locandina-10.jpg",
+          "times": [
+            "17:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "L'Estranea",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/11/locandina-12.jpg",
+          "times": [
+            "19:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "NOISE Classics - 2001: Odissea nello spazio",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/11/images-34.jpeg",
+          "times": [
+            "21:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "orfeo",
+      "attempts": 23,
+      "successes": 5,
+      "notice": "Orfeo pubblica solo il programma di oggi.",
+      "lastError": null,
+      "films": [
+        {
+          "title": "Il Rumore Delle Cose Nuove",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/11/locandina-il-rumore-delle-cose-nuove-low.jpg",
+          "times": [
+            "15:00",
+            "17:10",
+            "19:20",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Scrooge E Gli Spiriti Del Natale",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/11/Scrooge-e-gli-spiriti-del-Natale-film-di-Ti-West-nuovo-poster-scaled-1.webp",
+          "times": [
+            "14:55",
+            "17:05"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Wild Horse Nine",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/1861321e-456b-4a3f-b962-f650f79c844d.jpg",
+          "times": [
+            "17:05",
+            "19:15",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Se Domani Non Torno",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/5decbf14-03b3-4085-872e-1b9558472a88-scaled.jpg",
+          "times": [
+            "15:00",
+            "19:20",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "L’Estranea",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/135f4591-22ba-4ece-a5b1-ee712c462e58.jpg",
+          "times": [
+            "17:10"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "mexico",
+      "attempts": 23,
+      "successes": 23,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "Minotaur",
+          "cover": "https://www.progettolumiere.it/movie/minotaur/minotaurloc.jpg",
+          "times": [
+            "15:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "L'essere amato",
+          "cover": "https://www.progettolumiere.it/movie/essereamato/essereamatoloc.jpg",
+          "times": [
+            "18:15"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Look back",
+          "cover": "https://www.progettolumiere.it/movie/look/lookloc.jpg",
+          "times": [
+            "21:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "ducale",
+      "attempts": 23,
+      "successes": 0,
+      "notice": null,
+      "lastError": "Ducale: programme section not found",
+      "films": []
+    },
+    {
+      "id": "eliseo",
+      "attempts": 23,
+      "successes": 23,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "DIO RIDE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48595&type=446&ext=jpg",
+          "times": [
+            "14:50",
+            "17:05",
+            "19:20",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "IL RUMORE DELLE COSE NUOVE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48650&type=446&ext=jpg",
+          "times": [
+            "14:50",
+            "17:05",
+            "19:20",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "LOOK BACK",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49042&type=446&ext=jpg",
+          "times": [
+            "15:15",
+            "17:20",
+            "19:25",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "MINOTAUR - NEL LABIRINTO DEL POTERE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49083&type=446&ext=jpg",
+          "times": [
+            "15:15",
+            "21:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "RAGIONE E SENTIMENTO [2026]",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48723&type=446&ext=jpg",
+          "times": [
+            "18:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "WILD HORSE NINE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48315&type=446&ext=jpg",
+          "times": [
+            "14:45",
+            "17:00",
+            "19:15"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "WILD HORSE NINE | FILM IN INGLESE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49109&type=446&ext=jpg",
+          "times": [
+            "21:30"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "arlecchino",
+      "attempts": 23,
+      "successes": 23,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "GROSSO GUAIO A CHINATOWN",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/09/pref_Big_Trouble_in_Little_China_LRG.jpg",
+          "times": [
+            "14:45"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "MORTE A VENEZIA",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2025/10/locandina.jpg",
+          "times": [
+            "17:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "HEAVEN",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/11/HEAVEN-STILL-7.jpg",
+          "times": [
+            "19:15"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "WAX & GOLD",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/11/WAXGOLD_©_Ruth_Beckermann_Filmproduktion.jpg",
+          "times": [
+            "21:15"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "2001: ODISSEA NELLO SPAZIO",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/09/2001-Bowman-nel-tunnel.webp",
+          "times": [
+            "11:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "centrale",
+      "attempts": 23,
+      "successes": 23,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "IL CANTO DELLA FORESTA",
+          "cover": "https://static.wixstatic.com/media/5dc42d_8bd0111fbac7457e86c943d69b1c96f7~mv2.jpg/v1/fit/w_420,h_259,al_c,q_80/file.png",
+          "times": [],
+          "announcedTimes": [
+            "14:30",
+            "18:45"
+          ]
+        },
+        {
+          "title": "LA GRADIVA (versione originale)",
+          "cover": "https://static.wixstatic.com/media/5dc42d_117cc49c7c0a4be18f9ae53684945945~mv2.jpg/v1/fit/w_420,h_180,al_c,q_80/file.png",
+          "times": [],
+          "announcedTimes": [
+            "14:30",
+            "20:30"
+          ]
+        },
+        {
+          "title": "LA GUERRA DEI PREZZI",
+          "cover": "https://static.wixstatic.com/media/5dc42d_53e134d6c8f84e2aa22d6e5e1671b993~mv2.jpg/v1/fit/w_420,h_597,al_c,q_80/file.png",
+          "times": [
+            "17:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "NEL SILENZIO DELLE STANZE",
+          "cover": "https://static.wixstatic.com/media/5dc42d_8c81fa2df9504bc086fff03688978ed0~mv2.webp/v1/fit/w_1000,h_1000,al_c,q_80/file.png",
+          "times": [
+            "16:45",
+            "21:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "IL CANTO DELLA FORESTA (V.O.S.)",
+          "cover": "https://static.wixstatic.com/media/5dc42d_8bd0111fbac7457e86c943d69b1c96f7~mv2.jpg/v1/fit/w_420,h_259,al_c,q_80/file.png",
+          "times": [],
+          "announcedTimes": [
+            "14:30",
+            "18:45"
+          ]
+        },
+        {
+          "title": "LA GRADIVA (V.O.S.)",
+          "cover": "https://static.wixstatic.com/media/5dc42d_117cc49c7c0a4be18f9ae53684945945~mv2.jpg/v1/fit/w_420,h_180,al_c,q_80/file.png",
+          "times": [
+            "14:30",
+            "20:30"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    }
+  ]
+}
