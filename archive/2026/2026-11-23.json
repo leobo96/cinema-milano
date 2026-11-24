@@ -1,0 +1,323 @@
+{
+  "date": "2026-11-23",
+  "firstScrapedAt": 1794875972935,
+  "lastScrapedAt": 1795470281032,
+  "cinemas": [
+    {
+      "id": "stella",
+      "attempts": 24,
+      "successes": 24,
+      "notice": null,
+      "lastError": null,
+      "films": []
+    },
+    {
+      "id": "asteria",
+      "attempts": 24,
+      "successes": 24,
+      "notice": null,
+      "lastError": null,
+      "films": []
+    },
+    {
+      "id": "cinemino",
+      "attempts": 24,
+      "successes": 24,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "LA REALTÀ È PEGGIO",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/11/standard_2f024b0f-a9b2-4d69-9d46-9c0a4158ff48.jpg",
+          "times": [
+            "19:30",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "L'Estranea",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/11/locandina-12.jpg",
+          "times": [
+            "14:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Wild Horse Nine",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/11/images-28.jpeg",
+          "times": [
+            "17:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "orfeo",
+      "attempts": 24,
+      "successes": 7,
+      "notice": "Orfeo pubblica solo il programma di oggi.",
+      "lastError": null,
+      "films": [
+        {
+          "title": "Il Rumore Delle Cose Nuove",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/11/locandina-il-rumore-delle-cose-nuove-low.jpg",
+          "times": [
+            "15:00",
+            "17:10",
+            "19:20",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Scrooge E Gli Spiriti Del Natale",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/11/Scrooge-e-gli-spiriti-del-Natale-film-di-Ti-West-nuovo-poster-scaled-1.webp",
+          "times": [
+            "14:55",
+            "17:05",
+            "17:10"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Wild Horse Nine",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/1861321e-456b-4a3f-b962-f650f79c844d.jpg",
+          "times": [
+            "19:15",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Se Domani Non Torno",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/5decbf14-03b3-4085-872e-1b9558472a88-scaled.jpg",
+          "times": [
+            "15:00",
+            "19:20",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Ti Presento I Fotter",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/11/ti-presento-i-fotter-960x1440-1.webp",
+          "times": [
+            "17:10"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "mexico",
+      "attempts": 24,
+      "successes": 24,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "Il canto della foresta",
+          "cover": "https://www.progettolumiere.it/movie/cantoforesta/cantoforestaloc.jpg",
+          "times": [
+            "14:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Fjord",
+          "cover": "https://www.progettolumiere.it/movie/fjord/fjordloc.jpg",
+          "times": [
+            "18:15"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Mexico e briciole - I film indipendenti al cinema",
+          "cover": "https://www.progettolumiere.it/movie/briciole/bricioleloc.jpg",
+          "times": [
+            "21:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Mustang",
+          "cover": "https://www.progettolumiere.it/movie/mustang/mustangloc.jpg",
+          "times": [
+            "16:15"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "ducale",
+      "attempts": 24,
+      "successes": 0,
+      "notice": null,
+      "lastError": "Ducale: programme section not found",
+      "films": []
+    },
+    {
+      "id": "eliseo",
+      "attempts": 24,
+      "successes": 24,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "DIO RIDE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48595&type=446&ext=jpg",
+          "times": [
+            "19:20"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "FJORD",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49091&type=446&ext=jpg",
+          "times": [
+            "15:00",
+            "18:00",
+            "21:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "IL FUOCO CHE TI PORTI DENTRO",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48947&type=446&ext=jpg",
+          "times": [
+            "15:15",
+            "17:10",
+            "19:15"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "IL RUMORE DELLE COSE NUOVE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48650&type=446&ext=jpg",
+          "times": [
+            "17:05",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "LOOK BACK",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49042&type=446&ext=jpg",
+          "times": [
+            "17:30",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "L'ESSERE AMATO",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49190&type=446&ext=jpg",
+          "times": [
+            "15:00",
+            "21:15"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "MUSTANG [2026]",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49142&type=446&ext=jpg",
+          "times": [
+            "15:00",
+            "19:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "WILD HORSE NINE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48315&type=446&ext=jpg",
+          "times": [
+            "14:45",
+            "17:00",
+            "19:15"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "WILD HORSE NINE | FILM IN INGLESE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49109&type=446&ext=jpg",
+          "times": [
+            "21:30"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "arlecchino",
+      "attempts": 24,
+      "successes": 24,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "GLI SPIETATI",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/09/gli_spietati_clint_eastwood_jpg_1280x720_crop_q85.jpg",
+          "times": [
+            "19:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "MUSTANG",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/11/coverlg.jpg",
+          "times": [
+            "17:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "2001: ODISSEA NELLO SPAZIO",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/09/2001-Bowman-nel-tunnel.webp",
+          "times": [
+            "11:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "FJORD",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/11/coverlg-4.jpg",
+          "times": [
+            "14:15",
+            "21:15"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "centrale",
+      "attempts": 24,
+      "successes": 24,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "LA BALLATA DEL RE DELLE API",
+          "cover": "https://static.wixstatic.com/media/5dc42d_d73127e1fb9c47d286ba984bbc7fa025~mv2.jpg/v1/fit/w_420,h_600,al_c,q_80/file.png",
+          "times": [
+            "17:30",
+            "20:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "LA GRADIVA (V.O.S.)",
+          "cover": "https://static.wixstatic.com/media/5dc42d_117cc49c7c0a4be18f9ae53684945945~mv2.jpg/v1/fit/w_420,h_180,al_c,q_80/file.png",
+          "times": [
+            "14:30",
+            "20:30"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    }
+  ]
+}
