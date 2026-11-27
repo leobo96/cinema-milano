@@ -1,0 +1,289 @@
+{
+  "date": "2026-11-26",
+  "firstScrapedAt": 1795129751131,
+  "lastScrapedAt": 1795728993300,
+  "cinemas": [
+    {
+      "id": "stella",
+      "attempts": 25,
+      "successes": 25,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "Ragione e Sentimento",
+          "cover": "https://www.cineteatrostella.it/wp-content/uploads/2026/11/RAGIONE-LOC.jpg",
+          "times": [
+            "15:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Fatherland",
+          "cover": "https://www.cineteatrostella.it/wp-content/uploads/2026/11/MV5BY2M5ZmVkMWMtOTNjZS00MjM3LTg3ODYtYjJmMDJjMjU0ODU5XkEyXkFqcGc@._V1_QL75_UX380_CR00380562_.jpg",
+          "times": [
+            "21:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "asteria",
+      "attempts": 25,
+      "successes": 25,
+      "notice": null,
+      "lastError": null,
+      "films": []
+    },
+    {
+      "id": "cinemino",
+      "attempts": 25,
+      "successes": 25,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "Wild Horse Nine",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/11/images-28.jpeg",
+          "times": [
+            "15:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Look Back",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/11/images-9.jpeg",
+          "times": [
+            "17:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "orfeo",
+      "attempts": 25,
+      "successes": 3,
+      "notice": "Orfeo pubblica solo il programma di oggi.",
+      "lastError": null,
+      "films": [
+        {
+          "title": "Il Rumore Delle Cose Nuove",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/11/locandina-il-rumore-delle-cose-nuove-low.jpg",
+          "times": [
+            "15:00",
+            "19:20"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Se Domani Non Torno",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/5decbf14-03b3-4085-872e-1b9558472a88-scaled.jpg",
+          "times": [
+            "17:10",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Ti Presento I Fotter",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/11/ti-presento-i-fotter-960x1440-1.webp",
+          "times": [
+            "15:00",
+            "19:20"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Scrooge E Gli Spiriti Del Natale",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/11/Scrooge-e-gli-spiriti-del-Natale-film-di-Ti-West-nuovo-poster-scaled-1.webp",
+          "times": [
+            "17:05"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Hunger Games: L’alba Sulla Mietitura",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/11/w800fitfillfcenter___cdn.18tickets.net_ccroma_uploads_film_playbill_93413_39345612-38bb-4829-952e-71b31f96383d.jpg",
+          "times": [
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Hexe: Il Regno Delle Streghe",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/1861321e-456b-4a3f-b962-f650f79c844d.jpg",
+          "times": [
+            "14:55",
+            "17:05"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Wild Horse Nine",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/11/1080x1440_Social.jpg",
+          "times": [
+            "19:15",
+            "21:30"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "mexico",
+      "attempts": 25,
+      "successes": 25,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "Wild horse nine",
+          "cover": "https://www.progettolumiere.it/movie/wildhorse/wildhorseloc.jpg",
+          "times": [
+            "18:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "La grazia",
+          "cover": "https://www.progettolumiere.it/movie/cinefomex/707.jpg",
+          "times": [
+            "16:00",
+            "21:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "ducale",
+      "attempts": 25,
+      "successes": 0,
+      "notice": null,
+      "lastError": "Ducale: programme section not found",
+      "films": []
+    },
+    {
+      "id": "eliseo",
+      "attempts": 25,
+      "successes": 25,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "ÈANDATA COSÌ",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48886&type=446&ext=jpg",
+          "times": [
+            "14:45",
+            "17:00",
+            "19:15",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "FJORD",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49091&type=446&ext=jpg",
+          "times": [
+            "15:00",
+            "18:00",
+            "21:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "IL FUOCO CHE TI PORTI DENTRO",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48947&type=446&ext=jpg",
+          "times": [
+            "15:15",
+            "17:20",
+            "19:25"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "MUSTANG [2026]",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49142&type=446&ext=jpg",
+          "times": [
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "STORIE PARALLELE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49097&type=446&ext=jpg",
+          "times": [
+            "15:15",
+            "18:00",
+            "21:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "WILD HORSE NINE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48315&type=446&ext=jpg",
+          "times": [
+            "14:45",
+            "17:00",
+            "19:15"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "WILD HORSE NINE | FILM IN INGLESE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49109&type=446&ext=jpg",
+          "times": [
+            "21:30"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "arlecchino",
+      "attempts": 25,
+      "successes": 25,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "LUDWIG",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/03/Ludwig-2019-Luchino-Visconti-002.jpg",
+          "times": [
+            "17:00"
+          ],
+          "announcedTimes": [
+            "18:00"
+          ]
+        },
+        {
+          "title": "FJORD",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/11/coverlg-4.jpg",
+          "times": [
+            "11:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "È ANDATA COSÌ",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/11/e_andata_cosi.webp",
+          "times": [
+            "14:45",
+            "21:15"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "centrale",
+      "attempts": 25,
+      "successes": 25,
+      "notice": null,
+      "lastError": null,
+      "films": []
+    }
+  ]
+}
