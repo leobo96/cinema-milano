@@ -65,15 +65,10 @@ Archive backup: `.github/workflows/archive-programme.yml` (daily 04:00 UTC) runs
 
 ## Session reflection
 
-At the end of each substantial piece of work (a spec approved, a PR merged, a session wrapping up), reflect on the session and update the repo's notes. Keep it to a few lines. The `check-learnings` skill is the fuller version, run only when asked.
+At the end of each substantial piece of work (a spec approved, a PR merged, a session wrapping up) run the `leo-check-learnings` skill's short form and update the repo's notes in a few lines. Repo routing for each item:
 
-- **Look at, in order:** corrections, short or ambiguous messages from the developer, approaches they confirmed, surprises (a tool or site that misbehaved), and claims you stated without checking.
-- **A short reply is usually a preference about the whole product or design,** not only your last output. If you guessed its scope, say so and record the real one.
-- **Keep only what is repeatable and transferable:** it will come up again, and it applies beyond the exact file or task. State it as a general rule with this case as the example. Drop one-offs, anything the code or git already shows, and anything already written.
-- **Route each item to one home:** project facts in **Gotchas** above, the developer's preferences in the `leo-working-with-cinema-milano` skill (`references/workflow-and-design-taste.md`), product decisions in `PRODUCT.md`. Update an existing entry instead of adding a duplicate.
+- **Project facts** go in **Gotchas** above, the developer's preferences in the `leo-working-with-cinema-milano` skill (`references/workflow-and-design-taste.md`), product decisions in `PRODUCT.md`. Update an existing entry instead of adding a duplicate.
 - **Check for extractable components** in the code written this session: the same markup and classes in 2+ places with the same intent (the showtime item in the cinema section and the film detail). Extract it and replace every copy now, in the same PR. Leave it alone when the copies differ in intent (two links with different analytics events). Run `/impeccable extract` when unsure.
-- **Include process slips** (a misread request, an unverified claim, work done in the wrong order) as a rule that prevents them.
-- **Mark a claim you did not verify as unverified.** Fix or delete an entry that turns out wrong.
 - **Apply:** edit these files and show the diff. Commit them as their own docs commit only when asked. Ask first before changing shared rules, hooks, settings or skills.
 
 ## Design
