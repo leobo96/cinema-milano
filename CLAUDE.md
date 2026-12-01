@@ -78,4 +78,4 @@ At the end of each substantial piece of work (a spec approved, a PR merged, a se
 
 ## Design
 
-`.impeccable/` holds design-tool state. The visual direction (category-standard listing at Apple / Citymapper / MUBI craft, system UI type, "Arancio tram" accent) is recorded in `PRODUCT.md`; the design system itself is in `DESIGN.md`.
+The visual direction (category-standard listing at Apple / Citymapper / MUBI craft, system UI type, "Arancio tram" accent) is recorded in `PRODUCT.md`; the design system itself is in `DESIGN.md`.
