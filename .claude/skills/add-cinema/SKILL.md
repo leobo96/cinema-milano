@@ -5,7 +5,7 @@ description: Add a new Milan cinema to the page, or fix a broken cinema adapter 
 
 # Add or fix a cinema adapter
 
-Adapters live in `src/lib/cinemas/internal/implementations/sources/<id>.source.ts`. Architecture and the error/limit rules are in `CLAUDE.md`. This is the workflow.
+Adapters live in `src/lib/cinemas/internal/implementations/sources/<id>.source.ts`. Architecture and the error/limit rules are in `docs/architecture.md` and `CLAUDE.md`. This is the workflow.
 
 ## 1. Inspect the source first
 
