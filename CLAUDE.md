@@ -46,14 +46,6 @@ Full description: `docs/architecture.md` (data flow, module layout, sources, per
 - **Film grouping** across cinemas uses an exact key (case, accents, apostrophes, spacing). Never fuzzy distance: `Rider` and `Digger` are different films.
 - **Design process.** Product changes go brainstorm, then a spec in `docs/superpowers/specs/` (local only, gitignored), then a plan in `docs/superpowers/plans/`, then code. The Oggi · Settimana canvas boards are committed in `design/canvas/oggi-settimana/` (republish with `root` there and `file_path` `project/canvas.json`); other mockups are throwaway. `.superpowers/` is gitignored. Design-system hook flags on mockups are expected noise.
 
-## Session reflection
-
-At the end of each substantial piece of work (a spec approved, a PR merged, a session wrapping up) run the `leo-check-learnings` skill's short form and update the repo's notes in a few lines. Repo routing for each item:
-
-- **Project facts** go in **Gotchas** above, the developer's preferences in the `leo-working-with-cinema-milano` skill (`references/workflow-and-design-taste.md`), product decisions in `PRODUCT.md`. Update an existing entry instead of adding a duplicate.
-- **Check for extractable components** in the code written this session: the same markup and classes in 2+ places with the same intent (the showtime item in the cinema section and the film detail). Extract it and replace every copy now, in the same PR. Leave it alone when the copies differ in intent (two links with different analytics events). Run `/impeccable extract` when unsure.
-- **Apply:** edit these files and show the diff. Commit them as their own docs commit only when asked. Ask first before changing shared rules, hooks, settings or skills.
-
 ## Design
 
 The visual direction (category-standard listing at Apple / Citymapper / MUBI craft, system UI type, "Arancio tram" accent) is recorded in `PRODUCT.md`; the design system itself is in `DESIGN.md`.
