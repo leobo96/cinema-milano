@@ -23,7 +23,7 @@ Tests cover the pure domain helpers and the serializer, in `__tests__/` beside t
 
 ## Architecture
 
-`src/lib/cinemas/` is a DDD module (Plannix Pattern B, read-only); `.claude/rules/modules.md` has the rules. Paths below are under `src/lib/cinemas/internal/`.
+`src/lib/cinemas/` is a DDD module (Plannix Pattern B, read-only); the `leo-working-with-cinema-milano` skill (leo plugin, `references/modules.md`) has the rules. Paths below are under `src/lib/cinemas/internal/`.
 
 Data flow: `src/routes/index.tsx` loader → `getShowtimes` server fn (`src/server/showtimes.ts`: validate, clock, format) → shared `cinemas` instance (`src/server/cinemas.ts`, built once via `#/lib/cinemas/server`) → `GetProgrammeQueryHandler` (`core/queries/get-programme/`): serve a fresh `Programme` from Redis, else `ProgrammeLoader` (`core/loaders/`) scrapes every source in parallel → serializer → `Programme.build` → save → return its snapshot.
 
@@ -70,7 +70,7 @@ At the end of each substantial piece of work (a spec approved, a PR merged, a se
 - **Look at, in order:** corrections, short or ambiguous messages from the developer, approaches they confirmed, surprises (a tool or site that misbehaved), and claims you stated without checking.
 - **A short reply is usually a preference about the whole product or design,** not only your last output. If you guessed its scope, say so and record the real one.
 - **Keep only what is repeatable and transferable:** it will come up again, and it applies beyond the exact file or task. State it as a general rule with this case as the example. Drop one-offs, anything the code or git already shows, and anything already written.
-- **Route each item to one home:** project facts in **Gotchas** above, the developer's preferences in `.claude/rules/working-with-leo.md`, product decisions in `PRODUCT.md`. Update an existing entry instead of adding a duplicate.
+- **Route each item to one home:** project facts in **Gotchas** above, the developer's preferences in the `leo-working-with-cinema-milano` skill (`references/workflow-and-design-taste.md`), product decisions in `PRODUCT.md`. Update an existing entry instead of adding a duplicate.
 - **Check for extractable components** in the code written this session: the same markup and classes in 2+ places with the same intent (the showtime item in the cinema section and the film detail). Extract it and replace every copy now, in the same PR. Leave it alone when the copies differ in intent (two links with different analytics events). Run `/impeccable extract` when unsure.
 - **Include process slips** (a misread request, an unverified claim, work done in the wrong order) as a rule that prevents them.
 - **Mark a claim you did not verify as unverified.** Fix or delete an entry that turns out wrong.
