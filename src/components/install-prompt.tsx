@@ -5,7 +5,6 @@ import { Button } from "#/components/ui/button";
 import { Card } from "#/components/ui/card";
 import { useOnFirstView } from "#/hooks/use-on-first-view";
 import { capture } from "#/lib/analytics";
-
 import {
 	type InstallPromptEvent,
 	isInstallPromptEvent,

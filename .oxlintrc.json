@@ -1,0 +1,43 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"jsPlugins": [{ "name": "guard", "specifier": "./oxlint-plugins/native-ports.mjs" }],
+	"plugins": ["typescript", "react", "jsx-a11y", "import", "unicorn", "oxc"],
+	"categories": { "correctness": "error", "suspicious": "warn" },
+	"env": { "browser": true, "node": true, "es2022": true },
+	"ignorePatterns": [
+		"src/routeTree.gen.ts",
+		"oxlint-plugins/__fixtures__/**",
+		"src/paraglide/**",
+		"dist/**",
+		".output/**",
+		".nitro/**",
+		".tanstack/**",
+		".vercel/**"
+	],
+	"rules": {
+		"react/react-in-jsx-scope": "off", // automatic JSX runtime (jsx: react-jsx)
+		"react/set-state-in-effect": "off", // React Compiler advice, not a bug; Biome never flagged it
+		"react/refs": "off", // same: React Compiler advice
+		"react/no-unstable-nested-components": "off", // style-only
+		"unicorn/consistent-function-scoping": "off", // style-only
+		"unicorn/no-array-sort": "off", // toSorted needs lib ES2023; tsconfig targets ES2022
+		"import/no-named-as-default": "off", // posthog default import is the documented form
+		"unicorn/require-module-specifiers": "off", // scripts/try-cinema.ts needs `export {}` for top-level await
+		"guard/no-re-export-all": "error", // generic rule from the guard oxlint pack
+		"typescript/no-explicit-any": "error",
+		"typescript/no-non-null-assertion": "error",
+		"eslint/eqeqeq": ["error", "always", { "null": "ignore" }],
+		"eslint/no-var": "error",
+		"eslint/no-debugger": "error",
+		"react/jsx-key": "error",
+		"react/no-array-index-key": "error",
+		"react/button-has-type": "error",
+		"jsx-a11y/no-autofocus": "error",
+		"jsx-a11y/alt-text": "error",
+		"jsx-a11y/anchor-has-content": "error",
+		"eslint/no-unused-vars": [
+			"error",
+			{ "varsIgnorePattern": "^_", "argsIgnorePattern": "^_", "ignoreRestSiblings": true }
+		]
+	}
+}

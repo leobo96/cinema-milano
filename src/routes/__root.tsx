@@ -8,10 +8,8 @@ import {
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { Analytics } from "@vercel/analytics/react";
 import { PostHogErrorBoundary, PostHogProvider } from "posthog-js/react";
-
 import { m } from "#/paraglide/messages";
 import { getLocale } from "#/paraglide/runtime";
-
 import appCss from "../styles.css?url";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(

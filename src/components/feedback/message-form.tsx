@@ -68,7 +68,7 @@ export function MessageForm({
 						rows={4}
 						maxLength={2000}
 						required
-						// biome-ignore lint/a11y/noAutofocus: the visitor just picked a topic to write about
+						// oxlint-disable-next-line jsx-a11y/no-autofocus -- the visitor just picked a topic to write about
 						autoFocus
 						className={`${field} min-h-[120px] resize-none leading-snug`}
 					/>
