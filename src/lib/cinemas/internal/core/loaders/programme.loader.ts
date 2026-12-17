@@ -3,8 +3,8 @@ import { ArchivedDay } from "#/lib/cinemas/internal/core/domain/archived-day.agg
 import { Programme } from "#/lib/cinemas/internal/core/domain/programme.aggregate";
 import type { ListingFacts } from "#/lib/cinemas/internal/core/domain/programme.model";
 import type { CinemaSource } from "#/lib/cinemas/internal/core/repos/cinema-source.port";
-import { listingFactsFromScrape } from "#/lib/cinemas/internal/core/repos/programme.serializer";
 import type { IProgrammeArchive } from "#/lib/cinemas/internal/core/repos/programme-archive.repo";
+import { listingFactsFromScrape } from "#/lib/cinemas/internal/core/repos/programme.serializer";
 import { addDays, dateInRome } from "#/lib/time";
 
 export type ProgrammeLoaderDeps = {

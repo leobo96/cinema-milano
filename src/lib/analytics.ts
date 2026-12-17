@@ -40,7 +40,7 @@ export type FeedbackCategory = "missing_cinema" | "broken_page" | "idea";
 
 const isEnabled = Boolean(
 	import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN &&
-		import.meta.env.VITE_PUBLIC_POSTHOG_HOST,
+	import.meta.env.VITE_PUBLIC_POSTHOG_HOST,
 );
 
 export function capture<Event extends keyof AnalyticsEvents>(
