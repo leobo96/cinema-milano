@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 pnpm dev                          # dev server on :3000
 pnpm build                        # production build (Nitro, deployed to Vercel)
-pnpm check                        # Biome lint + format check (tabs, double quotes)
+pnpm check                        # oxlint + oxfmt --check (tabs, double quotes)
 pnpm exec tsc --noEmit            # type-check (no script for it)
 pnpm test                         # node:test via tsx, src/**/__tests__/*.test.ts
 pnpm try-cinema <module> [date]   # run one adapter, print its films as JSON

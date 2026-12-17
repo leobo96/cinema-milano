@@ -6,7 +6,7 @@
 
 **Architecture:** A pure `ArchivedDay` aggregate owns the merge rule. `IProgrammeArchive` is the port, with a Redis implementation on the existing Upstash store. `ProgrammeLoader.load` records each scrape's raw `ListingFacts` on a best-effort basis, so both the refresh and scrape-on-miss feed it. A script exports CSV, or the raw rows as JSON for backup.
 
-**Tech Stack:** TypeScript, `@upstash/redis`, `node:test` via `tsx`, Biome.
+**Tech Stack:** TypeScript, `@upstash/redis`, `node:test` via `tsx`, oxlint + oxfmt.
 
 **Spec:** `docs/superpowers/specs/2026-10-25-programme-archive.md` (local only, gitignored). Read it first.
 
@@ -178,7 +178,7 @@ The archive never removes data, so a source that ignores `date` would write toda
     5. Compute `FROM`/`TO` in Europe/Rome (`TZ=Europe/Rome date -d '-30 days' +%F`, `-1 day`).
     6. Run `pnpm export-archive "$FROM" "$TO" --files archive-data/archive` with `KV_REST_API_URL: ${{ secrets.KV_REST_API_URL }}` and `KV_REST_API_TOKEN: ${{ secrets.KV_REST_API_READ_ONLY_TOKEN }}`.
     7. In `archive-data`: `git add archive`, and if `git diff --cached --quiet` fails, commit as `github-actions[bot]` with message `Archive $TO` and `git push`.
-- [ ] **Step 2:** Run `pnpm check` (Biome ignores YAML, so read the YAML once more by eye).
+- [ ] **Step 2:** Run `pnpm check` (oxlint and oxfmt skip YAML, so read the YAML once more by eye).
 - [ ] **Step 3: Ask Leo before each outward step.**
   - Create the orphan branch: `git switch --orphan archive && git commit --allow-empty -m "Start programme archive" && git push origin archive`, from a temp worktree.
   - Add the two secrets with `gh secret set`. The read-only token is in Vercel → Storage → Upstash (`KV_REST_API_READ_ONLY_TOKEN`).

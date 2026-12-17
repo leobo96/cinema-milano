@@ -57,7 +57,7 @@ export async function mapLimit<T, R>(
 	limit: number,
 	fn: (item: T) => Promise<R>,
 ): Promise<R[]> {
-	const out: R[] = new Array(items.length);
+	const out: R[] = Array.from({ length: items.length });
 	let next = 0;
 	const worker = async () => {
 		while (next < items.length) {

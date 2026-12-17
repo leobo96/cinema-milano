@@ -10,9 +10,10 @@
     "generate-routes": "tsr generate",
     "build": "vite build",
     "preview": "vite preview",
-    "format": "biome format",
-    "lint": "biome lint",
-    "check": "biome check",
+    "format": "oxfmt src vite.config.ts",
+    "format:check": "oxfmt --check src vite.config.ts",
+    "lint": "oxlint",
+    "check": "pnpm lint && pnpm format:check",
     "try-cinema": "tsx scripts/try-cinema.ts",
     "export-archive": "tsx --env-file-if-exists=.env.local scripts/export-archive.ts",
     "check-messages": "tsx scripts/check-messages.ts",
@@ -46,7 +47,6 @@
     "tw-animate-css": "^1.3.6"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.4.5",
     "@inlang/paraglide-js": "^2.26.0",
     "@tailwindcss/typography": "^0.5.16",
     "@tanstack/devtools-vite": "0.8.5",
@@ -55,6 +55,8 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^6.0.1",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
     "tsx": "^4.23.15",
     "typescript": "^6.0.2",
     "vite": "^8.0.0"
