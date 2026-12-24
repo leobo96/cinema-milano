@@ -1,0 +1,308 @@
+{
+  "date": "2026-12-23",
+  "firstScrapedAt": 1797464767791,
+  "lastScrapedAt": 1798057628960,
+  "cinemas": [
+    {
+      "id": "stella",
+      "attempts": 27,
+      "successes": 27,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "Scrooge e gli spiriti del Natale",
+          "cover": "https://www.cineteatrostella.it/wp-content/uploads/2026/11/scrooge-loc.jpg",
+          "times": [
+            "21:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "asteria",
+      "attempts": 27,
+      "successes": 27,
+      "notice": null,
+      "lastError": null,
+      "films": []
+    },
+    {
+      "id": "cinemino",
+      "attempts": 27,
+      "successes": 27,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "I Swear - È più forte di me",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/12/iswear-28x40-ita-data-jpg-jpeg.jpg",
+          "times": [
+            "17:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Fjord",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/12/locandina-6-1.jpg",
+          "times": [
+            "19:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "NOISE Classics - Sbatti il mostro in prima pagina",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/12/Sbatti-il-mostro-in-prima-pagina-locandina.jpg",
+          "times": [
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "MiniNOISE - Kiki - Consegne a domicilio",
+          "cover": "https://www.noisecinemino.it/wp-content/uploads/2026/12/standard_e2a066fa-be98-4394-a657-c1e39615e977.jpg",
+          "times": [
+            "15:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "orfeo",
+      "attempts": 27,
+      "successes": 4,
+      "notice": "Orfeo pubblica solo il programma di oggi.",
+      "lastError": null,
+      "films": [
+        {
+          "title": "Dune Parte Tre",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/10/2d5890be-ac14-41df-8186-d6023ddf6782-scaled.jpg",
+          "times": [
+            "15:30",
+            "18:30",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "Nella Gioia E Nel Dolore",
+          "cover": "https://www.orfeomultisala.com/wp-content/uploads/2026/12/w800fitfillfcenter___cdn.18tickets.net_ccroma_uploads_film_playbill_101003_23f35f42-991b-4d30-a224-d441b82e5895.jpeg",
+          "times": [
+            "16:00",
+            "18:45",
+            "21:30"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "mexico",
+      "attempts": 27,
+      "successes": 27,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "Nella gioia e nel dolore",
+          "cover": "https://www.progettolumiere.it/movie/gioiadolore/gioiadoloreloc.jpg",
+          "times": [
+            "15:30",
+            "18:15"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "I Swear - È più forte di me",
+          "cover": "https://www.progettolumiere.it/movie/iswear/iswearloc.jpg",
+          "times": [
+            "21:00"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "ducale",
+      "attempts": 27,
+      "successes": 0,
+      "notice": null,
+      "lastError": "Ducale: programme section not found",
+      "films": []
+    },
+    {
+      "id": "eliseo",
+      "attempts": 27,
+      "successes": 27,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "DUNE PARTE TRE | FILM IN INGLESE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49003&type=446&ext=jpg",
+          "times": [
+            "21:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "FJORD",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49091&type=446&ext=jpg",
+          "times": [
+            "18:15"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "I SWEAR",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49204&type=446&ext=jpg",
+          "times": [
+            "14:45",
+            "17:00",
+            "19:15",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "IL CASO MARIE-CLAIRE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49254&type=446&ext=jpg",
+          "times": [
+            "15:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "NELLA GIOIA E NEL DOLORE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49180&type=446&ext=jpg",
+          "times": [
+            "14:45",
+            "16:40",
+            "19:10",
+            "21:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "SUCCEDERÀ QUESTA NOTTE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=48950&type=446&ext=jpg",
+          "times": [
+            "14:40",
+            "17:25",
+            "19:30",
+            "21:40"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "UN TALENTO PER IL CRIMINE",
+          "cover": "https://www.ilregnodelcinema.com/cvu/modules/img_switcher.php?idfilm=49199&type=446&ext=jpg",
+          "times": [
+            "14:50",
+            "16:55",
+            "19:00",
+            "21:30"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "arlecchino",
+      "attempts": 27,
+      "successes": 26,
+      "notice": null,
+      "lastError": "fetch failed",
+      "films": [
+        {
+          "title": "PICNIC",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/08/image-w1280-3.jpg",
+          "times": [
+            "10:45"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "ALL OR NOTHING",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/10/all-or-nothing.jpg",
+          "times": [
+            "19:00"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "LOVE & POP",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/11/images-2.jpg",
+          "times": [
+            "21:15"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "I COLORI DELLA PASSIONE",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/05/GAL_3.jpg",
+          "times": [
+            "12:45"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "IL CASO MARIE CLAIRE",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/12/il-caso-marie-claire-scaled-e1796788780140.jpg",
+          "times": [
+            "14:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "L’ESSERE AMATO",
+          "cover": "https://www.cinetecamilano.it/wp-content/uploads/2026/12/ea1.jpg",
+          "times": [
+            "16:30"
+          ],
+          "announcedTimes": []
+        }
+      ]
+    },
+    {
+      "id": "centrale",
+      "attempts": 27,
+      "successes": 27,
+      "notice": null,
+      "lastError": null,
+      "films": [
+        {
+          "title": "ALICE NEL PAESE DEI COLONI (Versione Originale)",
+          "cover": "https://static.wixstatic.com/media/5dc42d_830af0c2760a4a36852ef59b57ccd0cf~mv2.jpg/v1/fit/w_420,h_600,al_c,q_80/file.png",
+          "times": [
+            "17:30",
+            "20:30"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "L'ESSERE AMATO",
+          "cover": "https://static.wixstatic.com/media/5dc42d_4ef39a8f0c074233bbbc0941b3df7253~mv2.jpg/v1/fit/w_420,h_600,al_c,q_80/file.png",
+          "times": [
+            "14:30",
+            "20:20"
+          ],
+          "announcedTimes": []
+        },
+        {
+          "title": "RADIO PRAGA",
+          "cover": "https://static.wixstatic.com/media/5dc42d_34102be49c3547bd98e41064b1668e8c~mv2.jpg/v1/fit/w_420,h_600,al_c,q_80/file.png",
+          "times": [
+            "17:30",
+            "20:30"
+          ],
+          "announcedTimes": [
+            "14:30"
+          ]
+        }
+      ]
+    }
+  ]
+}
